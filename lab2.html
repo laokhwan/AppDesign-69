@@ -231,6 +231,7 @@ body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;b
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px}
 .demo-ctrl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
 .demo-ctrl label{display:flex;gap:6px;align-items:center;font-family:var(--mono)}
+.demo-ctrl input{font:inherit;font-size:13px;width:90px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .demo-ctrl select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .demo-box{background:var(--surface-2);border-radius:10px;padding:10px;min-height:64px;gap:8px}
 .demo-box.flex{display:flex}
@@ -291,7 +292,7 @@ body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;b
 <div class="wk-doc">
   <div class="wk-hero">
     <h2>สร้างเว็บไซต์ 1 หน้าที่จัดวางสวยและโต้ตอบได้</h2>
-    <p class="wk-lead">ในแลปที่ 1 เราสร้างเว็บ CV และนำขึ้น GitHub Pages แล้ว แลปนี้จะสอนเพิ่มอีก 4 เรื่อง คือ แต่งเว็บด้วย CSS ให้ละเอียดขึ้น จัดวางของด้วย Flexbox และ Grid ทำให้เว็บดูดีบนมือถือ และใช้ JavaScript ทำปุ่มที่กดแล้วหน้าเว็บเปลี่ยน เรียนจบแล้วนำไปสร้างเว็บไซต์ 1 หน้าของตัวเองได้เลย</p>
+    <p class="wk-lead">ในแลปที่ 1 เราสร้างเว็บ CV และนำขึ้น GitHub Pages แล้ว แลปนี้จะสอนเพิ่มอีก 4 เรื่อง คือ แต่งเว็บด้วย CSS ให้ละเอียดขึ้น จัดวางของด้วย Flexbox และ Grid ทำให้เว็บดูดีบนมือถือ ใช้ JavaScript ทำปุ่มที่กดแล้วหน้าเว็บเปลี่ยน และรับตัวเลขจากผู้ใช้ไปคำนวณ เรียนจบแล้วนำไปสร้างเว็บไซต์ 1 หน้าของตัวเองได้เลย</p>
     <div class="wk-actions">
       <button class="wk-btn primary" type="button" data-go="lab">เริ่มทำแลป</button>
     </div>
@@ -302,7 +303,7 @@ body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;b
     <div class="wk-box"><span class="tag">1</span><h3>โครงสร้างเว็บ 1 หน้า</h3><p>แบ่งหน้าเป็น header, หลาย section และ footer พร้อมเมนูที่กดแล้วเลื่อนไปแต่ละส่วน</p></div>
     <div class="wk-box"><span class="tag">2</span><h3>CSS ที่ลึกขึ้น</h3><p>เลือกจุดที่จะแต่งได้แม่นขึ้น ตั้งสีไว้ที่เดียวแล้วใช้ได้ทั้งเว็บ และทำให้กล่องไม่ล้นจอ</p></div>
     <div class="wk-box"><span class="tag">3</span><h3>จัดวางและ Responsive</h3><p>ใช้ Flexbox, Grid และ media query ให้หน้าเว็บอ่านง่ายทั้งบนคอมพิวเตอร์และมือถือ</p></div>
-    <div class="wk-box"><span class="tag">4</span><h3>JavaScript โต้ตอบได้</h3><p>ทำปุ่มแสดง/ซ่อนข้อมูล และปุ่มเปลี่ยนโหมดสี</p></div>
+    <div class="wk-box"><span class="tag">4</span><h3>JavaScript โต้ตอบได้</h3><p>ทำปุ่มแสดง/ซ่อนข้อมูล ปุ่มเปลี่ยนโหมดสี และช่องกรอกน้ำหนัก ส่วนสูง เพื่อคำนวณ BMI</p></div>
   </div>
 
   <h2>1. โครงสร้างเว็บ 1 หน้า</h2>
@@ -359,7 +360,7 @@ h2   { color: var(--accent); }</code></pre>
       <label>flex-direction
         <select data-prop="flexDirection"><option selected>row</option><option>column</option></select></label>
     </div>
-    <div class="demo-box flex" style="justify-content:center"><span>หน้าแรก</span><span>เทคนิค</span><span>รูปภาพ</span><span>คำถาม</span></div>
+    <div class="demo-box flex" style="justify-content:center"><span>แนะนำ</span><span>เคล็ดลับ</span><span>รูปภาพ</span><span>คำถาม</span></div>
     <p class="demo-cap">ลองเปลี่ยนค่าแล้วดูว่าเมนู 4 อันเปลี่ยนตำแหน่งอย่างไร</p>
   </div>
 
@@ -402,7 +403,7 @@ h2   { color: var(--accent); }</code></pre>
   </ol>
   <h3>จุดที่ 1: ปุ่มแสดง/ซ่อนข้อมูล</h3>
 <pre><code>&lt;button id="faqBtn"&gt;ดูคำตอบ&lt;/button&gt;
-&lt;p id="faqAnswer" class="hidden"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย&lt;/p&gt;
+&lt;p id="faqAnswer" class="hidden"&gt;ไม่ต้อง เดินเร็วหรือวิ่งที่บ้านก็เริ่มได้เลย&lt;/p&gt;
 
 .hidden { display: none; }
 
@@ -421,36 +422,64 @@ themeBtn.addEventListener("click", function () {
 });</code></pre>
   <div class="demo" id="jsDemo">
     <div class="demo-ctrl"><button class="wk-btn" type="button" id="demoFaq" aria-expanded="false">ดูคำตอบ</button><button class="wk-btn" type="button" id="demoTheme">สลับโหมดสี</button></div>
-    <div class="demo-site" id="demoSite"><b>ต้องใช้กล้องแพงไหม?</b><p id="demoAns" hidden>ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย</p></div>
+    <div class="demo-site" id="demoSite"><b>ต้องเข้ายิมไหม?</b><p id="demoAns" hidden>ไม่ต้อง เดินเร็วหรือวิ่งที่บ้านก็เริ่มได้เลย</p></div>
     <p class="demo-cap">ลองกดทั้งสองปุ่ม นี่คือสิ่งที่จะสร้างในแลปขั้นที่ 6 และ 7</p>
+  </div>
+  <h3>จุดที่ 3: รับตัวเลขจากผู้ใช้แล้วคำนวณ</h3>
+  <p>ใช้ 3 ขั้นเดิม แต่ตอนกดปุ่มให้ทำเพิ่มอีกนิด คือ อ่านตัวเลขที่ผู้ใช้กรอก คำนวณ แล้วแสดงผล ตัวอย่างนี้คำนวณ BMI จากน้ำหนักและส่วนสูง</p>
+  <ul class="wk-list">
+    <li><code>ช่องกรอก.value</code> อ่านสิ่งที่ผู้ใช้พิมพ์ ค่าที่ได้เป็นข้อความ</li>
+    <li><code>Number(...)</code> เปลี่ยนข้อความเป็นตัวเลข จะได้คำนวณได้</li>
+    <li>คำนวณด้วย <code>+</code> <code>-</code> <code>*</code> (คูณ) <code>/</code> (หาร) และใช้วงเล็บเหมือนในวิชาคณิตศาสตร์</li>
+    <li><code>toFixed(1)</code> ปัดให้เหลือทศนิยม 1 ตำแหน่ง</li>
+  </ul>
+<pre><code>&lt;input id="weight" type="number"&gt;
+&lt;input id="height" type="number"&gt;
+&lt;button id="bmiBtn"&gt;คำนวณ&lt;/button&gt;
+&lt;p id="bmiResult"&gt;&lt;/p&gt;
+
+bmiBtn.addEventListener("click", function () {
+  const weight = Number(weightInput.value);          // น้ำหนัก (กก.)
+  const height = Number(heightInput.value) / 100;    // ส่วนสูง เปลี่ยนจาก ซม. เป็น ม.
+  const bmi = weight / (height * height);
+  bmiResult.textContent = "BMI ของคุณคือ " + bmi.toFixed(1);
+});</code></pre>
+  <div class="demo" id="bmiDemo">
+    <div class="demo-ctrl">
+      <label>น้ำหนัก (กก.) <input id="demoW" type="number" value="50"></label>
+      <label>ส่วนสูง (ซม.) <input id="demoH" type="number" value="160"></label>
+      <button class="wk-btn" type="button" id="demoBmi">คำนวณ</button>
+    </div>
+    <div class="demo-site"><b id="demoBmiOut">กดปุ่ม “คำนวณ” เพื่อดูผล</b></div>
+    <p class="demo-cap">ลองเปลี่ยนตัวเลขแล้วกดใหม่ นี่คือสิ่งที่จะสร้างในแลปขั้นที่ 8</p>
   </div>
   <p>ถ้าลองลบ <code>&lt;script&gt;</code> ออกชั่วคราว ปุ่มจะยังอยู่ แต่กดแล้วไม่เกิดอะไรขึ้น เพราะ HTML กับ CSS แค่สร้างปุ่มและกำหนดหน้าตา ส่วนงาน “รอคลิกแล้วเปลี่ยนหน้าเว็บ” เป็นหน้าที่ของ JavaScript</p>
   <div class="wk-note"><b>ใช้กับปุ่มแบบอื่นได้</b> 3 ขั้นเดิมใช้ได้หมด เช่น เปลี่ยนรูปด้วย <code>img.src = "b.jpg"</code> เปลี่ยนข้อความด้วย <code>p.textContent = "ถูกต้อง!"</code> หรือทำแบบทดสอบสั้น ๆ ที่ตรวจคำตอบเมื่อกดปุ่ม</div>
 
   <h2>แลปวันนี้: สร้างเว็บ 1 หน้าทีละขั้น</h2>
-  <p>แลปใช้เว็บ “ถ่ายภาพมือถือกับฉัน” ซึ่งเป็นงานอดิเรกของนักเรียนคนหนึ่งเป็นตัวอย่าง ระหว่างทำ เปลี่ยนเนื้อหาเป็นงานอดิเรกหรือเรื่องที่คุณสนใจได้เลย พิมพ์โค้ดทางซ้าย แล้วเห็นผลทันทีทางขวา ทุกขั้นมีระบบตรวจให้ ถ้าติด ให้เปิด “ถ้าไม่ได้ผล ลองตรวจตามนี้” ก่อนกด “ดูเฉลย”</p>
+  <p>แลปใช้เว็บ “ออกกำลังกายกับฉัน” ซึ่งเป็นงานอดิเรกของนักเรียนคนหนึ่งเป็นตัวอย่าง ระหว่างทำ เปลี่ยนเนื้อหาเป็นงานอดิเรกหรือเรื่องที่คุณสนใจได้เลย พิมพ์โค้ดทางซ้าย แล้วเห็นผลทันทีทางขวา ทุกขั้นมีระบบตรวจให้ ถ้าติด ให้เปิด “ถ้าไม่ได้ผล ลองตรวจตามนี้” ก่อนกด “ดูเฉลย”</p>
   <ol class="wk-steps">
     <li>โครงสร้าง 1 หน้า</li><li>ตัวแปรสีและการ์ด</li>
     <li>Flexbox เมนู</li><li>Grid การ์ด</li><li>Responsive</li>
-    <li>JS แสดง/ซ่อน</li><li>JS โหมดสี</li><li>เว็บงานอดิเรกของฉัน</li>
+    <li>JS แสดง/ซ่อน</li><li>JS โหมดสี</li><li>JS คำนวณ BMI</li><li>เว็บงานอดิเรกของฉัน</li>
   </ol>
   <div class="wk-actions"><button class="wk-btn primary" type="button" data-go="lab">ไปที่แลป</button></div>
 
   <h2>งานที่ต้องส่ง: เว็บงานอดิเรกของฉัน</h2>
-  <p>เว็บ “ถ่ายภาพมือถือกับฉัน” ในแลปเป็นแค่ตัวอย่าง <b>ไม่ต้องส่ง</b> งานที่ต้องส่งครูคือเว็บไซต์ 1 หน้าเรื่อง <b>งานอดิเรกหรือสิ่งที่คุณสนใจ</b> เช่น ดนตรี กีฬา เกม การ์ตูน ทำอาหาร หรือสัตว์เลี้ยง ใช้โค้ดจากแลปเป็นจุดเริ่ม แล้วเปลี่ยนเนื้อหาทั้งหมดให้เป็นของคุณ (ทำในแลปขั้นที่ 8)</p>
+  <p>เว็บ “ออกกำลังกายกับฉัน” ในแลปเป็นแค่ตัวอย่าง <b>ไม่ต้องส่ง</b> งานที่ต้องส่งครูคือเว็บไซต์ 1 หน้าเรื่อง <b>งานอดิเรกหรือสิ่งที่คุณสนใจ</b> เช่น ดนตรี กีฬา เกม การ์ตูน ทำอาหาร หรือสัตว์เลี้ยง ใช้โค้ดจากแลปเป็นจุดเริ่ม แล้วเปลี่ยนเนื้อหาทั้งหมดให้เป็นของคุณ (ทำในแลปขั้นที่ 9)</p>
   <div class="wk-box">
     <h3>สิ่งที่เว็บต้องมี</h3>
     <ul class="wk-list">
       <li>ส่วนหัวที่มีเมนู ส่วนเนื้อหาอย่างน้อย 3 หัวข้อ และส่วนท้ายที่มีชื่อผู้จัดทำ</li>
       <li>ตั้งสีเป็นตัวแปร และมีการ์ดที่เรียงด้วย Grid</li>
       <li>เปิดบนมือถือแล้วอ่านง่าย</li>
-      <li>มีปุ่ม JavaScript อย่างน้อย 1 ปุ่ม เช่น แสดง/ซ่อนข้อมูล หรือเปลี่ยนโหมดสี</li>
+      <li>มีปุ่ม JavaScript อย่างน้อย 1 ปุ่ม เช่น แสดง/ซ่อนข้อมูล เปลี่ยนโหมดสี หรือคำนวณ</li>
     </ul>
   </div>
   <h3>บันทึกเป็นไฟล์ชื่อ <code>myhobby.html</code></h3>
   <p>ทุกคนใช้ชื่อไฟล์นี้ ไม่ใช้ <code>index.html</code> ชื่อไฟล์ต้องเป็นตัวพิมพ์เล็กทั้งหมด ไม่มีภาษาไทย และไม่มีเว้นวรรค</p>
   <ol class="wk-list">
-    <li>ในแลปขั้นที่ 8 แก้เนื้อหาให้เป็นงานอดิเรกของคุณจนเช็กลิสต์ผ่านทุกข้อ แล้วกด “คัดลอกโค้ด”</li>
+    <li>ในแลปขั้นที่ 9 แก้เนื้อหาให้เป็นงานอดิเรกของคุณจนเช็กลิสต์ผ่านทุกข้อ แล้วกด “คัดลอกโค้ด”</li>
     <li>สร้าง repository ชื่อ <code>my-site</code> บน GitHub</li>
     <li>กด <b>Add file → Create new file</b> ตั้งชื่อไฟล์ <code>myhobby.html</code> วางโค้ด แล้วกด <b>Commit changes</b></li>
     <li>ถ้ามีรูป กด <b>Add file → Upload files</b> อัปโหลดรูปที่ชื่อตรงกับใน <code>src</code></li>
@@ -539,14 +568,14 @@ const S0 = `<!DOCTYPE html>
 </body>
 </html>`;
 
-const S1 = S0.replace('<title>เว็บของฉัน</title>','<title>ถ่ายภาพมือถือกับฉัน</title>');
+const S1 = S0.replace('<title>เว็บของฉัน</title>','<title>ออกกำลังกายกับฉัน</title>');
 
 const BODY2 = `  <header>
-    <h1>ถ่ายภาพมือถือกับฉัน</h1>
-    <p>แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>
+    <h1>ออกกำลังกายกับฉัน</h1>
+    <p>ชวนเพื่อนมาขยับร่างกาย จากเด็ก ม.4 ที่ชอบออกกำลังกาย</p>
     <nav>
       <a href="#about">แนะนำ</a>
-      <a href="#tips">เทคนิค</a>
+      <a href="#tips">เคล็ดลับ</a>
       <a href="#gallery">รูปภาพ</a>
       <a href="#faq">คำถาม</a>
     </nav>
@@ -554,38 +583,38 @@ const BODY2 = `  <header>
 
   <main>
     <section id="about">
-      <h2>ทำไมถึงชอบถ่ายภาพ</h2>
-      <p>เริ่มถ่ายรูปตอนไปเที่ยวกับครอบครัว ตอนนี้ถ่ายทุกวันด้วยมือถือเครื่องเดียว และอยากชวนเพื่อนมาลองด้วยกัน</p>
+      <h2>ทำไมถึงชอบออกกำลังกาย</h2>
+      <p>เริ่มจากวิ่งรอบสนามโรงเรียนกับเพื่อนตอนเย็น ตอนนี้ออกกำลังกายสัปดาห์ละ 3 วัน รู้สึกสดชื่นและนอนหลับดีขึ้น</p>
     </section>
 
     <section id="tips">
-      <h2>เทคนิคง่าย ๆ</h2>
+      <h2>เคล็ดลับง่าย ๆ</h2>
       <div class="cards">
         <article class="card">
-          <h3>ใช้แสงจากหน้าต่าง</h3>
-          <p>แสงธรรมชาติทำให้คนและอาหารในรูปดูสวยกว่าไฟในห้อง</p>
+          <h3>อบอุ่นร่างกายก่อน</h3>
+          <p>ยืดเหยียดและเดินช้า ๆ 5 นาที ช่วยลดการบาดเจ็บ</p>
         </article>
         <article class="card">
-          <h3>เปิดเส้นตาราง 3×3</h3>
-          <p>วางสิ่งที่ถ่ายไว้ตรงจุดตัดของเส้น รูปจะดูลงตัวขึ้น</p>
+          <h3>เริ่มทีละน้อย</h3>
+          <p>เดินเร็วหรือวิ่ง 15 นาทีก่อน แล้วค่อยเพิ่มเวลาทีละนิด</p>
         </article>
         <article class="card">
-          <h3>แต่งรูปแค่พอดี</h3>
-          <p>ปรับแสงและสีนิดเดียวก็พอ อย่าใส่ฟิลเตอร์จนรูปดูไม่จริง</p>
+          <h3>ดื่มน้ำให้พอ</h3>
+          <p>จิบน้ำก่อน ระหว่าง และหลังออกกำลังกาย</p>
         </article>
       </div>
     </section>
 
     <section id="gallery">
-      <h2>ผลงานล่าสุด</h2>
-      <img src="sunset.jpg" alt="ท้องฟ้าตอนพระอาทิตย์ตกหลังสนามโรงเรียน" width="480">
-      <p>ถ่ายตอนเย็นหลังเลิกเรียน ด้วยมือถือ ไม่ได้ใช้ฟิลเตอร์</p>
+      <h2>ภาพจากสนาม</h2>
+      <img src="track.jpg" alt="ลู่วิ่งในสนามโรงเรียนตอนเย็น" width="480">
+      <p>วิ่งรอบสนามโรงเรียนหลังเลิกเรียนกับเพื่อน ๆ</p>
     </section>
 
     <section id="faq">
       <h2>คำถามที่พบบ่อย</h2>
-      <h3>ต้องใช้กล้องแพงไหม?</h3>
-      <p id="faqAnswer">ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง</p>
+      <h3>ต้องเข้ายิมไหม?</h3>
+      <p id="faqAnswer">ไม่ต้อง เดินเร็ว วิ่ง หรือกระโดดเชือกที่บ้านก็เริ่มได้เลย สำคัญคือทำสม่ำเสมอ</p>
     </section>
   </main>
 
@@ -708,8 +737,39 @@ const JS8 = `
     });
   <\/script>`;
 const S8 = S7.replace('    .hidden { display: none; }\n', '    .hidden { display: none; }\n' + CSS8)
-  .replace('จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>\n', 'จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>\n    <button id="themeBtn" class="btn">สลับโหมดสี</button>\n')
+  .replace('จากเด็ก ม.4 ที่ชอบออกกำลังกาย</p>\n', 'จากเด็ก ม.4 ที่ชอบออกกำลังกาย</p>\n    <button id="themeBtn" class="btn">สลับโหมดสี</button>\n')
   .replace('    });\n  <\/script>', '    });\n' + JS8);
+
+const CSS9 = `    #bmi label { display: block; margin: 8px 0; }
+    #bmi input { font: inherit; padding: 6px 10px; width: 120px; }
+`;
+const HTML9 = `    <section id="bmi">
+      <h2>คำนวณ BMI</h2>
+      <p>กรอกน้ำหนักและส่วนสูง แล้วกดปุ่ม</p>
+      <label>น้ำหนัก (กิโลกรัม) <input id="weight" type="number" placeholder="เช่น 50"></label>
+      <label>ส่วนสูง (เซนติเมตร) <input id="height" type="number" placeholder="เช่น 160"></label>
+      <button id="bmiBtn" class="btn">คำนวณ</button>
+      <p id="bmiResult"></p>
+    </section>
+
+`;
+const JS9 = `
+
+    // จุดที่ 3: รับตัวเลขแล้วคำนวณ BMI
+    const bmiBtn = document.querySelector("#bmiBtn");
+    const weightInput = document.querySelector("#weight");
+    const heightInput = document.querySelector("#height");
+    const bmiResult = document.querySelector("#bmiResult");
+    bmiBtn.addEventListener("click", function () {
+      const weight = Number(weightInput.value);
+      const height = Number(heightInput.value) / 100;
+      const bmi = weight / (height * height);
+      bmiResult.textContent = "BMI ของคุณคือ " + bmi.toFixed(1);
+    });`;
+const S9 = S8.replace('  </style>', CSS9 + '  </style>')
+  .replace('      <a href="#gallery">', '      <a href="#bmi">BMI</a>\n      <a href="#gallery">')
+  .replace('    <section id="gallery">', HTML9 + '    <section id="gallery">')
+  .replace('document.body.classList.toggle("dark");\n    });', 'document.body.classList.toggle("dark");\n    });' + JS9);
 
 /* ---------- helpers for checks ---------- */
 function parseCSS(txt){
@@ -830,8 +890,21 @@ const steps = [
   ]
  },
  {
+  short:'JS คำนวณ', title:'JavaScript จุดที่ 3: รับตัวเลขแล้วคำนวณ BMI',
+  start:S8, sol:S9,
+  checks:[
+   ['มีช่องกรอก <code>&lt;input&gt;</code> อย่างน้อย 2 ช่อง', c=>c.qa('input').length>=2],
+   ['มีการโต้ตอบด้วย JavaScript อย่างน้อย 3 จุด', c=>listeners(c)>=3],
+   ['อ่านค่าที่ผู้ใช้กรอกด้วย <code>.value</code>', c=>/\.value\b/.test(c.js)],
+   ['เปลี่ยนข้อความเป็นตัวเลขด้วย <code>Number(...)</code>', c=>/\b(Number|parseFloat|parseInt)\s*\(/.test(c.js)],
+   ['คำนวณด้วย <code>*</code> หรือ <code>/</code>', c=>/[\w)]\s*[*\/]\s*[\w(]/.test(c.js.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,''))],
+   ['แสดงผลด้วย <code>textContent</code>', c=>/\.textContent\s*=/.test(c.js)],
+   ['ลองกรอกตัวเลขแล้วกดปุ่ม เห็นผลลัพธ์เป็นตัวเลขจริง', c=>state.calcShown || state.done.includes(7)],
+  ]
+ },
+ {
   short:'งานอดิเรก', title:'เปลี่ยนเป็นเว็บงานอดิเรกของคุณ แล้วส่งขึ้น GitHub Pages', final:true,
-  start:S8, sol:S8,
+  start:S9, sol:S9,
   checks:null
  }
 ];
@@ -842,10 +915,10 @@ const TEXT = [
 "goal": "สร้างโครงหน้าเว็บ 1 หน้าที่มี ส่วนหัวพร้อมเมนู, เนื้อหา 4 ส่วน และส่วนท้าย เมื่อกดเมนู หน้าเว็บจะเลื่อนไปยังส่วนนั้น",
 "steps": [
 "บรรทัดที่ 5 เปลี่ยนข้อความใน <code>&lt;title&gt;</code> จาก “เว็บของฉัน” เป็นชื่อเว็บของคุณ",
-"คลิกบรรทัดว่างระหว่าง <code>&lt;body&gt;</code> กับ <code>&lt;/body&gt;</code> แล้วพิมพ์ส่วนหัว (ตัวแก้ไขจะเติมแท็กปิดให้เอง)<pre class=\"ctxcode\"><code><span class=\"ctx\">&lt;body&gt;</span><span class=\"add\">  &lt;header&gt;</span><span class=\"add\">    &lt;h1&gt;ถ่ายภาพมือถือกับฉัน&lt;/h1&gt;</span><span class=\"add\">    &lt;p&gt;แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ&lt;/p&gt;</span><span class=\"add\">    &lt;nav&gt;</span><span class=\"add\">      &lt;a href=\"#about\"&gt;แนะนำ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#tips\"&gt;เทคนิค&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#gallery\"&gt;รูปภาพ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#faq\"&gt;คำถาม&lt;/a&gt;</span><span class=\"add\">    &lt;/nav&gt;</span><span class=\"add\">  &lt;/header&gt;</span></code></pre>",
-"ใต้ <code>&lt;/header&gt;</code> พิมพ์ <code>&lt;main&gt;</code> แล้วใส่ section แรก สังเกตว่า <code>id=\"about\"</code> ตรงกับลิงก์ <code>href=\"#about\"</code><pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/header&gt;</span><span class=\"add\">  &lt;main&gt;</span><span class=\"add\">    &lt;section id=\"about\"&gt;</span><span class=\"add\">      &lt;h2&gt;ทำไมถึงชอบถ่ายภาพ&lt;/h2&gt;</span><span class=\"add\">      &lt;p&gt;ชั้น 2 อาคาร 1 ใช้ได้ฟรี&lt;/p&gt;</span><span class=\"add\">    &lt;/section&gt;</span><span class=\"add\">  &lt;/main&gt;</span></code></pre>",
-"ก่อน <code>&lt;/main&gt;</code> เพิ่มอีก 3 section ที่มี id เป็น <code>tips</code>, <code>gallery</code> และ <code>faq</code> ใน section เทคนิค ใส่การ์ด 3 ใบไว้ในกล่อง <code>&lt;div class=\"cards\"&gt;</code><pre class=\"ctxcode\"><code><span class=\"add\">    &lt;section id=\"tips\"&gt;</span><span class=\"add\">      &lt;h2&gt;เทคนิคง่าย ๆ&lt;/h2&gt;</span><span class=\"add\">      &lt;div class=\"cards\"&gt;</span><span class=\"add\">        &lt;article class=\"card\"&gt;</span><span class=\"add\">          &lt;h3&gt;ใช้แสงจากหน้าต่าง&lt;/h3&gt;</span><span class=\"add\">          &lt;p&gt;มีทั้งนิยายและการ์ตูนความรู้&lt;/p&gt;</span><span class=\"add\">        &lt;/article&gt;</span><span class=\"add\">        (ทำการ์ดแบบนี้อีก 2 ใบ)</span><span class=\"add\">      &lt;/div&gt;</span><span class=\"add\">    &lt;/section&gt;</span></code></pre>",
-"ใน section <code>gallery</code> ใส่รูปพร้อม <code>alt</code> และใน section <code>faq</code> ใส่คำถามเป็น <code>&lt;h3&gt;</code> กับคำตอบเป็น <code>&lt;p id=\"faqAnswer\"&gt;</code> (ขั้นที่ 6 จะใช้ id นี้)<pre class=\"ctxcode\"><code><span class=\"add\">      &lt;img src=\"sunset.jpg\" alt=\"ท้องฟ้าตอนพระอาทิตย์ตกหลังสนามโรงเรียน\" width=\"480\"&gt;</span><span class=\"gap\">…</span><span class=\"add\">      &lt;h3&gt;ต้องใช้กล้องแพงไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;p id=\"faqAnswer\"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง&lt;/p&gt;</span></code></pre>",
+"คลิกบรรทัดว่างระหว่าง <code>&lt;body&gt;</code> กับ <code>&lt;/body&gt;</code> แล้วพิมพ์ส่วนหัว (ตัวแก้ไขจะเติมแท็กปิดให้เอง)<pre class=\"ctxcode\"><code><span class=\"ctx\">&lt;body&gt;</span><span class=\"add\">  &lt;header&gt;</span><span class=\"add\">    &lt;h1&gt;ออกกำลังกายกับฉัน&lt;/h1&gt;</span><span class=\"add\">    &lt;p&gt;ชวนเพื่อนมาขยับร่างกาย จากเด็ก ม.4 ที่ชอบออกกำลังกาย&lt;/p&gt;</span><span class=\"add\">    &lt;nav&gt;</span><span class=\"add\">      &lt;a href=\"#about\"&gt;แนะนำ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#tips\"&gt;เคล็ดลับ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#gallery\"&gt;รูปภาพ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#faq\"&gt;คำถาม&lt;/a&gt;</span><span class=\"add\">    &lt;/nav&gt;</span><span class=\"add\">  &lt;/header&gt;</span></code></pre>",
+"ใต้ <code>&lt;/header&gt;</code> พิมพ์ <code>&lt;main&gt;</code> แล้วใส่ section แรก สังเกตว่า <code>id=\"about\"</code> ตรงกับลิงก์ <code>href=\"#about\"</code><pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/header&gt;</span><span class=\"add\">  &lt;main&gt;</span><span class=\"add\">    &lt;section id=\"about\"&gt;</span><span class=\"add\">      &lt;h2&gt;ทำไมถึงชอบออกกำลังกาย&lt;/h2&gt;</span><span class=\"add\">      &lt;p&gt;เริ่มจากวิ่งรอบสนามโรงเรียนกับเพื่อนตอนเย็น ตอนนี้ออกกำลังกายสัปดาห์ละ 3 วัน รู้สึกสดชื่นและนอนหลับดีขึ้น&lt;/p&gt;</span><span class=\"add\">    &lt;/section&gt;</span><span class=\"add\">  &lt;/main&gt;</span></code></pre>",
+"ก่อน <code>&lt;/main&gt;</code> เพิ่มอีก 3 section ที่มี id เป็น <code>tips</code>, <code>gallery</code> และ <code>faq</code> ใน section เคล็ดลับ ใส่การ์ด 3 ใบไว้ในกล่อง <code>&lt;div class=\"cards\"&gt;</code><pre class=\"ctxcode\"><code><span class=\"add\">    &lt;section id=\"tips\"&gt;</span><span class=\"add\">      &lt;h2&gt;เคล็ดลับง่าย ๆ&lt;/h2&gt;</span><span class=\"add\">      &lt;div class=\"cards\"&gt;</span><span class=\"add\">        &lt;article class=\"card\"&gt;</span><span class=\"add\">          &lt;h3&gt;อบอุ่นร่างกายก่อน&lt;/h3&gt;</span><span class=\"add\">          &lt;p&gt;ยืดเหยียดและเดินช้า ๆ 5 นาที ช่วยลดการบาดเจ็บ&lt;/p&gt;</span><span class=\"add\">        &lt;/article&gt;</span><span class=\"add\">        (ทำการ์ดแบบนี้อีก 2 ใบ)</span><span class=\"add\">      &lt;/div&gt;</span><span class=\"add\">    &lt;/section&gt;</span></code></pre>",
+"ใน section <code>gallery</code> ใส่รูปพร้อม <code>alt</code> และใน section <code>faq</code> ใส่คำถามเป็น <code>&lt;h3&gt;</code> กับคำตอบเป็น <code>&lt;p id=\"faqAnswer\"&gt;</code> (ขั้นที่ 6 จะใช้ id นี้)<pre class=\"ctxcode\"><code><span class=\"add\">      &lt;img src=\"track.jpg\" alt=\"ลู่วิ่งในสนามโรงเรียนตอนเย็น\" width=\"480\"&gt;</span><span class=\"gap\">…</span><span class=\"add\">      &lt;h3&gt;ต้องเข้ายิมไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;p id=\"faqAnswer\"&gt;ไม่ต้อง เดินเร็ว วิ่ง หรือกระโดดเชือกที่บ้านก็เริ่มได้เลย สำคัญคือทำสม่ำเสมอ&lt;/p&gt;</span></code></pre>",
 "ใต้ <code>&lt;/main&gt;</code> พิมพ์ส่วนท้าย<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/main&gt;</span><span class=\"add\">  &lt;footer&gt;</span><span class=\"add\">    &lt;p&gt;จัดทำโดย ชื่อ-สกุล ชั้น เลขที่&lt;/p&gt;</span><span class=\"add\">  &lt;/footer&gt;</span><span class=\"ctx\">&lt;/body&gt;</span></code></pre>"
 ],
 "explain": [
@@ -868,7 +941,7 @@ const TEXT = [
 "goal": "ใส่สี ฟอนต์ และทำการ์ดให้เป็นกล่องสวย โดยตั้งสีไว้เป็น “ตัวแปร” ที่เดียว แล้วเรียกใช้ทั้งหน้า",
 "steps": [
 "หาบรรทัด <code>&lt;title&gt;...&lt;/title&gt;</code> (บรรทัดที่ 5) คลิกท้ายบรรทัด แล้วกด Enter",
-"พิมพ์ <code>&lt;style&gt;</code> ตัวแก้ไขจะเติม <code>&lt;/style&gt;</code> ให้ จากนั้นพิมพ์กฎ 3 ข้อแรกไว้ระหว่าง style<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;title&gt;ถ่ายภาพมือถือกับฉัน&lt;/title&gt;</span><span class=\"add\">  &lt;style&gt;</span><span class=\"add\">    * { box-sizing: border-box; }</span><span class=\"add\">    :root {</span><span class=\"add\">      --bg: #fffaf3;</span><span class=\"add\">      --surface: #ffffff;</span><span class=\"add\">      --ink: #2b2118;</span><span class=\"add\">      --accent: #c2410c;</span><span class=\"add\">    }</span><span class=\"add\">    body {</span><span class=\"add\">      margin: 0;</span><span class=\"add\">      font-family: \"Prompt\", Tahoma, sans-serif;</span><span class=\"add\">      line-height: 1.6;</span><span class=\"add\">      background: var(--bg);</span><span class=\"add\">      color: var(--ink);</span><span class=\"add\">    }</span><span class=\"add\">  &lt;/style&gt;</span><span class=\"ctx\">&lt;/head&gt;</span></code></pre>",
+"พิมพ์ <code>&lt;style&gt;</code> ตัวแก้ไขจะเติม <code>&lt;/style&gt;</code> ให้ จากนั้นพิมพ์กฎ 3 ข้อแรกไว้ระหว่าง style<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;title&gt;ออกกำลังกายกับฉัน&lt;/title&gt;</span><span class=\"add\">  &lt;style&gt;</span><span class=\"add\">    * { box-sizing: border-box; }</span><span class=\"add\">    :root {</span><span class=\"add\">      --bg: #fffaf3;</span><span class=\"add\">      --surface: #ffffff;</span><span class=\"add\">      --ink: #2b2118;</span><span class=\"add\">      --accent: #c2410c;</span><span class=\"add\">    }</span><span class=\"add\">    body {</span><span class=\"add\">      margin: 0;</span><span class=\"add\">      font-family: \"Prompt\", Tahoma, sans-serif;</span><span class=\"add\">      line-height: 1.6;</span><span class=\"add\">      background: var(--bg);</span><span class=\"add\">      color: var(--ink);</span><span class=\"add\">    }</span><span class=\"add\">  &lt;/style&gt;</span><span class=\"ctx\">&lt;/head&gt;</span></code></pre>",
 "ต่อจากกฎ <code>body</code> (ก่อน <code>&lt;/style&gt;</code>) พิมพ์กฎจัดความกว้าง สีหัวข้อ การ์ด และรูป<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    header, main, footer {</span><span class=\"add\">      max-width: 960px;</span><span class=\"add\">      margin: 0 auto;</span><span class=\"add\">      padding: 16px;</span><span class=\"add\">    }</span><span class=\"add\">    h1, h2 { color: var(--accent); }</span><span class=\"add\">    .card {</span><span class=\"add\">      background: var(--surface);</span><span class=\"add\">      padding: 16px;</span><span class=\"add\">      border: 1px solid #e7dccd;</span><span class=\"add\">      border-radius: 12px;</span><span class=\"add\">    }</span><span class=\"add\">    img {</span><span class=\"add\">      max-width: 100%;</span><span class=\"add\">      height: auto;</span><span class=\"add\">      border-radius: 12px;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>"
 ],
 "explain": [
@@ -912,7 +985,7 @@ const TEXT = [
 "try_": "เพิ่ม <code>justify-content: center;</code> ในกฎ <code>nav</code> เมนูจะย้ายไปอยู่กลาง ลองเปลี่ยนเป็น <code>space-between</code> ด้วย"
 },
 {
-"goal": "การ์ด 3 ใบในส่วน “เทคนิคง่าย ๆ” ที่ตอนนี้เรียงลงมาทีละใบ จะเรียงเป็นแถวเดียว 3 คอลัมน์",
+"goal": "การ์ด 3 ใบในส่วน “เคล็ดลับง่าย ๆ” ที่ตอนนี้เรียงลงมาทีละใบ จะเรียงเป็นแถวเดียว 3 คอลัมน์",
 "steps": [
 "หาบรรทัด <code>&lt;/style&gt;</code> คลิกท้ายบรรทัดก่อนหน้า แล้วกด Enter",
 "พิมพ์กฎนี้ ให้ <code>&lt;/style&gt;</code> อยู่ข้างล่าง<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    .cards {</span><span class=\"add\">      display: grid;</span><span class=\"add\">      grid-template-columns: repeat(3, 1fr);</span><span class=\"add\">      gap: 16px;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>"
@@ -923,7 +996,7 @@ const TEXT = [
 "<code>repeat(3, 1fr)</code> แบ่งเป็น 3 คอลัมน์ กว้างเท่ากัน (<code>1fr</code> คือ 1 ส่วนของพื้นที่ที่เหลือ)",
 "<code>gap: 16px</code> เว้นช่องระหว่างการ์ด"
 ],
-"see": "ส่วน “เทคนิคง่าย ๆ” มีการ์ด 3 ใบเรียงเป็นแถวเดียว กว้างเท่ากัน มีช่องว่างคั่น",
+"see": "ส่วน “เคล็ดลับง่าย ๆ” มีการ์ด 3 ใบเรียงเป็นแถวเดียว กว้างเท่ากัน มีช่องว่างคั่น",
 "trouble": [
 "การ์ดยังเรียงลงมา → ตรวจว่ามีจุดหน้า <code>.cards</code> และสะกดตรงกับ <code>class=\"cards\"</code> (มี s)",
 "การ์ดบางใบหลุดออกมานอกแถว → การ์ดใบนั้นอยู่นอก <code>&lt;div class=\"cards\"&gt;</code> ย้ายเข้าไปข้างใน",
@@ -935,7 +1008,7 @@ const TEXT = [
 "goal": "เมื่อเปิดบนมือถือ การ์ดจะเรียงลงมาทีละใบ และเมนูเรียงแนวตั้ง แทนที่จะบีบ 3 คอลัมน์จนอ่านไม่ออก",
 "steps": [
 "กดปุ่ม <b>มุมมองมือถือ</b> เหนือหน้าผลลัพธ์ก่อน แล้วดูว่าการ์ด 3 ใบแคบแค่ไหน",
-"ใน <code>&lt;head&gt;</code> ใต้บรรทัด <code>&lt;meta charset=\"UTF-8\"&gt;</code> เพิ่ม meta viewport<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;meta charset=\"UTF-8\"&gt;</span><span class=\"add\">  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</span><span class=\"ctx\">  &lt;title&gt;ถ่ายภาพมือถือกับฉัน&lt;/title&gt;</span></code></pre>",
+"ใน <code>&lt;head&gt;</code> ใต้บรรทัด <code>&lt;meta charset=\"UTF-8\"&gt;</code> เพิ่ม meta viewport<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;meta charset=\"UTF-8\"&gt;</span><span class=\"add\">  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</span><span class=\"ctx\">  &lt;title&gt;ออกกำลังกายกับฉัน&lt;/title&gt;</span></code></pre>",
 "หาบรรทัด <code>&lt;/style&gt;</code> แล้วพิมพ์ media query ไว้ก่อนหน้า <b>ต้องอยู่หลังกฎ <code>.cards</code></b><pre class=\"ctxcode\"><code><span class=\"ctx\">    .cards {</span><span class=\"ctx\">      display: grid;</span><span class=\"ctx\">      grid-template-columns: repeat(3, 1fr);</span><span class=\"ctx\">      gap: 16px;</span><span class=\"ctx\">    }</span><span class=\"add\">    @media (max-width: 600px) {</span><span class=\"add\">      .cards { grid-template-columns: 1fr; }</span><span class=\"add\">      nav { flex-direction: column; }</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
 "ดูหน้าผลลัพธ์ในมุมมองมือถือ แล้วกด <b>มุมมองเต็มจอ</b> เพื่อเทียบ"
 ],
@@ -957,7 +1030,7 @@ const TEXT = [
 {
 "goal": "ซ่อนคำตอบไว้ก่อน แล้วมีปุ่ม “ดูคำตอบ” เมื่อกด คำตอบจะแสดง กดอีกครั้งจะซ่อน",
 "steps": [
-"<b>HTML:</b> ใน section <code>faq</code> ใต้คำถาม <code>&lt;h3&gt;</code> เพิ่มปุ่ม และใส่ <code>class=\"hidden\"</code> ที่ย่อหน้าคำตอบ<pre class=\"ctxcode\"><code><span class=\"ctx\">      &lt;h3&gt;ต้องใช้กล้องแพงไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;button id=\"faqBtn\" class=\"btn\" aria-expanded=\"false\"&gt;ดูคำตอบ&lt;/button&gt;</span><span class=\"chg\">      &lt;p id=\"faqAnswer\" class=\"hidden\"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง&lt;/p&gt;</span></code></pre>",
+"<b>HTML:</b> ใน section <code>faq</code> ใต้คำถาม <code>&lt;h3&gt;</code> เพิ่มปุ่ม และใส่ <code>class=\"hidden\"</code> ที่ย่อหน้าคำตอบ<pre class=\"ctxcode\"><code><span class=\"ctx\">      &lt;h3&gt;ต้องเข้ายิมไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;button id=\"faqBtn\" class=\"btn\" aria-expanded=\"false\"&gt;ดูคำตอบ&lt;/button&gt;</span><span class=\"chg\">      &lt;p id=\"faqAnswer\" class=\"hidden\"&gt;ไม่ต้อง เดินเร็ว วิ่ง หรือกระโดดเชือกที่บ้านก็เริ่มได้เลย สำคัญคือทำสม่ำเสมอ&lt;/p&gt;</span></code></pre>",
 "<b>CSS:</b> ก่อน <code>&lt;/style&gt;</code> (ต่อจาก @media) เพิ่มสไตล์ปุ่ม และ class ที่ใช้ซ่อน<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    .btn {</span><span class=\"add\">      background: var(--accent);</span><span class=\"add\">      color: var(--surface);</span><span class=\"add\">      border: 0;</span><span class=\"add\">      padding: 8px 16px;</span><span class=\"add\">      border-radius: 8px;</span><span class=\"add\">      font: inherit;</span><span class=\"add\">      cursor: pointer;</span><span class=\"add\">    }</span><span class=\"add\">    .hidden { display: none; }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
 "<b>JavaScript:</b> เลื่อนลงไปล่างสุด ใต้ <code>&lt;/footer&gt;</code> และก่อน <code>&lt;/body&gt;</code> พิมพ์<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/footer&gt;</span><span class=\"add\">  &lt;script&gt;</span><span class=\"add\">    const faqBtn = document.querySelector(\"#faqBtn\");</span><span class=\"add\">    const faqAnswer = document.querySelector(\"#faqAnswer\");</span><span class=\"add\">    faqBtn.addEventListener(\"click\", function () {</span><span class=\"add\">      faqAnswer.classList.toggle(\"hidden\");</span><span class=\"add\">    });</span><span class=\"add\">  &lt;/script&gt;</span><span class=\"ctx\">&lt;/body&gt;</span></code></pre>",
 "กดปุ่ม “ดูคำตอบ” ในหน้าผลลัพธ์ 2–3 ครั้ง"
@@ -981,7 +1054,7 @@ const TEXT = [
 {
 "goal": "มีปุ่ม “สลับโหมดสี” ที่ส่วนหัว เมื่อกด ทั้งหน้าเปลี่ยนเป็นพื้นเข้ม ตัวอักษรสว่าง กดอีกครั้งกลับเป็นแบบเดิม",
 "steps": [
-"<b>HTML:</b> ใน <code>&lt;header&gt;</code> ใต้ย่อหน้าแนะนำ เพิ่มปุ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    &lt;p&gt;แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ&lt;/p&gt;</span><span class=\"add\">    &lt;button id=\"themeBtn\" class=\"btn\"&gt;สลับโหมดสี&lt;/button&gt;</span><span class=\"ctx\">    &lt;nav&gt;</span></code></pre>",
+"<b>HTML:</b> ใน <code>&lt;header&gt;</code> ใต้ย่อหน้าแนะนำ เพิ่มปุ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    &lt;p&gt;ชวนเพื่อนมาขยับร่างกาย จากเด็ก ม.4 ที่ชอบออกกำลังกาย&lt;/p&gt;</span><span class=\"add\">    &lt;button id=\"themeBtn\" class=\"btn\"&gt;สลับโหมดสี&lt;/button&gt;</span><span class=\"ctx\">    &lt;nav&gt;</span></code></pre>",
 "<b>CSS:</b> ใต้กฎ <code>.hidden</code> เพิ่มชุดสีของโหมดมืด ใช้ชื่อตัวแปรเดิม แต่เปลี่ยนค่า<pre class=\"ctxcode\"><code><span class=\"ctx\">    .hidden { display: none; }</span><span class=\"add\">    body.dark {</span><span class=\"add\">      --bg: #1c1917;</span><span class=\"add\">      --surface: #292524;</span><span class=\"add\">      --ink: #f5f5f4;</span><span class=\"add\">      --accent: #fb923c;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
 "<b>JavaScript:</b> ใน <code>&lt;script&gt;</code> เดิม ใต้ <code>});</code> ของปุ่มคำตอบ และก่อน <code>&lt;/script&gt;</code> เพิ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    });</span><span class=\"add\">    const themeBtn = document.querySelector(\"#themeBtn\");</span><span class=\"add\">    themeBtn.addEventListener(\"click\", function () {</span><span class=\"add\">      document.body.classList.toggle(\"dark\");</span><span class=\"add\">    });</span><span class=\"ctx\">  &lt;/script&gt;</span></code></pre>",
 "กดปุ่ม “สลับโหมดสี” ในหน้าผลลัพธ์"
@@ -1001,12 +1074,40 @@ const TEXT = [
 "try_": "ลองลบ <code>&lt;script&gt;</code> ทั้งก้อนชั่วคราว แล้วกดปุ่มทั้งสอง จะเห็นว่าหน้าตายังอยู่ (HTML, CSS) แต่กดแล้วไม่มีอะไรเกิดขึ้น เพราะไม่มี JavaScript คอยฟังการคลิก (กด Ctrl+Z เพื่อเอากลับ)"
 },
 {
-"goal": "เปลี่ยนเนื้อหาจากเว็บถ่ายภาพตัวอย่าง ให้เป็นเว็บงานอดิเรกหรือสิ่งที่คุณสนใจ แล้วนำขึ้น GitHub Pages เป็นไฟล์ <code>myhobby.html</code> นี่คืองานที่ต้องส่งครู (เว็บตัวอย่างไม่ต้องส่ง)",
+"goal": "เพิ่มส่วน “คำนวณ BMI” ที่มีช่องกรอกน้ำหนักและส่วนสูง เมื่อกดปุ่ม หน้าเว็บจะแสดงค่า BMI เป็นตัวเลข (ยังไม่ต้องแปลผล)",
 "steps": [
-"แก้เนื้อหาในโค้ดด้านซ้ายให้เป็นงานอดิเรกของคุณทั้งหมด ทั้งชื่อเว็บ หัวข้อ การ์ด รูป คำถาม และชื่อผู้จัดทำ จนเช็กลิสต์ด้านขวาผ่านทุกข้อ แล้วกด <b>คัดลอกโค้ด</b>",
+"<b>HTML:</b> ในเมนู ใต้ลิงก์ “เคล็ดลับ” เพิ่มลิงก์ไปส่วน BMI<pre class=\"ctxcode\"><code><span class=\"ctx\">      &lt;a href=\"#tips\"&gt;เคล็ดลับ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#bmi\"&gt;BMI&lt;/a&gt;</span><span class=\"ctx\">      &lt;a href=\"#gallery\"&gt;รูปภาพ&lt;/a&gt;</span></code></pre>",
+"<b>HTML:</b> หา <code>&lt;section id=\"gallery\"&gt;</code> แล้วพิมพ์ section ใหม่ไว้ข้างบน<pre class=\"ctxcode\"><code><span class=\"add\">    &lt;section id=\"bmi\"&gt;</span><span class=\"add\">      &lt;h2&gt;คำนวณ BMI&lt;/h2&gt;</span><span class=\"add\">      &lt;p&gt;กรอกน้ำหนักและส่วนสูง แล้วกดปุ่ม&lt;/p&gt;</span><span class=\"add\">      &lt;label&gt;น้ำหนัก (กิโลกรัม) &lt;input id=\"weight\" type=\"number\" placeholder=\"เช่น 50\"&gt;&lt;/label&gt;</span><span class=\"add\">      &lt;label&gt;ส่วนสูง (เซนติเมตร) &lt;input id=\"height\" type=\"number\" placeholder=\"เช่น 160\"&gt;&lt;/label&gt;</span><span class=\"add\">      &lt;button id=\"bmiBtn\" class=\"btn\"&gt;คำนวณ&lt;/button&gt;</span><span class=\"add\">      &lt;p id=\"bmiResult\"&gt;&lt;/p&gt;</span><span class=\"add\">    &lt;/section&gt;</span><span class=\"ctx\">    &lt;section id=\"gallery\"&gt;</span></code></pre>",
+"<b>CSS:</b> ใต้กฎ <code>body.dark</code> และก่อน <code>&lt;/style&gt;</code> เพิ่ม 2 กฎ ให้ช่องกรอกอยู่คนละบรรทัดและอ่านง่าย<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    #bmi label { display: block; margin: 8px 0; }</span><span class=\"add\">    #bmi input { font: inherit; padding: 6px 10px; width: 120px; }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
+"<b>JavaScript:</b> ใน <code>&lt;script&gt;</code> เดิม ใต้ <code>});</code> ของปุ่มโหมดสี และก่อน <code>&lt;/script&gt;</code> เพิ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    });</span><span class=\"add\">    const bmiBtn = document.querySelector(\"#bmiBtn\");</span><span class=\"add\">    const weightInput = document.querySelector(\"#weight\");</span><span class=\"add\">    const heightInput = document.querySelector(\"#height\");</span><span class=\"add\">    const bmiResult = document.querySelector(\"#bmiResult\");</span><span class=\"add\">    bmiBtn.addEventListener(\"click\", function () {</span><span class=\"add\">      const weight = Number(weightInput.value);</span><span class=\"add\">      const height = Number(heightInput.value) / 100;</span><span class=\"add\">      const bmi = weight / (height * height);</span><span class=\"add\">      bmiResult.textContent = \"BMI ของคุณคือ \" + bmi.toFixed(1);</span><span class=\"add\">    });</span><span class=\"ctx\">  &lt;/script&gt;</span></code></pre>",
+"ในหน้าผลลัพธ์ กดเมนู “BMI” กรอกน้ำหนัก 50 และส่วนสูง 160 แล้วกด “คำนวณ”"
+],
+"explain": [
+"ยังเป็น 3 ขั้นเดิม คือ หาปุ่ม → รอคลิก → เปลี่ยนหน้าเว็บ ที่เพิ่มมาคือ ตอนกดปุ่ม ให้อ่านตัวเลขจากช่องกรอกแล้วคำนวณก่อน",
+"<code>&lt;input type=\"number\"&gt;</code> คือช่องให้ผู้ใช้พิมพ์ตัวเลข ส่วน <code>&lt;label&gt;</code> คือคำที่บอกว่าช่องนี้ให้กรอกอะไร",
+"<code>weightInput.value</code> อ่านสิ่งที่ผู้ใช้พิมพ์ในช่อง ค่าที่ได้เป็น “ข้อความ” ยังไม่ใช่ตัวเลข",
+"<code>Number(...)</code> เปลี่ยนข้อความเป็นตัวเลข จะได้นำไปคำนวณได้",
+"สูตร BMI ใช้ส่วนสูงเป็นเมตร จึง <code>/ 100</code> ก่อน (160 ซม. = 1.6 ม.) แล้วคิด น้ำหนัก ÷ (ส่วนสูง × ส่วนสูง) ใน JavaScript ใช้ <code>*</code> แทนคูณ และ <code>/</code> แทนหาร",
+"<code>bmi.toFixed(1)</code> ปัดให้เหลือทศนิยม 1 ตำแหน่ง เช่น 19.53125 เป็น 19.5",
+"<code>\"BMI ของคุณคือ \" + ...</code> เครื่องหมาย <code>+</code> ต่อข้อความกับตัวเลขเข้าด้วยกัน แล้ว <code>textContent</code> นำไปแสดงในย่อหน้า bmiResult"
+],
+"see": "ส่วน “คำนวณ BMI” มีช่องกรอก 2 ช่องกับปุ่ม “คำนวณ” กรอก 50 กับ 160 แล้วกดปุ่ม จะเห็น “BMI ของคุณคือ 19.5” ใต้ปุ่ม ลองเปลี่ยนตัวเลขแล้วกดใหม่ ผลต้องเปลี่ยนตาม",
+"trouble": [
+"ขึ้นว่า NaN → ยังไม่ได้กรอกตัวเลข หรือสะกด <code>.value</code> ผิด",
+"ขึ้นว่า Infinity → ช่องส่วนสูงยังว่างหรือเป็น 0 (หารด้วย 0 ไม่ได้)",
+"ได้ตัวเลขแปลก ๆ เช่น 0.0 หรือ 50.0 → ลืม <code>/ 100</code> ที่ส่วนสูง หรือลืมวงเล็บใน <code>(height * height)</code>",
+"มีแถบส้ม “Cannot read properties of null” → id ใน querySelector ไม่ตรงกับ HTML เช่น <code>\"#weight\"</code> ต้องตรงกับ <code>id=\"weight\"</code>",
+"มีแถบส้ม “has already been declared” → ใช้ชื่อตัวแปรซ้ำกับของเดิม ให้ตั้งชื่อใหม่"
+],
+"try_": "ใช้วิธีเดียวกันทำเครื่องคิดเลขแบบอื่น เช่น กรอกจำนวนนาทีที่ออกกำลังกายต่อวัน แล้วคูณ 7 เพื่อแสดงจำนวนนาทีต่อสัปดาห์"
+},
+{
+"goal": "เปลี่ยนเนื้อหาจากเว็บออกกำลังกายตัวอย่าง ให้เป็นเว็บงานอดิเรกหรือสิ่งที่คุณสนใจ แล้วนำขึ้น GitHub Pages เป็นไฟล์ <code>myhobby.html</code> นี่คืองานที่ต้องส่งครู (เว็บตัวอย่างไม่ต้องส่ง)",
+"steps": [
+"แก้เนื้อหาในโค้ดด้านซ้ายให้เป็นงานอดิเรกของคุณทั้งหมด ทั้งชื่อเว็บ หัวข้อ การ์ด รูป คำถาม และชื่อผู้จัดทำ จนเช็กลิสต์ด้านขวาผ่านทุกข้อ แล้วกด <b>คัดลอกโค้ด</b> (ส่วนคำนวณ BMI จะเก็บไว้ก็ได้ หรือเปลี่ยนเป็นการคำนวณเรื่องอื่นที่เข้ากับงานอดิเรกของคุณก็ได้)",
 "เข้า <a href=\"https://github.com/new\" target=\"_blank\" rel=\"noopener\">github.com/new</a> ตั้งชื่อ repository เช่น <code>my-site</code> เลือก <b>Public</b> แล้วกด <b>Create repository</b>",
 "กด <b>Add file → Create new file</b> ตั้งชื่อไฟล์ <code>myhobby.html</code> (ตัวพิมพ์เล็กทั้งหมด) วางโค้ด แล้วกด <b>Commit changes</b>",
-"ถ้าใช้รูป กด <b>Add file → Upload files</b> อัปโหลดรูปที่ชื่อตรงกับใน <code>src</code> เช่น <code>sunset.jpg</code>",
+"ถ้าใช้รูป กด <b>Add file → Upload files</b> อัปโหลดรูปที่ชื่อตรงกับใน <code>src</code> เช่น <code>track.jpg</code>",
 "ไปที่ <b>Settings → Pages</b> ตรง Branch เลือก <code>main</code> แล้วกด <b>Save</b>",
 "รอ 1–2 นาที แล้วเปิด <code>https://ชื่อผู้ใช้.github.io/my-site/myhobby.html</code> บนมือถือ ลองกดเมนูและปุ่มทุกปุ่ม",
 "ส่งลิงก์เต็มนี้ให้ครู ต้องมี <code>/myhobby.html</code> ต่อท้าย เช่น <code>https://somchai-m4.github.io/my-site/myhobby.html</code>"
@@ -1025,16 +1126,16 @@ const LEGEND = "<p class=\"legend\"><span class=\"sw add\"></span>บรรท�
 steps.forEach((s,i)=>Object.assign(s,TEXT[i]));
 
 /* ---------- state ---------- */
-const KEY='w3-site-lab-v2';
-let state={step:0, code:S0, done:[], mobile:false, elToggled:false, bodyToggled:false};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s.code==='string'){state=Object.assign(state,s); state.elToggled=false; state.bodyToggled=false;}}catch(e){}
+const KEY='w3-site-lab-v3';
+let state={step:0, code:S0, done:[], mobile:false, elToggled:false, bodyToggled:false, calcShown:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s.code==='string'){state=Object.assign(state,s); state.elToggled=false; state.bodyToggled=false; state.calcShown=false;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({step:state.step,code:state.code,done:state.done,mobile:state.mobile}));}catch(e){}}
 
 const $=id=>document.getElementById(id);
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#DDF4E8"/><path d="M20 82l34-36 24 24 16-14 46 26z" fill="#2FB57A" opacity=".55"/><circle cx="116" cy="30" r="10" fill="#2FB57A"/></svg>');
 
 /* harness injected into the preview: reports JS errors, element/body class changes, and swaps missing images for a placeholder. Kept on one line so line numbers match the editor. */
-const HARNESS='<script>(function(){var P='+JSON.stringify(PH)+';window.onerror=function(m,s,l){parent.postMessage({lab:1,err:m,line:l},"*")};document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.ph){t.dataset.ph=1;t.src=P}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:"smooth"});return}e.preventDefault();parent.postMessage({lab:1,link:h},"*")}});document.addEventListener("DOMContentLoaded",function(){new MutationObserver(function(ms){ms.forEach(function(m){if(m.attributeName==="class"&&m.target.dataset.ph)return;parent.postMessage({lab:1,toggled:m.target===document.body||m.target===document.documentElement?"body":"el"},"*")})}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class","hidden","style"]})})})();<\/script>';
+const HARNESS='<script>(function(){var P='+JSON.stringify(PH)+';window.onerror=function(m,s,l){parent.postMessage({lab:1,err:m,line:l},"*")};document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.ph){t.dataset.ph=1;t.src=P}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:"smooth"});return}e.preventDefault();parent.postMessage({lab:1,link:h},"*")}});document.addEventListener("DOMContentLoaded",function(){new MutationObserver(function(ms){ms.forEach(function(m){if(m.attributeName==="class"&&m.target.dataset.ph)return;parent.postMessage({lab:1,toggled:m.target===document.body||m.target===document.documentElement?"body":"el"},"*")})}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class","hidden","style"]});new MutationObserver(function(ms){ms.forEach(function(m){var t=m.target.nodeType===3?m.target.parentNode:m.target;if(!t||(t.closest&&t.closest("button")))return;var x=t.textContent||"";if(/[0-9]/.test(x)&&!/NaN|Infinity/.test(x))parent.postMessage({lab:1,calc:1},"*")})}).observe(document.body,{childList:true,subtree:true,characterData:true})})})();<\/script>';
 
 function withHarness(code){
   const m=code.match(/<head[^>]*>/i);
@@ -1063,6 +1164,7 @@ window.addEventListener('message',e=>{
   if(d.err){ $('err').hidden=false; $('err').textContent='JavaScript ผิดพลาดที่บรรทัด '+d.line+': '+d.err; }
   if(d.toggled==='el' && !state.elToggled){ state.elToggled=true; runChecks(); }
   if(d.toggled==='body' && !state.bodyToggled){ state.bodyToggled=true; runChecks(); }
+  if(d.calc && !state.calcShown){ state.calcShown=true; runChecks(); }
   if(d.link){ toast('ลิงก์นี้จะพาไปที่ '+d.link+' เมื่อเว็บขึ้นออนไลน์'); }
 });
 
@@ -1116,8 +1218,8 @@ function runChecks(){
 function drawFinal(){
   const c=make(state.code); const rows=[];
   steps.forEach((s,i)=>{ if(!s.checks) return; const ok=s.checks.every(([l,fn])=>{try{return !!fn(c);}catch(e){return false}}); rows.push({label:`ขั้นที่ ${i+1}: ${s.title}`,ok}); });
-  const example=/ถ่ายภาพมือถือกับฉัน|ต้องใช้กล้องแพงไหม/.test(state.code);
-  rows.push({label:'เปลี่ยนเนื้อหาตัวอย่าง (ถ่ายภาพมือถือ) เป็นงานอดิเรกของคุณแล้ว',ok:!example});
+  const example=/ออกกำลังกายกับฉัน|ต้องเข้ายิมไหม|ลู่วิ่งในสนามโรงเรียนตอนเย็น/.test(state.code);
+  rows.push({label:'เปลี่ยนเนื้อหาตัวอย่าง (ออกกำลังกาย) เป็นงานอดิเรกของคุณแล้ว',ok:!example});
   rows.push({label:'ใส่ชื่อผู้จัดทำแทน “ชื่อ-สกุล ชั้น เลขที่” แล้ว',ok:!/ชื่อ-สกุล ชั้น เลขที่/.test(state.code)});
   const n=rows.filter(r=>r.ok).length;
   $('checks').innerHTML=`<h3>เช็กลิสต์ก่อนส่ง <span class="score ${n===rows.length?'ok':''}">${n}/${rows.length}</span></h3>
@@ -1142,7 +1244,7 @@ $('copyBtn').onclick=copyCode;
 
 function go(i){
   if(i<0||i>=steps.length) return;
-  state.step=i; state.elToggled=false; state.bodyToggled=false; save();
+  state.step=i; state.elToggled=false; state.bodyToggled=false; state.calcShown=false; save();
   drawRail(); drawLesson(); runChecks(); render();
   if(window.innerWidth<=900) $('lesson').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -1238,13 +1340,6 @@ const QUIZ = [
   ex:"ทุกที่ที่ใช้ <code>var(--accent)</code> จะอ่านค่าจากตัวแปรเดียวกัน แก้ค่าใน <code>:root</code> ที่เดียว สีทั้งเว็บจะเปลี่ยนตาม และเป็นเหตุผลที่ทำโหมดมืดได้ง่าย"
  },
  {
-  q:"กล่องกว้าง <code>width: 300px</code> มี <code>padding: 20px</code> และ <code>border: 5px</code> ถ้าใส่ <code>box-sizing: border-box</code> กล่องจะกว้างเท่าไรบนจอ",
-  code:null,
-  opts:["300px","340px","350px","250px"],
-  a:0,
-  ex:"<code>border-box</code> ทำให้ width นับรวม padding และ border แล้ว กล่องจึงกว้าง 300px พอดี ถ้าไม่ใส่ (ค่าเริ่มต้น content-box) กล่องจะกว้าง 300 + 20×2 + 5×2 = 350px"
- },
- {
   q:"ต้องการให้เมนู 4 ลิงก์เรียงเป็นแถวเดียวกันและมีระยะห่างเท่ากัน ควรเขียน CSS แบบใด",
   code:null,
   opts:["<code>nav a { display: flex; }</code>","<code>nav { display: flex; gap: 12px; }</code>","<code>nav { display: block; }</code>","<code>nav { float: center; }</code>"],
@@ -1285,9 +1380,16 @@ const QUIZ = [
   opts:["สะกด addEventListener ผิด","JavaScript ทำงานก่อนที่ปุ่มจะถูกสร้าง querySelector จึงหาไม่เจอและได้ค่า null","ปุ่มต้องใช้ class แทน id","เบราว์เซอร์ไม่รองรับ JavaScript"],
   a:1,
   ex:"เบราว์เซอร์อ่าน HTML จากบนลงล่าง ถ้า script อยู่ใน head ปุ่มยังไม่มีในหน้า <code>querySelector</code> จึงได้ <code>null</code> แก้โดยย้าย <code>&lt;script&gt;</code> ไปไว้ก่อน <code>&lt;/body&gt;</code>"
+ },
+ {
+  q:"ผู้ใช้กรอกน้ำหนัก 50 และส่วนสูง 160 แล้วกดปุ่ม โค้ดนี้จะแสดงข้อความใด",
+  code:"const weight = Number(weightInput.value);\nconst height = Number(heightInput.value) / 100;\nconst bmi = weight / (height * height);\nbmiResult.textContent = \"BMI ของคุณคือ \" + bmi.toFixed(1);",
+  opts:["BMI ของคุณคือ 19.5","BMI ของคุณคือ 0.0","BMI ของคุณคือ 50.0","BMI ของคุณคือ bmi.toFixed(1)"],
+  a:0,
+  ex:"ส่วนสูง 160 ÷ 100 = 1.6 เมตร แล้ว 50 ÷ (1.6 × 1.6) = 19.53… <code>toFixed(1)</code> ปัดเหลือทศนิยม 1 ตำแหน่ง จึงได้ 19.5 ส่วนเครื่องหมาย <code>+</code> ต่อข้อความกับตัวเลขเข้าด้วยกัน"
  }
 ];
-setupQuiz(QUIZ, "w3-quiz-v1");
+setupQuiz(QUIZ, "w3-quiz-v2");
 
 /* ===== ตัวอย่างโต้ตอบในแท็บเนื้อหา ===== */
 (function(){
@@ -1299,6 +1401,8 @@ setupQuiz(QUIZ, "w3-quiz-v1");
   if(fb) fb.addEventListener('click',()=>{ans.hidden=!ans.hidden; fb.textContent=ans.hidden?'ดูคำตอบ':'ซ่อนคำตอบ'; fb.setAttribute('aria-expanded',!ans.hidden);});
   const tb=document.getElementById('demoTheme');
   if(tb) tb.addEventListener('click',()=>site.classList.toggle('dark'));
+  const bb=document.getElementById('demoBmi');
+  if(bb) bb.addEventListener('click',()=>{const w=Number(document.getElementById('demoW').value); const h=Number(document.getElementById('demoH').value)/100; const bmi=w/(h*h); document.getElementById('demoBmiOut').textContent='BMI ของคุณคือ '+bmi.toFixed(1);});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]'); if(b){const t=document.getElementById(b.dataset.scroll); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}});
 })();
 </script>
