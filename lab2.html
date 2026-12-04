@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แลปที่ 2 · สร้างเว็บไซต์ 1 หน้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+.CodeMirror {font-family: monospace;height: 300px;color: black;direction: ltr;}.CodeMirror-lines {padding: 4px 0;}.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like {padding: 0 4px;}.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {background-color: white;}.CodeMirror-gutters {border-right: 1px solid #ddd;background-color: #f7f7f7;white-space: nowrap;}.CodeMirror-linenumbers {}.CodeMirror-linenumber {padding: 0 3px 0 5px;min-width: 20px;text-align: right;color: #999;white-space: nowrap;}.CodeMirror-guttermarker { color: black; }.CodeMirror-guttermarker-subtle { color: #999; }.CodeMirror-cursor {border-left: 1px solid black;border-right: none;width: 0;}.CodeMirror div.CodeMirror-secondarycursor {border-left: 1px solid silver;}.cm-fat-cursor .CodeMirror-cursor {width: auto;border: 0 !important;background: #7e7;}.cm-fat-cursor div.CodeMirror-cursors {z-index: 1;}.cm-fat-cursor .CodeMirror-line::selection,.cm-fat-cursor .CodeMirror-line > span::selection,.cm-fat-cursor .CodeMirror-line > span > span::selection { background: transparent; }.cm-fat-cursor .CodeMirror-line::-moz-selection,.cm-fat-cursor .CodeMirror-line > span::-moz-selection,.cm-fat-cursor .CodeMirror-line > span > span::-moz-selection { background: transparent; }.cm-fat-cursor { caret-color: transparent; }@-moz-keyframes blink {0% {}50% { background-color: transparent; }100% {}}@-webkit-keyframes blink {0% {}50% { background-color: transparent; }100% {}}@keyframes blink {0% {}50% { background-color: transparent; }100% {}}.CodeMirror-overwrite .CodeMirror-cursor {}.cm-tab { display: inline-block; text-decoration: inherit; }.CodeMirror-rulers {position: absolute;left: 0; right: 0; top: -50px; bottom: 0;overflow: hidden;}.CodeMirror-ruler {border-left: 1px solid #ccc;top: 0; bottom: 0;position: absolute;}.cm-s-default .cm-header {color: blue;}.cm-s-default .cm-quote {color: #090;}.cm-negative {color: #d44;}.cm-positive {color: #292;}.cm-header, .cm-strong {font-weight: bold;}.cm-em {font-style: italic;}.cm-link {text-decoration: underline;}.cm-strikethrough {text-decoration: line-through;}.cm-s-default .cm-keyword {color: #708;}.cm-s-default .cm-atom {color: #219;}.cm-s-default .cm-number {color: #164;}.cm-s-default .cm-def {color: #00f;}.cm-s-default .cm-variable,.cm-s-default .cm-punctuation,.cm-s-default .cm-property,.cm-s-default .cm-operator {}.cm-s-default .cm-variable-2 {color: #05a;}.cm-s-default .cm-variable-3, .cm-s-default .cm-type {color: #085;}.cm-s-default .cm-comment {color: #a50;}.cm-s-default .cm-string {color: #a11;}.cm-s-default .cm-string-2 {color: #f50;}.cm-s-default .cm-meta {color: #555;}.cm-s-default .cm-qualifier {color: #555;}.cm-s-default .cm-builtin {color: #30a;}.cm-s-default .cm-bracket {color: #997;}.cm-s-default .cm-tag {color: #170;}.cm-s-default .cm-attribute {color: #00c;}.cm-s-default .cm-hr {color: #999;}.cm-s-default .cm-link {color: #00c;}.cm-s-default .cm-error {color: #f00;}.cm-invalidchar {color: #f00;}.CodeMirror-composing { border-bottom: 2px solid; }div.CodeMirror span.CodeMirror-matchingbracket {color: #0b0;}div.CodeMirror span.CodeMirror-nonmatchingbracket {color: #a22;}.CodeMirror-matchingtag { background: rgba(255, 150, 0, .3); }.CodeMirror-activeline-background {background: #e8f2ff;}.CodeMirror {position: relative;overflow: hidden;background: white;}.CodeMirror-scroll {overflow: scroll !important;margin-bottom: -50px; margin-right: -50px;padding-bottom: 50px;height: 100%;outline: none;position: relative;z-index: 0;}.CodeMirror-sizer {position: relative;border-right: 50px solid transparent;}.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {position: absolute;z-index: 6;display: none;outline: none;}.CodeMirror-vscrollbar {right: 0; top: 0;overflow-x: hidden;overflow-y: scroll;}.CodeMirror-hscrollbar {bottom: 0; left: 0;overflow-y: hidden;overflow-x: scroll;}.CodeMirror-scrollbar-filler {right: 0; bottom: 0;}.CodeMirror-gutter-filler {left: 0; bottom: 0;}.CodeMirror-gutters {position: absolute; left: 0; top: 0;min-height: 100%;z-index: 3;}.CodeMirror-gutter {white-space: normal;height: 100%;display: inline-block;vertical-align: top;margin-bottom: -50px;}.CodeMirror-gutter-wrapper {position: absolute;z-index: 4;background: none !important;border: none !important;}.CodeMirror-gutter-background {position: absolute;top: 0; bottom: 0;z-index: 4;}.CodeMirror-gutter-elt {position: absolute;cursor: default;z-index: 4;}.CodeMirror-gutter-wrapper ::selection { background-color: transparent }.CodeMirror-gutter-wrapper ::-moz-selection { background-color: transparent }.CodeMirror-lines {cursor: text;min-height: 1px;}.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like {-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;border-width: 0;background: transparent;font-family: inherit;font-size: inherit;margin: 0;white-space: pre;word-wrap: normal;line-height: inherit;color: inherit;z-index: 2;position: relative;overflow: visible;-webkit-tap-highlight-color: transparent;-webkit-font-variant-ligatures: contextual;font-variant-ligatures: contextual;}.CodeMirror-wrap pre.CodeMirror-line,.CodeMirror-wrap pre.CodeMirror-line-like {word-wrap: break-word;white-space: pre-wrap;word-break: normal;}.CodeMirror-linebackground {position: absolute;left: 0; right: 0; top: 0; bottom: 0;z-index: 0;}.CodeMirror-linewidget {position: relative;z-index: 2;padding: 0.1px;}.CodeMirror-widget {}.CodeMirror-rtl pre { direction: rtl; }.CodeMirror-code {outline: none;}.CodeMirror-scroll,.CodeMirror-sizer,.CodeMirror-gutter,.CodeMirror-gutters,.CodeMirror-linenumber {-moz-box-sizing: content-box;box-sizing: content-box;}.CodeMirror-measure {position: absolute;width: 100%;height: 0;overflow: hidden;visibility: hidden;}.CodeMirror-cursor {position: absolute;pointer-events: none;}.CodeMirror-measure pre { position: static; }div.CodeMirror-cursors {visibility: hidden;position: relative;z-index: 3;}div.CodeMirror-dragcursors {visibility: visible;}.CodeMirror-focused div.CodeMirror-cursors {visibility: visible;}.CodeMirror-selected { background: #d9d9d9; }.CodeMirror-focused .CodeMirror-selected { background: #d7d4f0; }.CodeMirror-crosshair { cursor: crosshair; }.CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background: #d7d4f0; }.CodeMirror-line::-moz-selection, .CodeMirror-line > span::-moz-selection, .CodeMirror-line > span > span::-moz-selection { background: #d7d4f0; }.cm-searching {background-color: #ffa;background-color: rgba(255, 255, 0, .4);}.cm-force-border { padding-right: .1px; }@media print {.CodeMirror div.CodeMirror-cursors {visibility: hidden;}}.cm-tab-wrap-hack:after { content: ''; }span.CodeMirror-selectedtext { background: none; }
+/* Layout: brand bar + step rail on top; left = lesson card over code editor, right = live browser preview over automatic checks */
+:root{
+  --bg:#F3F7F5; --surface:#FFFFFF; --surface-2:#EEF3F1; --line:#D9E3DE;
+  --ink:#1D1B33; --muted:#5E6472; --navy:#1800AD; --navy-soft:#ECEAFB;
+  --green:#2FB57A; --green-ink:#197A50; --mint:#DDF4E8; --warn:#C2410C; --warn-soft:#FFF1E8;
+  --code-bg:#FBFCFC; --cm-tag:#1800AD; --cm-attr:#197A50; --cm-str:#B4410F; --cm-com:#8A93A0; --cm-prop:#6B21A8;
+  --font:"Prompt","Leelawadee UI","Tahoma",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116;
+  --code-bg:#141622; --cm-tag:#A79EFF; --cm-attr:#6FDCAA; --cm-str:#FFB07A; --cm-com:#6C7388; --cm-prop:#E1A6FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116;
+  --code-bg:#141622; --cm-tag:#A79EFF; --cm-attr:#6FDCAA; --cm-str:#FFB07A; --cm-com:#6C7388; --cm-prop:#E1A6FF; color-scheme:dark}
+*{box-sizing:border-box}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100%;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px;gap:10px}
+/* top */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green-ink);font-family:var(--mono);font-weight:600;font-size:13px;flex:none}
+.brand h2{font-size:17px;margin:0;color:var(--navy);font-weight:600;line-height:1.2;text-wrap:balance}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:32px;min-width:32px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.pill:hover{border-color:var(--green);color:var(--ink)}
+.pill.done{background:var(--mint);border-color:transparent;color:var(--green-ink)}
+.pill.cur{background:var(--navy);border-color:var(--navy);color:var(--surface)}
+.pill .lbl{display:none}
+.pill.cur .lbl{display:inline}
+/* main grid */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.lesson{padding:14px 16px;overflow:auto;max-height:42%;flex:none}
+.lesson .kicker{color:var(--green-ink);font-size:12px;font-weight:600;letter-spacing:.02em}
+.lesson h2{margin:2px 0 4px;font-size:20px;color:var(--navy);line-height:1.3;text-wrap:balance}
+.lesson .why{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lesson ol{margin:0 0 10px;padding-left:20px}
+.lesson li{margin:3px 0}
+.lesson code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--cm-tag)}
+.lesson pre{font-family:var(--mono);font-size:13px;background:var(--surface-2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:6px 0 10px;line-height:1.5}
+.lesson pre code{background:none;padding:0;color:var(--ink)}
+.w1{display:flex;gap:10px;align-items:flex-start;background:var(--navy-soft);border-radius:8px;padding:8px 12px;font-size:13.5px;margin:6px 0 10px}
+.w1 b{color:var(--navy)}
+details.hint{font-size:14px}
+details.hint summary{cursor:pointer;color:var(--green-ink);font-weight:500}
+.editor-card{flex:1;min-height:220px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.bar .file{font-family:var(--mono);color:var(--ink);font-weight:600}
+.bar .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--green);background:var(--surface-2)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{filter:brightness(.95);background:var(--green)}
+:root[data-theme="dark"] .btn.primary{color:#0B1A13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0B1A13}}
+.btn.ghost{border-color:transparent;background:transparent}
+.cmwrap{flex:1;min-height:0;position:relative}
+.CodeMirror{height:100%;position:absolute;inset:0;font-family:var(--mono);font-size:14px;line-height:1.55;background:var(--code-bg);color:var(--ink)}
+.CodeMirror-gutters{background:var(--code-bg);border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:var(--cm-com)}
+.CodeMirror-cursor{border-left:2px solid var(--green)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:var(--mint)!important}
+.CodeMirror-matchingtag{background:var(--navy-soft)}
+.cm-s-default .cm-tag{color:var(--cm-tag);font-weight:600}
+.cm-s-default .cm-bracket{color:var(--cm-tag)}
+.cm-s-default .cm-attribute{color:var(--cm-attr)}
+.cm-s-default .cm-string{color:var(--cm-str)}
+.cm-s-default .cm-comment{color:var(--cm-com);font-style:italic}
+.cm-s-default .cm-property{color:var(--cm-prop)}
+.cm-s-default .cm-qualifier,.cm-s-default .cm-builtin{color:var(--cm-tag)}
+.cm-s-default .cm-keyword,.cm-s-default .cm-def{color:var(--cm-prop)}
+.cm-s-default .cm-atom,.cm-s-default .cm-number,.cm-s-default .cm-variable-2{color:var(--cm-attr)}
+.cm-s-default .cm-meta{color:var(--cm-com)}
+.cm-s-default .cm-variable,.cm-s-default .cm-variable-3{color:var(--ink)}
+.confirm{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--warn-soft);font-size:13px;flex-wrap:wrap}
+/* preview */
+.preview{flex:1;min-height:240px;display:flex;flex-direction:column;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.addr{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+.live{font-size:12px;color:var(--green-ink);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+iframe{flex:1;border:0;width:100%;background:#fff}
+.err{background:var(--warn-soft);color:var(--warn);font-size:13px;padding:6px 12px;font-family:var(--mono)}
+.checks{padding:12px 16px;flex:none;max-height:38%;overflow:auto}
+.checks h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.score{font-size:12px;font-weight:500;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:1px 10px}
+.score.ok{background:var(--mint);color:var(--green-ink)}
+.checks ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.checks li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.ico{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:2px;border:1.5px solid var(--line);color:transparent}
+li.pass .ico{background:var(--green);border-color:var(--green);color:#fff}
+li.pass{color:var(--ink)}
+li.fail{color:var(--muted)}
+.next{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.celebrate{color:var(--green-ink);font-weight:500;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:20}
+textarea.copyfb{width:100%;height:120px;font-family:var(--mono);font-size:12px;margin-top:8px}
+@media (max-width:900px){
+  .app{height:auto;min-height:100%}
+  .main{grid-template-columns:1fr}
+  .lesson,.checks{max-height:none}
+  .editor-card{height:420px;flex:none}
+  .preview{height:460px;flex:none}
+  .rail{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* lab inside its tab */
+#p-lab{display:flex;flex-direction:column;overflow:hidden}
+#p-lab>.app{flex:1;min-height:0;height:auto}
+@media (max-width:900px){#p-lab{display:block;overflow:auto}#p-lab>.app{min-height:0}}
+
+</style>
+<style>
+/* ===== โครงหน้าของแต่ละแลป (เหมือนกันทุกแลป) ===== */
+:root{
+  --bg:#F3F7F5; --surface:#FFFFFF; --surface-2:#EEF3F1; --line:#D9E3DE;
+  --ink:#1D1B33; --muted:#5E6472; --navy:#1800AD; --navy-soft:#ECEAFB;
+  --green:#2FB57A; --green-ink:#197A50; --mint:#DDF4E8; --warn:#C2410C; --warn-soft:#FFF1E8;
+  --font:"Prompt","Leelawadee UI","Tahoma",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116; color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wk-top{flex:none;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.wk-home{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.wk-home:hover{color:var(--ink);border-color:var(--green)}
+.wk-title{min-width:0}
+.wk-title .k{display:block;font-size:12px;color:var(--green-ink);font-weight:600;line-height:1.2}
+.wk-title h1{margin:0;font-size:17px;line-height:1.3;color:var(--navy);font-weight:600}
+.wk-tabs{display:flex;gap:4px;margin-left:auto;background:var(--surface-2);border-radius:999px;padding:3px}
+.wk-tab{border:0;background:transparent;font:inherit;font-size:14px;font-weight:500;color:var(--muted);padding:5px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.wk-tab:hover{color:var(--ink)}
+.wk-tab[aria-selected="true"]{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wk-panel{flex:1;min-height:0;overflow:auto}
+@media (max-width:640px){
+  .wk-tabs{margin-left:0;width:100%}
+  .wk-tab{flex:1;padding:6px 8px}
+}
+
+/* ----- เนื้อหา ----- */
+.wk-doc{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.wk-doc h2{font-size:20px;color:var(--navy);margin:32px 0 8px;line-height:1.35}
+.wk-doc h2:first-child{margin-top:0}
+.wk-doc h3{font-size:16px;margin:0 0 4px}
+.wk-doc p{margin:0 0 10px}
+.wk-doc code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--navy)}
+.wk-doc pre{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:10px;overflow-x:auto;line-height:1.55;margin:8px 0 12px}
+.wk-doc pre code{background:none;padding:0;color:var(--ink)}
+.wk-lead{font-size:16px;color:var(--muted)}
+.wk-hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.wk-hero h2{margin-top:0}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.wk-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.wk-box .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;background:var(--mint);color:var(--green-ink);margin-bottom:6px}
+.wk-box p{color:var(--muted);font-size:14px}
+.wk-box p:last-child{margin-bottom:0}
+.wk-note{background:var(--navy-soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.wk-note b{color:var(--navy)}
+.wk-steps{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;counter-reset:s}
+.wk-steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:center}
+.wk-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:600}
+.wk-list{margin:6px 0 12px;padding-left:22px}
+.wk-list li{margin:3px 0}
+.wk-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.wk-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
+.wk-btn:hover{border-color:var(--green);background:var(--surface-2)}
+.wk-btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.wk-btn.primary:hover{filter:brightness(.95);background:var(--green)}
+:root[data-theme="dark"] .wk-btn.primary{color:#0B1A13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk-btn.primary{color:#0B1A13}}
+.wk-soon{max-width:560px;margin:48px auto;padding:0 16px;text-align:center;color:var(--muted)}
+.wk-soon .ic{width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--green-ink);display:grid;place-items:center;margin:0 auto 12px;font-family:var(--mono);font-weight:600}
+.wk-soon h2{color:var(--ink);font-size:19px;margin:0 0 6px}
+
+/* ----- แบบทดสอบ ----- */
+.qz-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 12px;min-width:0}
+.qz-q legend{padding:0;font-weight:600;font-size:15px;float:left;width:100%;margin-bottom:8px}
+.qz-q legend + *{clear:both}
+.qz-q .num{color:var(--green-ink);margin-right:4px}
+.qz-opts{display:grid;gap:6px}
+.qz-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+.qz-opt:hover{border-color:var(--green)}
+.qz-opt input{margin-top:5px;accent-color:var(--green);flex:none}
+.qz-opt .l{font-weight:600;color:var(--muted);flex:none;width:1.4em}
+.qz-opt.right{border-color:var(--green);background:var(--mint)}
+.qz-opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.qz-ex{margin-top:10px;font-size:14px;border-left:3px solid var(--green);padding:4px 0 4px 12px}
+.qz-ex.bad{border-left-color:var(--warn)}
+.qz-ex b{display:block}
+.qz-bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+.qz-score{font-weight:600;color:var(--navy)}
+.qz-msg{color:var(--muted);font-size:14px}
+
+/* ----- แลปที่ 2: ตัวอย่างโต้ตอบ ตาราง และมุมมองมือถือ ----- */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px}
+.demo-ctrl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.demo-ctrl label{display:flex;gap:6px;align-items:center;font-family:var(--mono)}
+.demo-ctrl select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.demo-box{background:var(--surface-2);border-radius:10px;padding:10px;min-height:64px;gap:8px}
+.demo-box.flex{display:flex}
+.demo-box.grid{display:grid}
+.demo-box span{background:var(--navy-soft);color:var(--navy);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;text-align:center}
+.demo-cap{font-size:13px;color:var(--muted);margin:8px 0 0!important}
+.demo-site{border-radius:10px;padding:12px 14px;background:#fffaf3;color:#2b2118;border:1px solid #e7dccd}
+.demo-site b{color:#c2410c}
+.demo-site.dark{background:#1c1917;color:#f5f5f4;border-color:#44403c}
+.demo-site.dark b{color:#fb923c}
+.demo-site p{margin:6px 0 0!important}
+.wk-table{overflow-x:auto;margin:8px 0 12px}
+.wk-table table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.wk-table th,.wk-table td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.wk-table th{background:var(--surface-2);font-weight:600}
+.wk-table tr:last-child td{border-bottom:0}
+.preview.mobile iframe{width:375px;max-width:100%;align-self:center;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.chrome .btn{flex:none}
+/* ----- คำอธิบายแลปแบบละเอียด ----- */
+.lesson{max-height:50%}
+.lesson.big{max-height:82%}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lhead .btn{font-size:12px;padding:3px 10px}
+.lesson .ls{margin:10px 0 0}
+.lesson .ls h3{font-size:13px;font-weight:600;color:var(--green-ink);margin:0 0 4px;letter-spacing:.02em}
+.lesson .ls p{margin:0 0 6px}
+.lesson .ls ul{margin:0;padding-left:20px}
+.lesson .ls li{margin:3px 0;font-size:14px}
+.lesson .goal{background:var(--navy-soft);border-radius:8px;padding:8px 12px}
+.lesson .goal h3{color:var(--navy)}
+.lesson .see{border-left:3px solid var(--green);padding-left:10px}
+.dsteps{margin:0;padding-left:20px}
+.dsteps>li{margin:6px 0}
+.lesson pre.ctxcode{padding:8px 0}
+.ctxcode span{display:block;padding:0 12px;white-space:pre}
+.ctxcode .add{background:var(--mint);color:var(--ink)}
+.ctxcode .chg{background:var(--warn-soft);color:var(--ink)}
+.ctxcode .ctx{color:var(--muted)}
+.ctxcode .gap{color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 4px!important}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.legend .sw.add{background:var(--mint)}.legend .sw.chg{background:var(--warn-soft)}.legend .sw.ctx{background:var(--surface-2)}
+.lesson details.hint{margin-top:10px}
+@media (max-width:900px){.lesson,.lesson.big{max-height:none}.lhead .btn{display:none}}
+</style>
+</head>
+<body class="wk">
+<header class="wk-top">
+  <a class="wk-home" href="index.html">← หน้าหลักรายวิชา</a>
+  <div class="wk-title"><span class="k">แลปที่ 2</span><h1>สร้างเว็บไซต์ 1 หน้าที่จัดวางสวยและโต้ตอบได้</h1></div>
+  <nav class="wk-tabs" role="tablist" aria-label="ส่วนของแลปนี้">
+    <button class="wk-tab" role="tab" type="button" data-tab="content" aria-controls="p-content">เนื้อหา</button>
+    <button class="wk-tab" role="tab" type="button" data-tab="lab" aria-controls="p-lab">แลป</button>
+    <button class="wk-tab" role="tab" type="button" data-tab="quiz" aria-controls="p-quiz">แบบทดสอบ</button>
+  </nav>
+</header>
+<main class="wk-panel" id="p-content" role="tabpanel" aria-label="เนื้อหา">
+<div class="wk-doc">
+  <div class="wk-hero">
+    <h2>สร้างเว็บไซต์ 1 หน้าที่จัดวางสวยและโต้ตอบได้</h2>
+    <p class="wk-lead">ในแลปที่ 1 เราสร้างเว็บ CV และนำขึ้น GitHub Pages แล้ว แลปนี้จะสอนเพิ่มอีก 4 เรื่อง คือ แต่งเว็บด้วย CSS ให้ละเอียดขึ้น จัดวางของด้วย Flexbox และ Grid ทำให้เว็บดูดีบนมือถือ และใช้ JavaScript ทำปุ่มที่กดแล้วหน้าเว็บเปลี่ยน เรียนจบแล้วนำไปสร้างเว็บไซต์ 1 หน้าของตัวเองได้เลย</p>
+    <div class="wk-actions">
+      <button class="wk-btn primary" type="button" data-go="lab">เริ่มทำแลป</button>
+    </div>
+  </div>
+
+  <h2>เป้าหมายของแลปนี้</h2>
+  <div class="wk-grid">
+    <div class="wk-box"><span class="tag">1</span><h3>โครงสร้างเว็บ 1 หน้า</h3><p>แบ่งหน้าเป็น header, หลาย section และ footer พร้อมเมนูที่กดแล้วเลื่อนไปแต่ละส่วน</p></div>
+    <div class="wk-box"><span class="tag">2</span><h3>CSS ที่ลึกขึ้น</h3><p>เลือกจุดที่จะแต่งได้แม่นขึ้น ตั้งสีไว้ที่เดียวแล้วใช้ได้ทั้งเว็บ และทำให้กล่องไม่ล้นจอ</p></div>
+    <div class="wk-box"><span class="tag">3</span><h3>จัดวางและ Responsive</h3><p>ใช้ Flexbox, Grid และ media query ให้หน้าเว็บอ่านง่ายทั้งบนคอมพิวเตอร์และมือถือ</p></div>
+    <div class="wk-box"><span class="tag">4</span><h3>JavaScript โต้ตอบได้</h3><p>ทำปุ่มแสดง/ซ่อนข้อมูล และปุ่มเปลี่ยนโหมดสี</p></div>
+  </div>
+
+  <h2>1. โครงสร้างเว็บ 1 หน้า</h2>
+  <p>เว็บ 1 หน้ามักแบ่งเป็น 3 ส่วน คือ ส่วนหัว ส่วนเนื้อหา (มีได้หลายหัวข้อ) และส่วนท้าย ในส่วนหัวมีเมนู <code>&lt;nav&gt;</code> เมื่อกดลิงก์ในเมนู หน้าเว็บจะเลื่อนไปที่หัวข้อนั้น เช่น ลิงก์ <code>href="#about"</code> จะพาไปที่ส่วนที่มี <code>id="about"</code></p>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;ชื่อเว็บ&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#about"&gt;แนะนำ&lt;/a&gt;
+    &lt;a href="#gallery"&gt;รูปภาพ&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id="about"&gt; ... &lt;/section&gt;
+  &lt;section id="gallery"&gt; ... &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt; ... &lt;/footer&gt;</code></pre>
+  <div class="wk-note"><b>ข้อควรจำ</b> ค่าใน <code>href="#about"</code> ต้องตรงกับ <code>id="about"</code> ทุกตัวอักษร และ id แต่ละค่าใช้ได้ครั้งเดียวในหน้า</div>
+
+  <h2>2. CSS เพิ่มเติม: เลือกจุดที่จะแต่ง ตั้งสีไว้ที่เดียว และขนาดกล่อง</h2>
+  <p>ในแลปที่ 1 เราเลือกสิ่งที่จะแต่งด้วยชื่อแท็ก (<code>h1</code>) ชื่อ class (<code>.btn</code>) และ id (<code>#about</code>) แลปนี้เพิ่มอีก 3 แบบที่ใช้บ่อย</p>
+  <div class="wk-grid">
+    <div class="wk-box"><h3><code>nav a</code></h3><p>เฉพาะลิงก์ <b>ที่อยู่ข้างใน</b> nav ลิงก์ที่อยู่ที่อื่นไม่เปลี่ยน</p></div>
+    <div class="wk-box"><h3><code>.card h3</code></h3><p>เฉพาะหัวข้อ h3 ที่อยู่ในการ์ด ไม่ต้องใส่ class ให้ h3 ทีละตัว</p></div>
+    <div class="wk-box"><h3><code>a:hover</code></h3><p>หน้าตาของลิงก์ตอนเอาเมาส์ไปชี้ ช่วยบอกผู้ใช้ว่ากดได้ (Feedback)</p></div>
+  </div>
+  <h3>ตัวแปรสี (CSS variables)</h3>
+  <p>ตั้งสีไว้ใน <code>:root</code> ที่เดียว แล้วเรียกใช้ด้วย <code>var(--ชื่อ)</code> ถ้าอยากเปลี่ยนสีทั้งเว็บ ก็แก้แค่บรรทัดเดียว และยังช่วยให้ทำโหมดมืดได้ง่ายในข้อ 6</p>
+<pre><code>:root {
+  --bg: #fffaf3;      /* สีพื้นหลัง */
+  --ink: #2b2118;     /* สีตัวอักษร */
+  --accent: #c2410c;  /* สีเน้น ใช้กับหัวข้อและปุ่ม */
+}
+body { background: var(--bg); color: var(--ink); }
+h2   { color: var(--accent); }</code></pre>
+  <h3>Box model และ <code>box-sizing</code></h3>
+  <p>ทุกกล่องบนเว็บมี 4 ชั้น จากในออกนอก คือ เนื้อหา → <code>padding</code> → <code>border</code> → <code>margin</code> ปกติ <code>width</code> นับแค่เนื้อหา พอใส่ padding กล่องจึงกว้างเกินจนล้นจอ ให้ใส่บรรทัดนี้ไว้บนสุดของ CSS แล้ว width จะนับรวม padding และขอบด้วย</p>
+<pre><code>* { box-sizing: border-box; }</code></pre>
+  <div class="wk-note"><b>ฟอนต์ภาษาไทยสวย ๆ</b> หาได้ที่ Google Fonts เช่น Prompt, Sarabun, Noto Sans Thai คัดลอก <code>&lt;link&gt;</code> ที่เว็บให้มาไปวางใน <code>head</code> แล้วใส่ชื่อฟอนต์ใน <code>font-family</code></div>
+
+  <h2>3. Flexbox: จัดของเรียงเป็นแถว</h2>
+  <p>ใส่ <code>display: flex</code> ที่ <b>กล่องแม่</b> (กล่องที่ครอบอยู่ข้างนอก) ของที่อยู่ข้างในจะเรียงเป็นแถวทันที เหมาะกับเมนูและปุ่มหลายปุ่ม</p>
+<pre><code>nav {
+  display: flex;
+  gap: 12px;                 /* ระยะห่างระหว่างลูก */
+  justify-content: center;   /* จัดไว้ตรงกลาง */
+  flex-wrap: wrap;           /* ล้นแล้วขึ้นบรรทัดใหม่ */
+}</code></pre>
+  <div class="demo" id="flexDemo">
+    <div class="demo-ctrl">
+      <label>justify-content
+        <select data-prop="justifyContent">
+          <option>flex-start</option><option selected>center</option><option>flex-end</option><option>space-between</option><option>space-around</option>
+        </select></label>
+      <label>flex-direction
+        <select data-prop="flexDirection"><option selected>row</option><option>column</option></select></label>
+    </div>
+    <div class="demo-box flex" style="justify-content:center"><span>หน้าแรก</span><span>เทคนิค</span><span>รูปภาพ</span><span>คำถาม</span></div>
+    <p class="demo-cap">ลองเปลี่ยนค่าแล้วดูว่าเมนู 4 อันเปลี่ยนตำแหน่งอย่างไร</p>
+  </div>
+
+  <h2>4. Grid: จัดเป็นตาราง แถวและคอลัมน์</h2>
+  <p>Flexbox เหมาะกับของที่เรียงแถวเดียว ส่วน Grid เหมาะกับของที่ต้องเรียงเป็นตาราง มีทั้งแถวและคอลัมน์ เช่น การ์ดหลายใบหรือรูปหลายรูป ค่า <code>1fr</code> แปลว่า “1 ส่วน” ของพื้นที่ที่เหลือ</p>
+<pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 คอลัมน์ กว้างเท่ากัน */
+  gap: 16px;
+}</code></pre>
+  <div class="demo" id="gridDemo">
+    <div class="demo-ctrl">
+      <label>grid-template-columns
+        <select data-prop="gridTemplateColumns">
+          <option value="1fr">1fr (1 คอลัมน์)</option><option value="repeat(2, 1fr)">repeat(2, 1fr)</option><option value="repeat(3, 1fr)" selected>repeat(3, 1fr)</option><option value="2fr 1fr">2fr 1fr</option>
+        </select></label>
+    </div>
+    <div class="demo-box grid" style="grid-template-columns:repeat(3,1fr)"><span>การ์ด 1</span><span>การ์ด 2</span><span>การ์ด 3</span><span>การ์ด 4</span><span>การ์ด 5</span><span>การ์ด 6</span></div>
+  </div>
+
+  <h2>5. Responsive: เว็บเดียว ใช้ได้ทุกจอ</h2>
+  <p>คนส่วนใหญ่เปิดเว็บบนมือถือ เว็บจึงต้องปรับตามขนาดจอ ทำได้ 2 ขั้น</p>
+  <ol class="wk-list">
+    <li>ใส่ <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> ใน <code>head</code> ไม่อย่างนั้นมือถือจะย่อหน้าเว็บจนตัวเล็กอ่านไม่ออก</li>
+    <li>ใช้ <b>media query</b> (<code>@media</code>) เขียนกฎที่ทำงานเฉพาะตอนจอแคบ</li>
+  </ol>
+<pre><code>@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }   /* มือถือ: การ์ดเรียงลงมาทีละใบ */
+  nav    { flex-direction: column; }
+}</code></pre>
+  <div class="wk-note"><b>วิธีทดสอบ</b> ในแลปกดปุ่ม “มุมมองมือถือ” เหนือหน้าผลลัพธ์ บนเว็บจริงกด F12 แล้วกดไอคอนมือถือ (Toggle device toolbar) หรือเปิดลิงก์ GitHub Pages บนมือถือของตัวเอง</div>
+
+  <h2>6. JavaScript: ให้ผู้ใช้กดแล้วหน้าเว็บเปลี่ยน</h2>
+  <p>ในแลปที่ 1 เราเขียน JavaScript ไว้ในแท็กปุ่มโดยตรง เช่น <code>&lt;button onclick="toggleDark()"&gt;</code> แลปนี้จะย้าย JavaScript ไปไว้ใน <code>&lt;script&gt;</code> ท้ายหน้าทั้งหมด ไม่ให้ปนกับ HTML จะได้อ่านและแก้ง่ายขึ้น</p>
+  <p>ไม่ว่าจะทำปุ่มแบบไหน เราใช้ 3 ขั้นเดิมทุกครั้ง</p>
+  <ol class="wk-steps">
+    <li>หาสิ่งที่จะใช้ เช่น ปุ่ม ด้วย <code>querySelector</code></li>
+    <li>รอให้ผู้ใช้คลิก ด้วย <code>addEventListener</code></li>
+    <li>เปลี่ยนหน้าเว็บ ด้วย <code>classList</code> หรือ <code>textContent</code></li>
+  </ol>
+  <h3>จุดที่ 1: ปุ่มแสดง/ซ่อนข้อมูล</h3>
+<pre><code>&lt;button id="faqBtn"&gt;ดูคำตอบ&lt;/button&gt;
+&lt;p id="faqAnswer" class="hidden"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย&lt;/p&gt;
+
+.hidden { display: none; }
+
+const faqBtn = document.querySelector("#faqBtn");
+const faqAnswer = document.querySelector("#faqAnswer");
+faqBtn.addEventListener("click", function () {
+  faqAnswer.classList.toggle("hidden");
+});</code></pre>
+  <h3>จุดที่ 2: ปุ่มเปลี่ยนโหมดสี</h3>
+  <p>เราตั้งสีเป็นตัวแปรไว้แล้ว โหมดมืดจึงทำง่าย แค่ตั้งสีชุดใหม่ใน <code>body.dark</code> แล้วให้ JavaScript ใส่หรือเอา class <code>dark</code> ออกจาก body ทุกครั้งที่กด</p>
+<pre><code>body.dark { --bg: #1c1917; --ink: #f5f5f4; --accent: #fb923c; }
+
+const themeBtn = document.querySelector("#themeBtn");
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+});</code></pre>
+  <div class="demo" id="jsDemo">
+    <div class="demo-ctrl"><button class="wk-btn" type="button" id="demoFaq" aria-expanded="false">ดูคำตอบ</button><button class="wk-btn" type="button" id="demoTheme">สลับโหมดสี</button></div>
+    <div class="demo-site" id="demoSite"><b>ต้องใช้กล้องแพงไหม?</b><p id="demoAns" hidden>ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย</p></div>
+    <p class="demo-cap">ลองกดทั้งสองปุ่ม นี่คือสิ่งที่จะสร้างในแลปขั้นที่ 6 และ 7</p>
+  </div>
+  <p>ถ้าลองลบ <code>&lt;script&gt;</code> ออกชั่วคราว ปุ่มจะยังอยู่ แต่กดแล้วไม่เกิดอะไรขึ้น เพราะ HTML กับ CSS แค่สร้างปุ่มและกำหนดหน้าตา ส่วนงาน “รอคลิกแล้วเปลี่ยนหน้าเว็บ” เป็นหน้าที่ของ JavaScript</p>
+  <div class="wk-note"><b>ใช้กับปุ่มแบบอื่นได้</b> 3 ขั้นเดิมใช้ได้หมด เช่น เปลี่ยนรูปด้วย <code>img.src = "b.jpg"</code> เปลี่ยนข้อความด้วย <code>p.textContent = "ถูกต้อง!"</code> หรือทำแบบทดสอบสั้น ๆ ที่ตรวจคำตอบเมื่อกดปุ่ม</div>
+
+  <h2>แลปวันนี้: สร้างเว็บ 1 หน้าทีละขั้น</h2>
+  <p>แลปใช้เว็บ “ถ่ายภาพมือถือกับฉัน” ซึ่งเป็นงานอดิเรกของนักเรียนคนหนึ่งเป็นตัวอย่าง ระหว่างทำ เปลี่ยนเนื้อหาเป็นงานอดิเรกหรือเรื่องที่คุณสนใจได้เลย พิมพ์โค้ดทางซ้าย แล้วเห็นผลทันทีทางขวา ทุกขั้นมีระบบตรวจให้ ถ้าติด ให้เปิด “ถ้าไม่ได้ผล ลองตรวจตามนี้” ก่อนกด “ดูเฉลย”</p>
+  <ol class="wk-steps">
+    <li>โครงสร้าง 1 หน้า</li><li>ตัวแปรสีและการ์ด</li>
+    <li>Flexbox เมนู</li><li>Grid การ์ด</li><li>Responsive</li>
+    <li>JS แสดง/ซ่อน</li><li>JS โหมดสี</li><li>เว็บงานอดิเรกของฉัน</li>
+  </ol>
+  <div class="wk-actions"><button class="wk-btn primary" type="button" data-go="lab">ไปที่แลป</button></div>
+
+  <h2>งานที่ต้องส่ง: เว็บงานอดิเรกของฉัน</h2>
+  <p>เว็บ “ถ่ายภาพมือถือกับฉัน” ในแลปเป็นแค่ตัวอย่าง <b>ไม่ต้องส่ง</b> งานที่ต้องส่งครูคือเว็บไซต์ 1 หน้าเรื่อง <b>งานอดิเรกหรือสิ่งที่คุณสนใจ</b> เช่น ดนตรี กีฬา เกม การ์ตูน ทำอาหาร หรือสัตว์เลี้ยง ใช้โค้ดจากแลปเป็นจุดเริ่ม แล้วเปลี่ยนเนื้อหาทั้งหมดให้เป็นของคุณ (ทำในแลปขั้นที่ 8)</p>
+  <div class="wk-box">
+    <h3>สิ่งที่เว็บต้องมี</h3>
+    <ul class="wk-list">
+      <li>ส่วนหัวที่มีเมนู ส่วนเนื้อหาอย่างน้อย 3 หัวข้อ และส่วนท้ายที่มีชื่อผู้จัดทำ</li>
+      <li>ตั้งสีเป็นตัวแปร และมีการ์ดที่เรียงด้วย Grid</li>
+      <li>เปิดบนมือถือแล้วอ่านง่าย</li>
+      <li>มีปุ่ม JavaScript อย่างน้อย 1 ปุ่ม เช่น แสดง/ซ่อนข้อมูล หรือเปลี่ยนโหมดสี</li>
+    </ul>
+  </div>
+  <h3>บันทึกเป็นไฟล์ชื่อ <code>myhobby.html</code></h3>
+  <p>ทุกคนใช้ชื่อไฟล์นี้ ไม่ใช้ <code>index.html</code> ชื่อไฟล์ต้องเป็นตัวพิมพ์เล็กทั้งหมด ไม่มีภาษาไทย และไม่มีเว้นวรรค</p>
+  <ol class="wk-list">
+    <li>ในแลปขั้นที่ 8 แก้เนื้อหาให้เป็นงานอดิเรกของคุณจนเช็กลิสต์ผ่านทุกข้อ แล้วกด “คัดลอกโค้ด”</li>
+    <li>สร้าง repository ชื่อ <code>my-site</code> บน GitHub</li>
+    <li>กด <b>Add file → Create new file</b> ตั้งชื่อไฟล์ <code>myhobby.html</code> วางโค้ด แล้วกด <b>Commit changes</b></li>
+    <li>ถ้ามีรูป กด <b>Add file → Upload files</b> อัปโหลดรูปที่ชื่อตรงกับใน <code>src</code></li>
+    <li>เปิด GitHub Pages ที่ <b>Settings → Pages</b> รอ 1–2 นาที แล้วเปิดลิงก์ของคุณ</li>
+  </ol>
+  <h3>ลิงก์ที่จะได้</h3>
+  <p>ลิงก์มีรูปแบบ <code>https://ชื่อผู้ใช้.github.io/my-site/myhobby.html</code> เช่น ถ้าชื่อผู้ใช้ GitHub คือ <code>somchai-m4</code> ลิงก์จะเป็น</p>
+<pre><code>https://somchai-m4.github.io/my-site/myhobby.html</code></pre>
+  <div class="wk-note"><b>ส่งลิงก์ให้ครูแบบเต็ม</b> ต้องมี <code>/myhobby.html</code> ต่อท้ายเสมอ ถ้าเปิดแค่ <code>https://somchai-m4.github.io/my-site/</code> จะขึ้น 404 เพราะ repository นี้ไม่มีไฟล์ <code>index.html</code> เป็นเรื่องปกติ ไม่ใช่เว็บเสีย</div>
+  <div class="wk-actions"><button class="wk-btn" type="button" data-go="quiz">ทำแบบทดสอบหลังแลป</button><a class="wk-btn" href="lab1.html#content">ทบทวนแลปที่ 1</a></div>
+</div>
+</main>
+<main class="wk-panel" id="p-lab" role="tabpanel" aria-label="แลป" hidden>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+      <h2>แลปสร้างเว็บไซต์ 1 หน้า <small>แลปที่ 2 · Layout, Responsive และ JavaScript</small></h2>
+    </div>
+    <nav class="rail" id="rail" aria-label="ขั้นตอน"></nav>
+  </header>
+
+  <main class="main">
+    <section class="col">
+      <article class="card lesson" id="lesson" aria-live="polite"></article>
+      <div class="card editor-card">
+        <div class="bar">
+          <span class="file">myhobby.html</span><span>โค้ดของคุณ บันทึกอัตโนมัติ</span>
+          <span class="sp"></span>
+          <button class="btn ghost" id="resetBtn" type="button">เริ่มขั้นนี้ใหม่</button>
+          <button class="btn ghost" id="solBtn" type="button">ดูเฉลย</button>
+          <button class="btn" id="copyBtn" type="button">คัดลอกโค้ด</button>
+        </div>
+        <div class="confirm" id="confirm" hidden>
+          <span id="confirmMsg"></span>
+          <button class="btn primary" id="confirmYes" type="button">ยืนยัน</button>
+          <button class="btn" id="confirmNo" type="button">ยกเลิก</button>
+        </div>
+        <div class="cmwrap"><textarea id="code" aria-label="ตัวแก้ไขโค้ด HTML"></textarea></div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="card preview" id="preview">
+        <div class="chrome">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="addr" id="addr">https://username.github.io/my-site/myhobby.html</div>
+          <button class="btn" id="mobBtn" type="button" aria-pressed="false">มุมมองมือถือ</button>
+        </div>
+        <div class="err" id="err" hidden></div>
+        <iframe id="frame" title="ผลลัพธ์หน้าเว็บ" sandbox="allow-scripts"></iframe>
+      </div>
+      <div class="card checks" id="checks"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+</main>
+<main class="wk-panel" id="p-quiz" role="tabpanel" aria-label="แบบทดสอบ" hidden>
+<div class="wk-doc">
+<h2>แบบทดสอบหลังแลปที่ 2</h2>
+<p class="wk-lead">10 ข้อ เลือกคำตอบให้ครบแล้วกด “ตรวจคำตอบ” จะเห็นเฉลยพร้อมคำอธิบายทุกข้อ</p>
+<div id="quiz"></div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchtags.min.js"></script>
+<script>
+(function(){
+/* ---------- code for each stage (solution of step N = starter of step N+1) ---------- */
+const S0 = `<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เว็บของฉัน</title>
+</head>
+<body>
+
+</body>
+</html>`;
+
+const S1 = S0.replace('<title>เว็บของฉัน</title>','<title>ถ่ายภาพมือถือกับฉัน</title>');
+
+const BODY2 = `  <header>
+    <h1>ถ่ายภาพมือถือกับฉัน</h1>
+    <p>แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>
+    <nav>
+      <a href="#about">แนะนำ</a>
+      <a href="#tips">เทคนิค</a>
+      <a href="#gallery">รูปภาพ</a>
+      <a href="#faq">คำถาม</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>ทำไมถึงชอบถ่ายภาพ</h2>
+      <p>เริ่มถ่ายรูปตอนไปเที่ยวกับครอบครัว ตอนนี้ถ่ายทุกวันด้วยมือถือเครื่องเดียว และอยากชวนเพื่อนมาลองด้วยกัน</p>
+    </section>
+
+    <section id="tips">
+      <h2>เทคนิคง่าย ๆ</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>ใช้แสงจากหน้าต่าง</h3>
+          <p>แสงธรรมชาติทำให้คนและอาหารในรูปดูสวยกว่าไฟในห้อง</p>
+        </article>
+        <article class="card">
+          <h3>เปิดเส้นตาราง 3×3</h3>
+          <p>วางสิ่งที่ถ่ายไว้ตรงจุดตัดของเส้น รูปจะดูลงตัวขึ้น</p>
+        </article>
+        <article class="card">
+          <h3>แต่งรูปแค่พอดี</h3>
+          <p>ปรับแสงและสีนิดเดียวก็พอ อย่าใส่ฟิลเตอร์จนรูปดูไม่จริง</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>ผลงานล่าสุด</h2>
+      <img src="sunset.jpg" alt="ท้องฟ้าตอนพระอาทิตย์ตกหลังสนามโรงเรียน" width="480">
+      <p>ถ่ายตอนเย็นหลังเลิกเรียน ด้วยมือถือ ไม่ได้ใช้ฟิลเตอร์</p>
+    </section>
+
+    <section id="faq">
+      <h2>คำถามที่พบบ่อย</h2>
+      <h3>ต้องใช้กล้องแพงไหม?</h3>
+      <p id="faqAnswer">ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>จัดทำโดย ชื่อ-สกุล ชั้น เลขที่</p>
+  </footer>
+`;
+const S2 = S1.replace('<body>\n\n</body>', '<body>\n' + BODY2 + '</body>');
+
+const CSS3 = `  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #fffaf3;
+      --surface: #ffffff;
+      --ink: #2b2118;
+      --accent: #c2410c;
+    }
+    body {
+      margin: 0;
+      font-family: "Prompt", Tahoma, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    h1, h2 { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      padding: 16px;
+      border: 1px solid #e7dccd;
+      border-radius: 12px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+  </style>
+`;
+const S3 = S2.replace('</head>', CSS3 + '</head>');
+
+const CSS4 = `    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--surface);
+    }
+`;
+const S4 = S3.replace('  </style>', CSS4 + '  </style>');
+
+const CSS5 = `    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+`;
+const S5 = S4.replace('  </style>', CSS5 + '  </style>');
+
+const CSS6 = `    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+    }
+`;
+const S6 = S5.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">')
+  .replace('  </style>', CSS6 + '  </style>');
+
+const CSS7 = `    .btn {
+      background: var(--accent);
+      color: var(--surface);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+`;
+const JS7 = `  <script>
+    // จุดที่ 1: ปุ่มแสดง/ซ่อนคำตอบ
+    const faqBtn = document.querySelector("#faqBtn");
+    const faqAnswer = document.querySelector("#faqAnswer");
+    faqBtn.addEventListener("click", function () {
+      faqAnswer.classList.toggle("hidden");
+      const open = !faqAnswer.classList.contains("hidden");
+      faqBtn.textContent = open ? "ซ่อนคำตอบ" : "ดูคำตอบ";
+      faqBtn.setAttribute("aria-expanded", open);
+    });
+  <\/script>
+`;
+const S7 = S6.replace(CSS6, CSS6 + CSS7)
+  .replace('      <p id="faqAnswer">', '      <button id="faqBtn" class="btn" aria-expanded="false">ดูคำตอบ</button>\n      <p id="faqAnswer" class="hidden">')
+  .replace('</body>', JS7 + '</body>');
+
+const CSS8 = `    body.dark {
+      --bg: #1c1917;
+      --surface: #292524;
+      --ink: #f5f5f4;
+      --accent: #fb923c;
+    }
+`;
+const JS8 = `
+    // จุดที่ 2: ปุ่มเปลี่ยนโหมดสี
+    const themeBtn = document.querySelector("#themeBtn");
+    themeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+  <\/script>`;
+const S8 = S7.replace('    .hidden { display: none; }\n', '    .hidden { display: none; }\n' + CSS8)
+  .replace('จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>\n', 'จากเด็ก ม.4 ที่ชอบถ่ายภาพ</p>\n    <button id="themeBtn" class="btn">สลับโหมดสี</button>\n')
+  .replace('    });\n  <\/script>', '    });\n' + JS8);
+
+/* ---------- helpers for checks ---------- */
+function parseCSS(txt){
+  txt = txt.replace(/\/\*[\s\S]*?\*\//g,'');
+  const rules=[];
+  function block(str, media){
+    const re=/([^{}]+)\{([^{}]*)\}/g; let m;
+    while((m=re.exec(str))){
+      const sels=m[1].trim().split(',').map(s=>s.trim().replace(/\s+/g,' ').toLowerCase());
+      const decl={};
+      m[2].split(';').forEach(d=>{const i=d.indexOf(':'); if(i>0){decl[d.slice(0,i).trim().toLowerCase()]=d.slice(i+1).trim();}});
+      rules.push({sels,decl,media});
+    }
+  }
+  let rest='', k=0;
+  while(k<txt.length){
+    const at=txt.indexOf('@media',k);
+    if(at<0){ rest+=txt.slice(k); break; }
+    rest+=txt.slice(k,at);
+    const ob=txt.indexOf('{',at); if(ob<0) break;
+    let d=1, j=ob+1;
+    while(j<txt.length && d>0){ if(txt[j]==='{') d++; else if(txt[j]==='}') d--; j++; }
+    block(txt.slice(ob+1,j-1), txt.slice(at+6,ob).trim().toLowerCase());
+    k=j;
+  }
+  block(rest,null);
+  return rules;
+}
+function cssHas(ctx, selTest, prop, val){
+  return ctx.rules.some(r => r.sels.some(s => typeof selTest==='string' ? s===selTest : selTest.test(s)) &&
+    (Array.isArray(prop) ? prop : [prop]).some(p => (p in r.decl) && (!val || val.test(r.decl[p]))));
+}
+function txt(el){ return el ? el.textContent.trim() : ''; }
+function make(code){
+  const doc = new DOMParser().parseFromString(code,'text/html');
+  const css = [...doc.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  const js = [...doc.querySelectorAll('script')].map(s=>s.textContent).join('\n');
+  return {code, doc, css, js, rules: parseCSS(css), q:(s)=>doc.querySelector(s), qa:(s)=>[...doc.querySelectorAll(s)]};
+}
+function listeners(c){ return (c.js.match(/addEventListener\(\s*["']click["']/g)||[]).length + c.qa('[onclick]').length; }
+
+/* ---------- the steps ---------- */
+const steps = [
+ {
+  short:'โครงสร้าง', title:'โครงสร้างเว็บ 1 หน้า: header, 4 sections, footer',
+  start:S0, sol:S2,
+  checks:[
+   ['เปลี่ยน <code>&lt;title&gt;</code> เป็นชื่อเว็บแล้ว', c=>{const t=txt(c.q('title')); return t.length>0 && t!=='เว็บของฉัน';}],
+   ['มี <code>&lt;header&gt;</code> ที่มี <code>h1</code> และ <code>&lt;nav&gt;</code>', c=>!!c.q('header h1') && !!c.q('header nav')],
+   ['มี <code>section</code> อย่างน้อย 4 ส่วน และทุกส่วนมี <code>h2</code>', c=>c.qa('section').length>=4 && c.qa('section').every(s=>s.querySelector('h2'))],
+   ['ลิงก์ในเมนูอย่างน้อย 3 ลิงก์ ชี้ไปที่ <code>id</code> ที่มีอยู่จริง', c=>c.qa('nav a[href^="#"]').filter(a=>{const id=a.getAttribute('href').slice(1); return id && c.doc.getElementById(id);}).length>=3],
+   ['มีรูป <code>&lt;img&gt;</code> ที่มี <code>alt</code>', c=>c.qa('img').length>0 && c.qa('img').every(i=>(i.getAttribute('alt')||'').trim().length>0)],
+   ['มีการ์ด <code>class="card"</code> อย่างน้อย 3 ใบ', c=>c.qa('.card').length>=3],
+   ['มี <code>&lt;footer&gt;</code> ที่มีข้อความ', c=>txt(c.q('footer')).length>0],
+  ]
+ },
+ {
+  short:'ตัวแปรสี', title:'CSS: ตัวแปรสี ฟอนต์ และการ์ด',
+  start:S2, sol:S3,
+  checks:[
+   ['มี <code>* { box-sizing: border-box; }</code>', c=>cssHas(c,'*','box-sizing',/border-box/)],
+   ['<code>:root</code> มีตัวแปรสี <code>--</code> อย่างน้อย 3 ตัว', c=>c.rules.filter(r=>r.sels.includes(':root')).reduce((n,r)=>n+Object.keys(r.decl).filter(k=>k.startsWith('--')).length,0)>=3],
+   ['เรียกใช้ <code>var(--...)</code> อย่างน้อย 3 ที่', c=>(c.css.match(/var\(\s*--/g)||[]).length>=3],
+   ['<code>body</code> กำหนด <code>font-family</code>', c=>cssHas(c,'body','font-family')],
+   ['<code>.card</code> มี <code>padding</code> และ <code>border-radius</code>', c=>cssHas(c,/\.card$/,['padding']) && cssHas(c,/\.card$/,'border-radius')],
+  ]
+ },
+ {
+  short:'Flexbox', title:'Flexbox: จัดเมนูให้เรียงเป็นแถว',
+  start:S3, sol:S4,
+  checks:[
+   ['<code>nav</code> มี <code>display: flex</code>', c=>cssHas(c,/^(header )?nav$/,'display',/flex/)],
+   ['<code>nav</code> มี <code>gap</code> หรือ <code>justify-content</code>', c=>cssHas(c,/^(header )?nav$/,['gap','justify-content','column-gap'])],
+   ['มีกฎ <code>nav a</code> ตกแต่งลิงก์ในเมนู', c=>c.rules.some(r=>r.sels.some(s=>/nav a$/.test(s)) && Object.keys(r.decl).length>0)],
+   ['มี <code>nav a:hover</code> ให้เมนูเปลี่ยนเมื่อชี้', c=>c.rules.some(r=>r.sels.some(s=>/nav a:hover$/.test(s)) && Object.keys(r.decl).length>0)],
+  ]
+ },
+ {
+  short:'Grid', title:'Grid: จัดการ์ดเป็นคอลัมน์',
+  start:S4, sol:S5,
+  checks:[
+   ['มีกฎที่ใช้ <code>display: grid</code>', c=>c.rules.some(r=>r.media===null && /grid/.test(r.decl.display||''))],
+   ['กำหนด <code>grid-template-columns</code> หลายคอลัมน์', c=>c.rules.some(r=>r.media===null && /grid/.test(r.decl.display||'') && /repeat\(\s*[2-9]|fr\s+\d|px\s+\d|%\s+\d/.test(r.decl['grid-template-columns']||''))],
+   ['มี <code>gap</code> ระหว่างการ์ด', c=>c.rules.some(r=>/grid/.test(r.decl.display||'') && ('gap' in r.decl || 'grid-gap' in r.decl))],
+   ['กล่อง grid มีการ์ดอยู่ข้างในอย่างน้อย 3 ใบ', c=>c.qa('.cards').some(g=>g.children.length>=3)],
+  ]
+ },
+ {
+  short:'Responsive', title:'Responsive: ให้เว็บอ่านง่ายบนมือถือ',
+  start:S5, sol:S6,
+  checks:[
+   ['มี <code>meta viewport</code> ที่มี <code>width=device-width</code>', c=>c.qa('meta[name="viewport"]').some(m=>/width\s*=\s*device-width/.test(m.getAttribute('content')||''))],
+   ['มี <code>@media</code> ที่ใช้ <code>max-width</code> หรือ <code>min-width</code>', c=>c.rules.some(r=>r.media && /(max|min)-width/.test(r.media))],
+   ['ใน media query เปลี่ยนคอลัมน์ของ grid หรือทิศทางของ flex', c=>c.rules.some(r=>r.media && ('grid-template-columns' in r.decl || 'flex-direction' in r.decl))],
+   ['ลองกด “มุมมองมือถือ” ดูผลแล้ว', c=>state.mobile || state.done.includes(4)],
+  ]
+ },
+ {
+  short:'JS แสดง/ซ่อน', title:'JavaScript จุดที่ 1: ปุ่มแสดง/ซ่อนคำตอบ',
+  start:S6, sol:S7,
+  checks:[
+   ['มี <code>&lt;button&gt;</code> ที่มี <code>id</code>', c=>c.qa('button[id]').length>=1],
+   ['ใช้ <code>querySelector</code> หรือ <code>getElementById</code> หา element', c=>/querySelector|getElementById/.test(c.js)],
+   ['ใช้ <code>addEventListener("click", ...)</code>', c=>/addEventListener\(\s*["']click["']/.test(c.js)],
+   ['เปลี่ยนหน้าเว็บด้วย <code>classList.toggle</code> หรือ <code>hidden</code>', c=>/classList\.(toggle|add|remove)\(|\.hidden\s*=/.test(c.js)],
+   ['ลองกดปุ่มในหน้าผลลัพธ์แล้วข้อมูลแสดง/ซ่อนจริง', c=>state.elToggled || state.done.includes(5)],
+  ]
+ },
+ {
+  short:'JS โหมดสี', title:'JavaScript จุดที่ 2: ปุ่มเปลี่ยนโหมดสี',
+  start:S7, sol:S8,
+  checks:[
+   ['มีปุ่มอย่างน้อย 2 ปุ่ม', c=>c.qa('button').length>=2],
+   ['มีการโต้ตอบด้วย JavaScript อย่างน้อย 2 จุด', c=>listeners(c)>=2],
+   ['มี <code>body.dark</code> ที่ตั้งค่าตัวแปรสีหรือสีพื้นใหม่', c=>c.rules.some(r=>r.sels.some(s=>/(^|\s)(body)?\.dark$/.test(s)) && Object.keys(r.decl).some(k=>k.startsWith('--')||/^(background|background-color|color)$/.test(k)))],
+   ['ใช้ <code>document.body.classList.toggle</code>', c=>/body\.classList\.toggle\(/.test(c.js)],
+   ['ลองกดปุ่มแล้วทั้งหน้าเปลี่ยนโหมดสีจริง', c=>state.bodyToggled || state.done.includes(6)],
+  ]
+ },
+ {
+  short:'งานอดิเรก', title:'เปลี่ยนเป็นเว็บงานอดิเรกของคุณ แล้วส่งขึ้น GitHub Pages', final:true,
+  start:S8, sol:S8,
+  checks:null
+ }
+];
+
+/* detailed instructions for each step (generated by steps_text.py) */
+const TEXT = [
+{
+"goal": "สร้างโครงหน้าเว็บ 1 หน้าที่มี ส่วนหัวพร้อมเมนู, เนื้อหา 4 ส่วน และส่วนท้าย เมื่อกดเมนู หน้าเว็บจะเลื่อนไปยังส่วนนั้น",
+"steps": [
+"บรรทัดที่ 5 เปลี่ยนข้อความใน <code>&lt;title&gt;</code> จาก “เว็บของฉัน” เป็นชื่อเว็บของคุณ",
+"คลิกบรรทัดว่างระหว่าง <code>&lt;body&gt;</code> กับ <code>&lt;/body&gt;</code> แล้วพิมพ์ส่วนหัว (ตัวแก้ไขจะเติมแท็กปิดให้เอง)<pre class=\"ctxcode\"><code><span class=\"ctx\">&lt;body&gt;</span><span class=\"add\">  &lt;header&gt;</span><span class=\"add\">    &lt;h1&gt;ถ่ายภาพมือถือกับฉัน&lt;/h1&gt;</span><span class=\"add\">    &lt;p&gt;แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ&lt;/p&gt;</span><span class=\"add\">    &lt;nav&gt;</span><span class=\"add\">      &lt;a href=\"#about\"&gt;แนะนำ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#tips\"&gt;เทคนิค&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#gallery\"&gt;รูปภาพ&lt;/a&gt;</span><span class=\"add\">      &lt;a href=\"#faq\"&gt;คำถาม&lt;/a&gt;</span><span class=\"add\">    &lt;/nav&gt;</span><span class=\"add\">  &lt;/header&gt;</span></code></pre>",
+"ใต้ <code>&lt;/header&gt;</code> พิมพ์ <code>&lt;main&gt;</code> แล้วใส่ section แรก สังเกตว่า <code>id=\"about\"</code> ตรงกับลิงก์ <code>href=\"#about\"</code><pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/header&gt;</span><span class=\"add\">  &lt;main&gt;</span><span class=\"add\">    &lt;section id=\"about\"&gt;</span><span class=\"add\">      &lt;h2&gt;ทำไมถึงชอบถ่ายภาพ&lt;/h2&gt;</span><span class=\"add\">      &lt;p&gt;ชั้น 2 อาคาร 1 ใช้ได้ฟรี&lt;/p&gt;</span><span class=\"add\">    &lt;/section&gt;</span><span class=\"add\">  &lt;/main&gt;</span></code></pre>",
+"ก่อน <code>&lt;/main&gt;</code> เพิ่มอีก 3 section ที่มี id เป็น <code>tips</code>, <code>gallery</code> และ <code>faq</code> ใน section เทคนิค ใส่การ์ด 3 ใบไว้ในกล่อง <code>&lt;div class=\"cards\"&gt;</code><pre class=\"ctxcode\"><code><span class=\"add\">    &lt;section id=\"tips\"&gt;</span><span class=\"add\">      &lt;h2&gt;เทคนิคง่าย ๆ&lt;/h2&gt;</span><span class=\"add\">      &lt;div class=\"cards\"&gt;</span><span class=\"add\">        &lt;article class=\"card\"&gt;</span><span class=\"add\">          &lt;h3&gt;ใช้แสงจากหน้าต่าง&lt;/h3&gt;</span><span class=\"add\">          &lt;p&gt;มีทั้งนิยายและการ์ตูนความรู้&lt;/p&gt;</span><span class=\"add\">        &lt;/article&gt;</span><span class=\"add\">        (ทำการ์ดแบบนี้อีก 2 ใบ)</span><span class=\"add\">      &lt;/div&gt;</span><span class=\"add\">    &lt;/section&gt;</span></code></pre>",
+"ใน section <code>gallery</code> ใส่รูปพร้อม <code>alt</code> และใน section <code>faq</code> ใส่คำถามเป็น <code>&lt;h3&gt;</code> กับคำตอบเป็น <code>&lt;p id=\"faqAnswer\"&gt;</code> (ขั้นที่ 6 จะใช้ id นี้)<pre class=\"ctxcode\"><code><span class=\"add\">      &lt;img src=\"sunset.jpg\" alt=\"ท้องฟ้าตอนพระอาทิตย์ตกหลังสนามโรงเรียน\" width=\"480\"&gt;</span><span class=\"gap\">…</span><span class=\"add\">      &lt;h3&gt;ต้องใช้กล้องแพงไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;p id=\"faqAnswer\"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง&lt;/p&gt;</span></code></pre>",
+"ใต้ <code>&lt;/main&gt;</code> พิมพ์ส่วนท้าย<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/main&gt;</span><span class=\"add\">  &lt;footer&gt;</span><span class=\"add\">    &lt;p&gt;จัดทำโดย ชื่อ-สกุล ชั้น เลขที่&lt;/p&gt;</span><span class=\"add\">  &lt;/footer&gt;</span><span class=\"ctx\">&lt;/body&gt;</span></code></pre>"
+],
+"explain": [
+"<code>&lt;header&gt;</code> <b><code>&lt;main&gt;</code></b> <code>&lt;footer&gt;</code> แบ่งหน้าเป็น ส่วนหัว ส่วนเนื้อหา และส่วนท้าย",
+"<code>&lt;nav&gt;</code> คือกลุ่มลิงก์เมนู ขั้นที่ 3 จะใช้ Flexbox จัดให้เรียงเป็นแถว",
+"<code>href=\"#about\"</code> แปลว่า “เลื่อนไปที่ส่วนที่มี <code>id=\"about\"</code> ในหน้านี้” (ใน href มี # แต่ใน id ไม่มี)",
+"<code>&lt;div class=\"cards\"&gt;</code> คือกล่องแม่ที่ครอบการ์ด ขั้นที่ 4 จะใช้ Grid จัดการ์ดในกล่องนี้",
+"<code>&lt;article class=\"card\"&gt;</code> คือการ์ดแต่ละใบ ขั้นที่ 2 จะแต่งด้วย CSS ผ่านชื่อ class <code>card</code>"
+],
+"see": "หน้าผลลัพธ์ยังไม่มีสี แต่ต้องเห็น ชื่อเว็บตัวใหญ่ ลิงก์เมนู 4 ลิงก์ หัวข้อ 4 ส่วน และการ์ด 3 ใบเรียงลงมา ลองกดลิงก์ “คำถาม” หน้าผลลัพธ์ต้องเลื่อนลงไปที่ส่วนคำถาม",
+"trouble": [
+"กดลิงก์แล้วไม่เลื่อน หรือข้อ “ลิงก์ชี้ไปที่ id ที่มีอยู่จริง” ไม่ผ่าน → ตรวจว่าสะกด <code>href=\"#faq\"</code> กับ <code>id=\"faq\"</code> ตรงกันทุกตัวอักษร",
+"ข้อ “ทุก section มี h2” ไม่ผ่าน → section ใดยังไม่มีหัวข้อ <code>&lt;h2&gt;</code>",
+"การ์ดนับได้ไม่ถึง 3 ใบ → ตรวจว่าเขียน <code>class=\"card\"</code> (ไม่มีจุดข้างหน้า) ครบทุกใบ",
+"โค้ดยาว พิมพ์ไม่ทัน → กด “ดูเฉลย” แล้วแก้ข้อความให้เป็นของตัวเอง"
+],
+"try_": "เปลี่ยนข้อความในการ์ดและหัวข้อให้เป็นเรื่องที่คุณสนใจตั้งแต่ขั้นนี้ ขั้นต่อไปจะเพิ่มแค่ CSS และ JavaScript ข้อความที่คุณแก้จะไม่ถูกลบ"
+},
+{
+"goal": "ใส่สี ฟอนต์ และทำการ์ดให้เป็นกล่องสวย โดยตั้งสีไว้เป็น “ตัวแปร” ที่เดียว แล้วเรียกใช้ทั้งหน้า",
+"steps": [
+"หาบรรทัด <code>&lt;title&gt;...&lt;/title&gt;</code> (บรรทัดที่ 5) คลิกท้ายบรรทัด แล้วกด Enter",
+"พิมพ์ <code>&lt;style&gt;</code> ตัวแก้ไขจะเติม <code>&lt;/style&gt;</code> ให้ จากนั้นพิมพ์กฎ 3 ข้อแรกไว้ระหว่าง style<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;title&gt;ถ่ายภาพมือถือกับฉัน&lt;/title&gt;</span><span class=\"add\">  &lt;style&gt;</span><span class=\"add\">    * { box-sizing: border-box; }</span><span class=\"add\">    :root {</span><span class=\"add\">      --bg: #fffaf3;</span><span class=\"add\">      --surface: #ffffff;</span><span class=\"add\">      --ink: #2b2118;</span><span class=\"add\">      --accent: #c2410c;</span><span class=\"add\">    }</span><span class=\"add\">    body {</span><span class=\"add\">      margin: 0;</span><span class=\"add\">      font-family: \"Prompt\", Tahoma, sans-serif;</span><span class=\"add\">      line-height: 1.6;</span><span class=\"add\">      background: var(--bg);</span><span class=\"add\">      color: var(--ink);</span><span class=\"add\">    }</span><span class=\"add\">  &lt;/style&gt;</span><span class=\"ctx\">&lt;/head&gt;</span></code></pre>",
+"ต่อจากกฎ <code>body</code> (ก่อน <code>&lt;/style&gt;</code>) พิมพ์กฎจัดความกว้าง สีหัวข้อ การ์ด และรูป<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    header, main, footer {</span><span class=\"add\">      max-width: 960px;</span><span class=\"add\">      margin: 0 auto;</span><span class=\"add\">      padding: 16px;</span><span class=\"add\">    }</span><span class=\"add\">    h1, h2 { color: var(--accent); }</span><span class=\"add\">    .card {</span><span class=\"add\">      background: var(--surface);</span><span class=\"add\">      padding: 16px;</span><span class=\"add\">      border: 1px solid #e7dccd;</span><span class=\"add\">      border-radius: 12px;</span><span class=\"add\">    }</span><span class=\"add\">    img {</span><span class=\"add\">      max-width: 100%;</span><span class=\"add\">      height: auto;</span><span class=\"add\">      border-radius: 12px;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>"
+],
+"explain": [
+"<code>* { box-sizing: border-box; }</code> ให้ความกว้างของทุกกล่องนับรวม padding และ border แล้ว กล่องจึงไม่ล้นจอ",
+"<code>:root</code> คือที่ตั้งตัวแปร ชื่อตัวแปรต้องขึ้นต้นด้วย <code>--</code> เช่น <code>--accent</code> คือสีเน้น",
+"<code>var(--bg)</code> คือ “ใช้ค่าจากตัวแปร --bg” ถ้าแก้ค่าใน :root ทุกที่ที่ใช้ var จะเปลี่ยนตาม",
+"<code>max-width: 960px; margin: 0 auto;</code> จำกัดความกว้างไม่เกิน 960px และจัดให้อยู่กลางจอ",
+"<code>.card</code> (มีจุด) เลือกทุกอย่างที่มี <code>class=\"card\"</code> ส่วน <code>border-radius</code> ทำมุมโค้ง",
+"<code>img { max-width: 100%; }</code> ทำให้รูปไม่ใหญ่เกินกล่อง"
+],
+"see": "พื้นหลังเป็นสีครีม หัวข้อเป็นสีส้ม การ์ดเป็นกล่องสีขาวมีขอบและมุมโค้ง และเนื้อหาไม่กว้างเต็มจอ",
+"trouble": [
+"ไม่มีอะไรเปลี่ยนเลย → ตรวจว่ากฎทั้งหมดอยู่ระหว่าง <code>&lt;style&gt;</code> กับ <code>&lt;/style&gt;</code> และ style อยู่ใน <code>&lt;head&gt;</code>",
+"กฎข้างบนทำงาน แต่กฎข้างล่างไม่ทำงาน → มีกฎหนึ่งลืมปิด <code>}</code> ให้ไล่หาจากกฎที่หยุดทำงาน",
+"สีไม่เปลี่ยนเฉพาะบางที่ → สะกดชื่อตัวแปรไม่ตรงกัน เช่น <code>--acent</code> กับ <code>--accent</code>",
+"ใช้ <code>:</code> คั่นชื่อกับค่า และจบทุกบรรทัดด้วย <code>;</code> อย่าสลับกัน"
+],
+"try_": "เปลี่ยน <code>--accent: #c2410c;</code> เป็น <code>#2563eb</code> หัวข้อทั้งหน้าจะเปลี่ยนเป็นสีน้ำเงินทันที เพราะใช้ตัวแปรเดียวกัน"
+},
+{
+"goal": "ลิงก์เมนู 4 ลิงก์ที่ตอนนี้ติดกันเป็นข้อความ จะกลายเป็นปุ่มกลม ๆ เรียงเป็นแถว และเปลี่ยนสีเมื่อเอาเมาส์ชี้",
+"w1": "<b>เชื่อมกับสัปดาห์ที่ 1:</b> กรอบและมุมโค้งทำให้ดูออกว่ากดได้ (Signifier) และ <code>:hover</code> ทำให้เปลี่ยนทันทีเมื่อชี้ (Feedback)",
+"steps": [
+"หาบรรทัด <code>&lt;/style&gt;</code> คลิกท้ายบรรทัดก่อนหน้า (บรรทัด <code>}</code> ของกฎ img) แล้วกด Enter",
+"พิมพ์กฎ 3 ข้อนี้ ให้ <code>&lt;/style&gt;</code> อยู่ข้างล่าง<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    nav {</span><span class=\"add\">      display: flex;</span><span class=\"add\">      gap: 12px;</span><span class=\"add\">      flex-wrap: wrap;</span><span class=\"add\">    }</span><span class=\"add\">    nav a {</span><span class=\"add\">      color: var(--accent);</span><span class=\"add\">      padding: 6px 14px;</span><span class=\"add\">      border: 1px solid var(--accent);</span><span class=\"add\">      border-radius: 999px;</span><span class=\"add\">      text-decoration: none;</span><span class=\"add\">    }</span><span class=\"add\">    nav a:hover {</span><span class=\"add\">      background: var(--accent);</span><span class=\"add\">      color: var(--surface);</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
+"เอาเมาส์ไปชี้ลิงก์ในหน้าผลลัพธ์ แล้วดูว่าสีเปลี่ยน"
+],
+"explain": [
+"<code>nav { display: flex; }</code> ใส่ที่ <b>กล่องแม่</b> (nav) แล้วลูกข้างใน (ลิงก์) จะเรียงเป็นแถว",
+"<code>gap: 12px</code> ระยะห่างระหว่างลิงก์ และ <code>flex-wrap: wrap</code> ให้ขึ้นบรรทัดใหม่เมื่อที่ไม่พอ",
+"<code>nav a</code> (มีเว้นวรรค) แปลว่า “ลิงก์ที่อยู่ข้างใน nav” ลิงก์ที่อื่นจะไม่โดน",
+"<code>border-radius: 999px</code> ทำให้ปลายโค้งเป็นรูปแคปซูล และ <code>text-decoration: none</code> เอาเส้นใต้ออก",
+"<code>nav a:hover</code> คือหน้าตาของลิงก์ตอนเอาเมาส์ชี้"
+],
+"see": "เมนู 4 ลิงก์เป็นปุ่มขอบสีส้มเรียงในแถวเดียว เมื่อชี้ ปุ่มจะเป็นพื้นสีส้ม ตัวอักษรสีขาว",
+"trouble": [
+"ลิงก์ยังเรียงติดกันแบบเดิม → ตรวจว่าใส่ <code>display: flex</code> ใน <code>nav</code> ไม่ใช่ใน <code>nav a</code>",
+"ชี้แล้วไม่เปลี่ยนสี → <code>nav a:hover</code> ต้องเขียนติดกัน ห้ามเว้นวรรคระหว่าง <code>a</code> กับ <code>:hover</code>",
+"ยังมีเส้นใต้ลิงก์ → ลืม <code>text-decoration: none;</code>"
+],
+"try_": "เพิ่ม <code>justify-content: center;</code> ในกฎ <code>nav</code> เมนูจะย้ายไปอยู่กลาง ลองเปลี่ยนเป็น <code>space-between</code> ด้วย"
+},
+{
+"goal": "การ์ด 3 ใบในส่วน “เทคนิคง่าย ๆ” ที่ตอนนี้เรียงลงมาทีละใบ จะเรียงเป็นแถวเดียว 3 คอลัมน์",
+"steps": [
+"หาบรรทัด <code>&lt;/style&gt;</code> คลิกท้ายบรรทัดก่อนหน้า แล้วกด Enter",
+"พิมพ์กฎนี้ ให้ <code>&lt;/style&gt;</code> อยู่ข้างล่าง<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    .cards {</span><span class=\"add\">      display: grid;</span><span class=\"add\">      grid-template-columns: repeat(3, 1fr);</span><span class=\"add\">      gap: 16px;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>"
+],
+"explain": [
+"<code>.cards</code> เลือกกล่อง <code>&lt;div class=\"cards\"&gt;</code> ที่ครอบการ์ดทั้ง 3 ใบ (กล่องแม่ ไม่ใช่การ์ดแต่ละใบ)",
+"<code>display: grid</code> เปลี่ยนกล่องแม่เป็นตาราง",
+"<code>repeat(3, 1fr)</code> แบ่งเป็น 3 คอลัมน์ กว้างเท่ากัน (<code>1fr</code> คือ 1 ส่วนของพื้นที่ที่เหลือ)",
+"<code>gap: 16px</code> เว้นช่องระหว่างการ์ด"
+],
+"see": "ส่วน “เทคนิคง่าย ๆ” มีการ์ด 3 ใบเรียงเป็นแถวเดียว กว้างเท่ากัน มีช่องว่างคั่น",
+"trouble": [
+"การ์ดยังเรียงลงมา → ตรวจว่ามีจุดหน้า <code>.cards</code> และสะกดตรงกับ <code>class=\"cards\"</code> (มี s)",
+"การ์ดบางใบหลุดออกมานอกแถว → การ์ดใบนั้นอยู่นอก <code>&lt;div class=\"cards\"&gt;</code> ย้ายเข้าไปข้างใน",
+"กฎอื่นหายไปหลังพิมพ์ → ลืมปิด <code>}</code> หรือพิมพ์กฎไว้หลัง <code>&lt;/style&gt;</code>"
+],
+"try_": "เปลี่ยนเป็น <code>repeat(2, 1fr)</code> หรือ <code>2fr 1fr 1fr</code> แล้วดูว่าความกว้างของการ์ดเปลี่ยนอย่างไร (ทำเสร็จแล้วเปลี่ยนกลับเป็น 3 คอลัมน์)"
+},
+{
+"goal": "เมื่อเปิดบนมือถือ การ์ดจะเรียงลงมาทีละใบ และเมนูเรียงแนวตั้ง แทนที่จะบีบ 3 คอลัมน์จนอ่านไม่ออก",
+"steps": [
+"กดปุ่ม <b>มุมมองมือถือ</b> เหนือหน้าผลลัพธ์ก่อน แล้วดูว่าการ์ด 3 ใบแคบแค่ไหน",
+"ใน <code>&lt;head&gt;</code> ใต้บรรทัด <code>&lt;meta charset=\"UTF-8\"&gt;</code> เพิ่ม meta viewport<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;meta charset=\"UTF-8\"&gt;</span><span class=\"add\">  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</span><span class=\"ctx\">  &lt;title&gt;ถ่ายภาพมือถือกับฉัน&lt;/title&gt;</span></code></pre>",
+"หาบรรทัด <code>&lt;/style&gt;</code> แล้วพิมพ์ media query ไว้ก่อนหน้า <b>ต้องอยู่หลังกฎ <code>.cards</code></b><pre class=\"ctxcode\"><code><span class=\"ctx\">    .cards {</span><span class=\"ctx\">      display: grid;</span><span class=\"ctx\">      grid-template-columns: repeat(3, 1fr);</span><span class=\"ctx\">      gap: 16px;</span><span class=\"ctx\">    }</span><span class=\"add\">    @media (max-width: 600px) {</span><span class=\"add\">      .cards { grid-template-columns: 1fr; }</span><span class=\"add\">      nav { flex-direction: column; }</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
+"ดูหน้าผลลัพธ์ในมุมมองมือถือ แล้วกด <b>มุมมองเต็มจอ</b> เพื่อเทียบ"
+],
+"explain": [
+"<code>meta viewport</code> บอกมือถือว่า “ให้หน้าเว็บกว้างเท่าจอจริง” ถ้าไม่มี มือถือจะย่อทั้งหน้าจนตัวเล็ก และ media query ไม่ทำงาน",
+"<code>@media (max-width: 600px)</code> แปลว่า กฎข้างในทำงานเฉพาะเมื่อจอกว้างไม่เกิน 600px",
+"<code>.cards { grid-template-columns: 1fr; }</code> เปลี่ยนเป็น 1 คอลัมน์ การ์ดจึงเรียงลงมา",
+"<code>nav { flex-direction: column; }</code> เปลี่ยนเมนูจากแนวนอนเป็นแนวตั้ง",
+"@media มีวงเล็บปีกกา 2 ชั้น: ชั้นนอกของ @media และชั้นในของแต่ละกฎ"
+],
+"see": "มุมมองมือถือ: การ์ดเรียงลงมาทีละใบเต็มความกว้าง และเมนูเรียงลงมา มุมมองเต็มจอ: การ์ดกลับเป็น 3 คอลัมน์",
+"trouble": [
+"มุมมองมือถือยังเป็น 3 คอลัมน์ → @media อยู่ <b>ก่อน</b> กฎ <code>.cards</code> กฎที่อยู่ล่างกว่าจะชนะ ให้ย้าย @media ไปไว้ล่างสุดก่อน <code>&lt;/style&gt;</code>",
+"กฎอื่นทั้งหมดหายไป → ปิด <code>}</code> ไม่ครบ @media ต้องมี <code>}</code> ปิดของตัวเองอีก 1 ตัว",
+"ข้อ meta viewport ไม่ผ่าน → ตรวจการสะกด <code>width=device-width</code> (มีขีดกลาง ไม่มีเว้นวรรค)"
+],
+"try_": "เปลี่ยน <code>600px</code> เป็น <code>2000px</code> จะเห็นการ์ดเรียงลงมาแม้ในมุมมองเต็มจอ เพราะจอทุกขนาดแคบกว่า 2000px (ทดลองเสร็จแล้วเปลี่ยนกลับ)"
+},
+{
+"goal": "ซ่อนคำตอบไว้ก่อน แล้วมีปุ่ม “ดูคำตอบ” เมื่อกด คำตอบจะแสดง กดอีกครั้งจะซ่อน",
+"steps": [
+"<b>HTML:</b> ใน section <code>faq</code> ใต้คำถาม <code>&lt;h3&gt;</code> เพิ่มปุ่ม และใส่ <code>class=\"hidden\"</code> ที่ย่อหน้าคำตอบ<pre class=\"ctxcode\"><code><span class=\"ctx\">      &lt;h3&gt;ต้องใช้กล้องแพงไหม?&lt;/h3&gt;</span><span class=\"add\">      &lt;button id=\"faqBtn\" class=\"btn\" aria-expanded=\"false\"&gt;ดูคำตอบ&lt;/button&gt;</span><span class=\"chg\">      &lt;p id=\"faqAnswer\" class=\"hidden\"&gt;ไม่ต้อง มือถือที่มีอยู่ก็เริ่มได้เลย แสงและมุมสำคัญกว่ากล้อง&lt;/p&gt;</span></code></pre>",
+"<b>CSS:</b> ก่อน <code>&lt;/style&gt;</code> (ต่อจาก @media) เพิ่มสไตล์ปุ่ม และ class ที่ใช้ซ่อน<pre class=\"ctxcode\"><code><span class=\"ctx\">    }</span><span class=\"add\">    .btn {</span><span class=\"add\">      background: var(--accent);</span><span class=\"add\">      color: var(--surface);</span><span class=\"add\">      border: 0;</span><span class=\"add\">      padding: 8px 16px;</span><span class=\"add\">      border-radius: 8px;</span><span class=\"add\">      font: inherit;</span><span class=\"add\">      cursor: pointer;</span><span class=\"add\">    }</span><span class=\"add\">    .hidden { display: none; }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
+"<b>JavaScript:</b> เลื่อนลงไปล่างสุด ใต้ <code>&lt;/footer&gt;</code> และก่อน <code>&lt;/body&gt;</code> พิมพ์<pre class=\"ctxcode\"><code><span class=\"ctx\">  &lt;/footer&gt;</span><span class=\"add\">  &lt;script&gt;</span><span class=\"add\">    const faqBtn = document.querySelector(\"#faqBtn\");</span><span class=\"add\">    const faqAnswer = document.querySelector(\"#faqAnswer\");</span><span class=\"add\">    faqBtn.addEventListener(\"click\", function () {</span><span class=\"add\">      faqAnswer.classList.toggle(\"hidden\");</span><span class=\"add\">    });</span><span class=\"add\">  &lt;/script&gt;</span><span class=\"ctx\">&lt;/body&gt;</span></code></pre>",
+"กดปุ่ม “ดูคำตอบ” ในหน้าผลลัพธ์ 2–3 ครั้ง"
+],
+"explain": [
+"<code>.hidden { display: none; }</code> อะไรก็ตามที่มี class นี้จะถูกซ่อน คำตอบจึงถูกซ่อนตั้งแต่เปิดหน้า",
+"<code>document.querySelector(\"#faqBtn\")</code> หาปุ่มที่มี id faqBtn แล้วเก็บไว้ในตัวแปรชื่อ <code>faqBtn</code>",
+"<code>addEventListener(\"click\", function () { ... })</code> รอให้ผู้ใช้คลิกปุ่ม แล้วทำโค้ดใน <code>{ }</code>",
+"<code>classList.toggle(\"hidden\")</code> ถ้ายังไม่มี class hidden ให้เพิ่ม ถ้ามีแล้วให้เอาออก คำตอบจึงสลับแสดง/ซ่อน",
+"<code>&lt;script&gt;</code> ต้องอยู่ท้าย body เพราะเบราว์เซอร์อ่านจากบนลงล่าง ถ้าอยู่บนสุด JavaScript จะหาปุ่มไม่เจอ"
+],
+"see": "เปิดหน้ามา คำตอบถูกซ่อน เห็นแค่คำถามกับปุ่ม กดปุ่มแล้วคำตอบโผล่ กดอีกครั้งคำตอบหายไป",
+"trouble": [
+"คำตอบไม่ถูกซ่อนตั้งแต่แรก → ลืมกฎ <code>.hidden</code> ใน CSS หรือลืมใส่ <code>class=\"hidden\"</code> ที่ <code>&lt;p&gt;</code>",
+"มีแถบสีส้ม “Cannot read properties of null” → <code>querySelector</code> หา id ไม่เจอ ตรวจว่า <code>\"#faqBtn\"</code> (มี #) ตรงกับ <code>id=\"faqBtn\"</code> (ไม่มี #) และ script อยู่ก่อน <code>&lt;/body&gt;</code>",
+"กดแล้วไม่มีอะไรเกิดขึ้น และไม่มีแถบส้ม → ตรวจการสะกด <code>addEventListener</code> (L และ E ตัวใหญ่) และ <code>\"click\"</code>",
+"ใน <code>toggle(\"hidden\")</code> ไม่ต้องมีจุดหน้า hidden (ต่างจาก CSS ที่เขียน <code>.hidden</code>)"
+],
+"try_": "ให้ข้อความบนปุ่มเปลี่ยนด้วย: ใน function ใต้บรรทัด toggle เพิ่ม <code>faqBtn.textContent = faqAnswer.classList.contains(\"hidden\") ? \"ดูคำตอบ\" : \"ซ่อนคำตอบ\";</code>"
+},
+{
+"goal": "มีปุ่ม “สลับโหมดสี” ที่ส่วนหัว เมื่อกด ทั้งหน้าเปลี่ยนเป็นพื้นเข้ม ตัวอักษรสว่าง กดอีกครั้งกลับเป็นแบบเดิม",
+"steps": [
+"<b>HTML:</b> ใน <code>&lt;header&gt;</code> ใต้ย่อหน้าแนะนำ เพิ่มปุ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    &lt;p&gt;แชร์เทคนิคถ่ายรูปสวย ๆ ด้วยมือถือ จากเด็ก ม.4 ที่ชอบถ่ายภาพ&lt;/p&gt;</span><span class=\"add\">    &lt;button id=\"themeBtn\" class=\"btn\"&gt;สลับโหมดสี&lt;/button&gt;</span><span class=\"ctx\">    &lt;nav&gt;</span></code></pre>",
+"<b>CSS:</b> ใต้กฎ <code>.hidden</code> เพิ่มชุดสีของโหมดมืด ใช้ชื่อตัวแปรเดิม แต่เปลี่ยนค่า<pre class=\"ctxcode\"><code><span class=\"ctx\">    .hidden { display: none; }</span><span class=\"add\">    body.dark {</span><span class=\"add\">      --bg: #1c1917;</span><span class=\"add\">      --surface: #292524;</span><span class=\"add\">      --ink: #f5f5f4;</span><span class=\"add\">      --accent: #fb923c;</span><span class=\"add\">    }</span><span class=\"ctx\">  &lt;/style&gt;</span></code></pre>",
+"<b>JavaScript:</b> ใน <code>&lt;script&gt;</code> เดิม ใต้ <code>});</code> ของปุ่มคำตอบ และก่อน <code>&lt;/script&gt;</code> เพิ่ม<pre class=\"ctxcode\"><code><span class=\"ctx\">    });</span><span class=\"add\">    const themeBtn = document.querySelector(\"#themeBtn\");</span><span class=\"add\">    themeBtn.addEventListener(\"click\", function () {</span><span class=\"add\">      document.body.classList.toggle(\"dark\");</span><span class=\"add\">    });</span><span class=\"ctx\">  &lt;/script&gt;</span></code></pre>",
+"กดปุ่ม “สลับโหมดสี” ในหน้าผลลัพธ์"
+],
+"explain": [
+"<code>body.dark</code> แปลว่า “body ที่มี class dark” กฎนี้จึงทำงานเฉพาะตอนที่ JavaScript ใส่ class dark ให้ body",
+"ใน <code>body.dark</code> ตั้งค่า <code>--bg</code> <code>--ink</code> ใหม่ ทุกที่ที่ใช้ <code>var(--bg)</code> จึงเปลี่ยนสีตามทันที ไม่ต้องเขียนสีใหม่ทีละกฎ",
+"<code>document.body</code> คือแท็ก body ของหน้า ไม่ต้องใช้ querySelector หา",
+"ใช้ 3 ขั้นเดิมจากขั้นที่ 6: หาปุ่ม → รอคลิก → สลับ class ต่างกันแค่ครั้งนี้สลับ class ที่ body ทั้งหน้า"
+],
+"see": "กดปุ่มแล้ว พื้นหลังเป็นสีเข้ม ตัวอักษรสีอ่อน หัวข้อและปุ่มเป็นสีส้มสว่าง กดอีกครั้งกลับเป็นสีครีม",
+"trouble": [
+"มีแถบส้ม “has already been declared” → ตั้งชื่อตัวแปรซ้ำ เช่นพิมพ์ <code>const faqBtn</code> 2 ครั้ง ปุ่มใหม่ต้องใช้ชื่อใหม่ <code>themeBtn</code>",
+"กดแล้วไม่มีอะไรเปลี่ยน → ตรวจว่าเขียน <code>body.dark</code> ติดกัน (ไม่มีเว้นวรรค) และใน toggle เขียน <code>\"dark\"</code> ไม่มีจุด",
+"บางส่วนไม่เปลี่ยนสี เช่น ขอบการ์ด → กฎนั้นใส่สีตรง ๆ (<code>#e7dccd</code>) แทน <code>var(...)</code> ลองสร้างตัวแปร <code>--line</code> แล้วใช้แทน"
+],
+"try_": "ลองลบ <code>&lt;script&gt;</code> ทั้งก้อนชั่วคราว แล้วกดปุ่มทั้งสอง จะเห็นว่าหน้าตายังอยู่ (HTML, CSS) แต่กดแล้วไม่มีอะไรเกิดขึ้น เพราะไม่มี JavaScript คอยฟังการคลิก (กด Ctrl+Z เพื่อเอากลับ)"
+},
+{
+"goal": "เปลี่ยนเนื้อหาจากเว็บถ่ายภาพตัวอย่าง ให้เป็นเว็บงานอดิเรกหรือสิ่งที่คุณสนใจ แล้วนำขึ้น GitHub Pages เป็นไฟล์ <code>myhobby.html</code> นี่คืองานที่ต้องส่งครู (เว็บตัวอย่างไม่ต้องส่ง)",
+"steps": [
+"แก้เนื้อหาในโค้ดด้านซ้ายให้เป็นงานอดิเรกของคุณทั้งหมด ทั้งชื่อเว็บ หัวข้อ การ์ด รูป คำถาม และชื่อผู้จัดทำ จนเช็กลิสต์ด้านขวาผ่านทุกข้อ แล้วกด <b>คัดลอกโค้ด</b>",
+"เข้า <a href=\"https://github.com/new\" target=\"_blank\" rel=\"noopener\">github.com/new</a> ตั้งชื่อ repository เช่น <code>my-site</code> เลือก <b>Public</b> แล้วกด <b>Create repository</b>",
+"กด <b>Add file → Create new file</b> ตั้งชื่อไฟล์ <code>myhobby.html</code> (ตัวพิมพ์เล็กทั้งหมด) วางโค้ด แล้วกด <b>Commit changes</b>",
+"ถ้าใช้รูป กด <b>Add file → Upload files</b> อัปโหลดรูปที่ชื่อตรงกับใน <code>src</code> เช่น <code>sunset.jpg</code>",
+"ไปที่ <b>Settings → Pages</b> ตรง Branch เลือก <code>main</code> แล้วกด <b>Save</b>",
+"รอ 1–2 นาที แล้วเปิด <code>https://ชื่อผู้ใช้.github.io/my-site/myhobby.html</code> บนมือถือ ลองกดเมนูและปุ่มทุกปุ่ม",
+"ส่งลิงก์เต็มนี้ให้ครู ต้องมี <code>/myhobby.html</code> ต่อท้าย เช่น <code>https://somchai-m4.github.io/my-site/myhobby.html</code>"
+],
+"explain": [],
+"see": "ลิงก์ที่ลงท้ายด้วย /myhobby.html เปิดได้บนมือถือ เป็นเว็บงานอดิเรกของคุณ การ์ดเรียงลงมาทีละใบ และปุ่มทำงานเหมือนในแลป",
+"trouble": [
+"เปิดลิงก์แล้วขึ้น 404 → รออีก 1–2 นาที แล้วตรวจว่าชื่อไฟล์เป็น <code>myhobby.html</code> ตัวพิมพ์เล็กทั้งหมด และลิงก์มี <code>/myhobby.html</code> ต่อท้าย (ถ้าเปิดแค่ <code>.../my-site/</code> จะขึ้น 404 เป็นเรื่องปกติ เพราะไม่มีไฟล์ index.html)",
+"รูปไม่ขึ้น → ชื่อไฟล์รูปที่อัปโหลดต้องตรงกับใน <code>src</code> ทุกตัวอักษร รวมถึงนามสกุล .jpg / .png",
+"บนมือถือตัวเล็กมาก → ตรวจว่ามี meta viewport จากขั้นที่ 5"
+],
+"try_": ""
+}
+];
+const LEGEND = "<p class=\"legend\"><span class=\"sw add\"></span>บรรทัดที่ต้องพิมพ์เพิ่ม <span class=\"sw chg\"></span>บรรทัดที่ต้องแก้ <span class=\"sw ctx\"></span>บรรทัดเดิม ใช้ดูตำแหน่ง</p>";
+steps.forEach((s,i)=>Object.assign(s,TEXT[i]));
+
+/* ---------- state ---------- */
+const KEY='w3-site-lab-v2';
+let state={step:0, code:S0, done:[], mobile:false, elToggled:false, bodyToggled:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s.code==='string'){state=Object.assign(state,s); state.elToggled=false; state.bodyToggled=false;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({step:state.step,code:state.code,done:state.done,mobile:state.mobile}));}catch(e){}}
+
+const $=id=>document.getElementById(id);
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#DDF4E8"/><path d="M20 82l34-36 24 24 16-14 46 26z" fill="#2FB57A" opacity=".55"/><circle cx="116" cy="30" r="10" fill="#2FB57A"/></svg>');
+
+/* harness injected into the preview: reports JS errors, element/body class changes, and swaps missing images for a placeholder. Kept on one line so line numbers match the editor. */
+const HARNESS='<script>(function(){var P='+JSON.stringify(PH)+';window.onerror=function(m,s,l){parent.postMessage({lab:1,err:m,line:l},"*")};document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.ph){t.dataset.ph=1;t.src=P}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:"smooth"});return}e.preventDefault();parent.postMessage({lab:1,link:h},"*")}});document.addEventListener("DOMContentLoaded",function(){new MutationObserver(function(ms){ms.forEach(function(m){if(m.attributeName==="class"&&m.target.dataset.ph)return;parent.postMessage({lab:1,toggled:m.target===document.body||m.target===document.documentElement?"body":"el"},"*")})}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class","hidden","style"]})})})();<\/script>';
+
+function withHarness(code){
+  const m=code.match(/<head[^>]*>/i);
+  if(m){const i=m.index+m[0].length; return code.slice(0,i)+HARNESS+code.slice(i);}
+  return HARNESS+code;
+}
+
+/* ---------- editor ---------- */
+const cm=CodeMirror.fromTextArea($('code'),{
+  mode:'htmlmixed', lineNumbers:true, lineWrapping:true, tabSize:2, indentUnit:2,
+  autoCloseTags:true, autoCloseBrackets:true, matchTags:{bothTags:true},
+  extraKeys:{Tab:cm=>cm.execCommand(cm.somethingSelected()?'indentMore':'insertSoftTab')}
+});
+cm.setValue(state.code);
+window.__labCM=cm;
+
+let timer;
+cm.on('change',()=>{clearTimeout(timer); timer=setTimeout(()=>{state.code=cm.getValue(); save(); render(); runChecks();},350);});
+
+function render(){
+  $('err').hidden=true;
+  $('frame').srcdoc=withHarness(state.code);
+}
+window.addEventListener('message',e=>{
+  const d=e.data; if(!d||!d.lab) return;
+  if(d.err){ $('err').hidden=false; $('err').textContent='JavaScript ผิดพลาดที่บรรทัด '+d.line+': '+d.err; }
+  if(d.toggled==='el' && !state.elToggled){ state.elToggled=true; runChecks(); }
+  if(d.toggled==='body' && !state.bodyToggled){ state.bodyToggled=true; runChecks(); }
+  if(d.link){ toast('ลิงก์นี้จะพาไปที่ '+d.link+' เมื่อเว็บขึ้นออนไลน์'); }
+});
+
+/* mobile preview */
+function drawMobile(){ const on=$('preview').classList.contains('mobile'); $('mobBtn').setAttribute('aria-pressed',on); $('mobBtn').textContent=on?'มุมมองเต็มจอ':'มุมมองมือถือ'; }
+$('mobBtn').onclick=()=>{ $('preview').classList.toggle('mobile'); if($('preview').classList.contains('mobile') && !state.mobile){ state.mobile=true; save(); runChecks(); } drawMobile(); };
+drawMobile();
+
+/* ---------- UI ---------- */
+function toast(msg){const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(()=>t.hidden=true,2600);}
+
+function drawRail(){
+  $('rail').innerHTML=steps.map((s,i)=>{
+    const cls=['pill']; if(i===state.step) cls.push('cur'); else if(state.done.includes(i)) cls.push('done');
+    const mark=state.done.includes(i)&&i!==state.step?'✓':(i+1);
+    return `<button class="${cls.join(' ')}" data-i="${i}" type="button" aria-current="${i===state.step?'step':'false'}" title="ขั้นที่ ${i+1}: ${s.title}">${mark}<span class="lbl">${s.short}</span></button>`;
+  }).join('');
+}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('.pill'); if(b) go(+b.dataset.i);});
+
+function drawLesson(){
+  const s=steps[state.step];
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  $('lesson').innerHTML=`<div class="lhead"><div class="kicker">ขั้นที่ ${state.step+1} จาก ${steps.length}</div><button class="btn ghost" id="bigBtn" type="button" aria-pressed="${$('lesson').classList.contains('big')}">${$('lesson').classList.contains('big')?'ย่อคำอธิบาย':'ขยายคำอธิบาย'}</button></div>
+    <h2>${s.title}</h2>
+    <div class="ls goal"><h3>เป้าหมาย</h3><p>${s.goal}</p></div>
+    ${s.w1?`<div class="w1">${s.w1}</div>`:''}
+    <div class="ls"><h3>ทำทีละขั้น</h3>${s.steps.some(x=>x.includes('ctxcode'))?LEGEND:''}<ol class="dsteps">${li(s.steps)}</ol></div>
+    ${s.explain.length?`<div class="ls"><h3>โค้ดนี้ทำอะไร</h3><ul>${li(s.explain)}</ul></div>`:''}
+    <div class="ls see"><h3>ตรวจผลด้วยตา</h3><p>${s.see}</p></div>
+    <details class="ls hint"><summary>ถ้าไม่ได้ผล ลองตรวจตามนี้</summary><ul>${li(s.trouble)}</ul></details>
+    ${s.try_?`<details class="ls hint"><summary>ลองเล่นต่อ</summary><p>${s.try_}</p></details>`:''}`;
+  $('lesson').scrollTop=0;
+  $('bigBtn').onclick=()=>{ $('lesson').classList.toggle('big'); drawLesson(); cm.refresh(); };
+  $('solBtn').hidden=!!s.final; $('resetBtn').hidden=!!s.final;
+}
+
+function runChecks(){
+  const s=steps[state.step];
+  if(s.final){ drawFinal(); return; }
+  const c=make(state.code);
+  const res=s.checks.map(([label,fn])=>{let ok=false; try{ok=!!fn(c);}catch(e){} return {label,ok};});
+  const n=res.filter(r=>r.ok).length, all=n===res.length;
+  if(all && !state.done.includes(state.step)){ state.done.push(state.step); save(); drawRail(); }
+  $('checks').innerHTML=`<h3>ตรวจอัตโนมัติ <span class="score ${all?'ok':''}">${n}/${res.length}</span></h3>
+    <ul>${res.map(r=>`<li class="${r.ok?'pass':'fail'}"><span class="ico" aria-hidden="true">✓</span><span><span class="sr">${r.ok?'ผ่าน: ':'ยังไม่ผ่าน: '}</span>${r.label}</span></li>`).join('')}</ul>
+    <div class="next">${all?`<span class="celebrate">ผ่านครบทุกข้อ</span><button class="btn primary" id="nextBtn" type="button">ไปขั้นที่ ${state.step+2}: ${steps[state.step+1].short}</button>`:`<span style="color:var(--muted);font-size:13px">แก้โค้ดแล้วผลตรวจจะอัปเดตเอง</span>`}</div>`;
+  const nb=$('nextBtn'); if(nb) nb.onclick=()=>go(state.step+1);
+}
+
+function drawFinal(){
+  const c=make(state.code); const rows=[];
+  steps.forEach((s,i)=>{ if(!s.checks) return; const ok=s.checks.every(([l,fn])=>{try{return !!fn(c);}catch(e){return false}}); rows.push({label:`ขั้นที่ ${i+1}: ${s.title}`,ok}); });
+  const example=/ถ่ายภาพมือถือกับฉัน|ต้องใช้กล้องแพงไหม/.test(state.code);
+  rows.push({label:'เปลี่ยนเนื้อหาตัวอย่าง (ถ่ายภาพมือถือ) เป็นงานอดิเรกของคุณแล้ว',ok:!example});
+  rows.push({label:'ใส่ชื่อผู้จัดทำแทน “ชื่อ-สกุล ชั้น เลขที่” แล้ว',ok:!/ชื่อ-สกุล ชั้น เลขที่/.test(state.code)});
+  const n=rows.filter(r=>r.ok).length;
+  $('checks').innerHTML=`<h3>เช็กลิสต์ก่อนส่ง <span class="score ${n===rows.length?'ok':''}">${n}/${rows.length}</span></h3>
+   <ul>${rows.map(r=>`<li class="${r.ok?'pass':'fail'}"><span class="ico" aria-hidden="true">✓</span><span>${r.label}</span></li>`).join('')}</ul>
+   <div class="next"><button class="btn primary" id="copy2" type="button">คัดลอกโค้ด myhobby.html</button></div>`;
+  $('copy2').onclick=copyCode;
+}
+
+let pending=null;
+function ask(msg,fn){ $('confirmMsg').textContent=msg; $('confirm').hidden=false; pending=fn; cm.refresh(); }
+$('confirmYes').onclick=()=>{ $('confirm').hidden=true; if(pending) pending(); pending=null; cm.refresh(); };
+$('confirmNo').onclick=()=>{ $('confirm').hidden=true; pending=null; cm.refresh(); };
+$('resetBtn').onclick=()=>ask('แทนที่โค้ดทั้งหมดด้วยโค้ดเริ่มต้นของขั้นนี้?',()=>{cm.setValue(steps[state.step].start);});
+$('solBtn').onclick=()=>ask('แทนที่โค้ดทั้งหมดด้วยเฉลยของขั้นนี้? เนื้อหาที่คุณแก้ไว้จะถูกแทนด้วยตัวอย่าง',()=>{cm.setValue(steps[state.step].sol);});
+
+function copyCode(){
+  const code=cm.getValue();
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.className='copyfb'; ta.value=code; ta.readOnly=true; $('checks').appendChild(ta); ta.focus(); ta.select(); toast('กด Ctrl+C (หรือ ⌘+C) เพื่อคัดลอก'); };
+  try{ navigator.clipboard.writeText(code).then(()=>toast('คัดลอกโค้ดแล้ว นำไปวางในไฟล์ myhobby.html'),fallback); }catch(e){ fallback(); }
+}
+$('copyBtn').onclick=copyCode;
+
+function go(i){
+  if(i<0||i>=steps.length) return;
+  state.step=i; state.elToggled=false; state.bodyToggled=false; save();
+  drawRail(); drawLesson(); runChecks(); render();
+  if(window.innerWidth<=900) $('lesson').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.__w3={steps,make};
+drawRail(); drawLesson(); render(); runChecks();
+})();
+</script>
+<script>
+/* ===== แท็บ: เนื้อหา / แลป / แบบทดสอบ (ลิงก์ตรงได้ด้วย #content #lab #quiz) ===== */
+(function(){
+  const tabs=[...document.querySelectorAll('.wk-tab')];
+  const ids=tabs.map(t=>t.dataset.tab);
+  function show(id,push){
+    if(!ids.includes(id)) id=ids[0];
+    tabs.forEach(t=>{const on=t.dataset.tab===id; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById('p-'+t.dataset.tab).hidden=!on;});
+    if(push) history.replaceState(null,'','#'+id);
+    document.getElementById('p-'+id).scrollTop=0;
+    if(id==='lab' && window.__labCM) setTimeout(()=>window.__labCM.refresh(),0);
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t.dataset.tab,true));
+    t.addEventListener('keydown',e=>{
+      let j=null; if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){e.preventDefault(); tabs[j].focus(); show(tabs[j].dataset.tab,true);}
+    });
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) show(b.dataset.go,true);});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1),false);
+})();
+
+/* ===== แบบทดสอบ: อ่านข้อมูลจาก QUIZ ด้านบน ===== */
+function setupQuiz(QUIZ, KEY){
+  const root=document.getElementById('quiz'); if(!root||!QUIZ) return;
+  const L=['ก','ข','ค','ง'];
+  let ans={}; try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  let checked=false;
+  root.innerHTML=QUIZ.map((q,i)=>`<fieldset class="qz-q" id="q${i}"><legend><span class="num">${i+1}.</span> ${q.q}</legend>
+    ${q.code?`<pre><code>${q.code}</code></pre>`:''}
+    <div class="qz-opts">${q.opts.map((o,j)=>`<label class="qz-opt"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''}><span class="l">${L[j]}.</span><span>${o}</span></label>`).join('')}</div>
+    <div class="qz-ex" hidden></div></fieldset>`).join('')+
+    `<div class="qz-bar"><button class="wk-btn primary" type="button" id="qzCheck">ตรวจคำตอบ</button><button class="wk-btn" type="button" id="qzReset">ล้างคำตอบ</button><span class="qz-score" id="qzScore"></span><span class="qz-msg" id="qzMsg" aria-live="polite"></span></div>`;
+  function saveA(){try{localStorage.setItem(KEY,JSON.stringify(ans));}catch(e){}}
+  root.addEventListener('change',e=>{
+    const m=e.target.name&&e.target.name.match(/^q(\d+)$/); if(!m) return;
+    ans[+m[1]]=+e.target.value; saveA(); if(checked) grade();
+  });
+  function grade(){
+    checked=true; let score=0;
+    QUIZ.forEach((q,i)=>{
+      const fs=document.getElementById('q'+i), ex=fs.querySelector('.qz-ex'), a=ans[i];
+      fs.querySelectorAll('.qz-opt').forEach((lab,j)=>{lab.classList.toggle('right',j===q.a); lab.classList.toggle('wrong',a===j&&j!==q.a);});
+      const ok=a===q.a; if(ok) score++;
+      ex.hidden=false; ex.classList.toggle('bad',!ok);
+      ex.innerHTML=`<b>${a===undefined?'ยังไม่ได้ตอบ':ok?'ถูกต้อง':'ยังไม่ถูก'} · เฉลย ${L[q.a]}.</b>${q.ex}`;
+    });
+    document.getElementById('qzScore').textContent=`ได้ ${score}/${QUIZ.length} คะแนน`;
+    const miss=QUIZ.length-Object.keys(ans).length;
+    document.getElementById('qzMsg').textContent=miss>0?`ยังไม่ได้ตอบ ${miss} ข้อ`:(score===QUIZ.length?'เยี่ยมมาก ถูกครบทุกข้อ':'อ่านคำอธิบายใต้ข้อที่ยังไม่ถูก แล้วลองเปลี่ยนคำตอบได้');
+  }
+  document.getElementById('qzCheck').onclick=grade;
+  document.getElementById('qzReset').onclick=()=>{
+    ans={}; saveA(); checked=false;
+    root.querySelectorAll('input').forEach(x=>x.checked=false);
+    root.querySelectorAll('.qz-opt').forEach(x=>x.classList.remove('right','wrong'));
+    root.querySelectorAll('.qz-ex').forEach(x=>x.hidden=true);
+    document.getElementById('qzScore').textContent=''; document.getElementById('qzMsg').textContent='';
+    document.getElementById('p-quiz').scrollTop=0;
+  };
+}
+
+const QUIZ = [
+ {
+  q:"เมนูมีลิงก์ <code>&lt;a href=\"#faq\"&gt;คำถาม&lt;/a&gt;</code> เมื่อกดลิงก์นี้จะเกิดอะไรขึ้น",
+  code:null,
+  opts:["เปิดไฟล์ชื่อ faq.html","เลื่อนไปที่ element ที่มี <code>id=\"faq\"</code> ในหน้าเดียวกัน","เลื่อนไปที่ element ที่มี <code>class=\"faq\"</code>","ไม่เกิดอะไรขึ้น เพราะไม่มีชื่อเว็บ"],
+  a:1,
+  ex:"<code>#</code> หน้าชื่อ แปลว่าลิงก์ไปยัง element ที่มี <code>id</code> นั้นในหน้าเดียวกัน จึงใช้ทำเมนูของเว็บ 1 หน้าได้ ค่าต้องตรงกับ id ทุกตัวอักษร"
+ },
+ {
+  q:"selector ใดเลือกเฉพาะลิงก์ <code>&lt;a&gt;</code> ที่อยู่ข้างใน <code>&lt;nav&gt;</code>",
+  code:null,
+  opts:["<code>nav, a</code>","<code>nav a</code>","<code>a.nav</code>","<code>#nav-a</code>"],
+  a:1,
+  ex:"การเว้นวรรคระหว่าง selector (descendant selector) แปลว่า “a ที่อยู่ข้างใน nav” ส่วน <code>nav, a</code> ที่มีจุลภาค แปลว่าเลือกทั้ง nav และ a ทุกตัวในหน้า"
+ },
+ {
+  q:"จากโค้ดนี้ ถ้าต้องการเปลี่ยนสีเน้นของทั้งเว็บ ควรแก้ที่ใด",
+  code:":root { --accent: #c2410c; }\nh2   { color: var(--accent); }\n.btn { background: var(--accent); }",
+  opts:["แก้สีใน <code>h2</code> และ <code>.btn</code> ทีละที่","แก้ค่า <code>--accent</code> ใน <code>:root</code> ที่เดียว","เพิ่ม <code>color</code> ให้ <code>body</code>","ลบ <code>var()</code> ออกทั้งหมด"],
+  a:1,
+  ex:"ทุกที่ที่ใช้ <code>var(--accent)</code> จะอ่านค่าจากตัวแปรเดียวกัน แก้ค่าใน <code>:root</code> ที่เดียว สีทั้งเว็บจะเปลี่ยนตาม และเป็นเหตุผลที่ทำโหมดมืดได้ง่าย"
+ },
+ {
+  q:"กล่องกว้าง <code>width: 300px</code> มี <code>padding: 20px</code> และ <code>border: 5px</code> ถ้าใส่ <code>box-sizing: border-box</code> กล่องจะกว้างเท่าไรบนจอ",
+  code:null,
+  opts:["300px","340px","350px","250px"],
+  a:0,
+  ex:"<code>border-box</code> ทำให้ width นับรวม padding และ border แล้ว กล่องจึงกว้าง 300px พอดี ถ้าไม่ใส่ (ค่าเริ่มต้น content-box) กล่องจะกว้าง 300 + 20×2 + 5×2 = 350px"
+ },
+ {
+  q:"ต้องการให้เมนู 4 ลิงก์เรียงเป็นแถวเดียวกันและมีระยะห่างเท่ากัน ควรเขียน CSS แบบใด",
+  code:null,
+  opts:["<code>nav a { display: flex; }</code>","<code>nav { display: flex; gap: 12px; }</code>","<code>nav { display: block; }</code>","<code>nav { float: center; }</code>"],
+  a:1,
+  ex:"<code>display: flex</code> ต้องใส่ที่ <b>กล่องแม่</b> (nav) แล้วลูก ๆ คือลิงก์ข้างในจะเรียงเป็นแถว <code>gap</code> กำหนดระยะห่างระหว่างลูก"
+ },
+ {
+  q:"โค้ดนี้จะแสดงการ์ด 6 ใบเป็นแบบใด",
+  code:".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}",
+  opts:["1 แถว 6 คอลัมน์","3 แถว 2 คอลัมน์","2 แถว 3 คอลัมน์ กว้างเท่ากัน","6 แถว 1 คอลัมน์"],
+  a:2,
+  ex:"<code>repeat(3, 1fr)</code> คือ 3 คอลัมน์ กว้างเท่ากัน การ์ด 6 ใบจึงเรียงได้ 2 แถว แถวละ 3 ใบ โดยมีระยะห่าง 16px"
+ },
+ {
+  q:"โค้ดนี้ทำงานเมื่อใด",
+  code:"@media (max-width: 600px) {\n  .cards { grid-template-columns: 1fr; }\n}",
+  opts:["ทุกครั้งที่เปิดเว็บ","เฉพาะเมื่อจอกว้าง 600px ขึ้นไป","เฉพาะเมื่อจอกว้างไม่เกิน 600px เช่น มือถือ","เฉพาะตอนพิมพ์หน้าเว็บ"],
+  a:2,
+  ex:"<code>max-width: 600px</code> แปลว่า “ความกว้างสูงสุด 600px” กฎข้างในจึงทำงานเมื่อจอแคบกว่าหรือเท่ากับ 600px ทำให้การ์ดเหลือ 1 คอลัมน์บนมือถือ"
+ },
+ {
+  q:"นักเรียนเปิดเว็บบนมือถือแล้วตัวอักษรเล็กมาก ทั้งที่เขียน media query ไว้แล้ว น่าจะลืมสิ่งใด",
+  code:null,
+  opts:["<code>&lt;meta charset=\"UTF-8\"&gt;</code>","<code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code>","<code>&lt;title&gt;</code>","<code>* { box-sizing: border-box; }</code>"],
+  a:1,
+  ex:"ถ้าไม่มี meta viewport มือถือจะแสดงหน้าเว็บเหมือนจอคอมพิวเตอร์ที่ย่อลง ความกว้างจึงไม่ถึง 600px และ media query ไม่ทำงาน"
+ },
+ {
+  q:"เมื่อกดปุ่ม โค้ดนี้ทำอะไร",
+  code:"const faqBtn = document.querySelector(\"#faqBtn\");\nconst faqAnswer = document.querySelector(\"#faqAnswer\");\nfaqBtn.addEventListener(\"click\", function () {\n  faqAnswer.classList.toggle(\"hidden\");\n});",
+  opts:["ลบปุ่มออกจากหน้าเว็บ","เพิ่ม class hidden ถ้ายังไม่มี และเอาออกถ้ามีอยู่แล้ว ทำให้คำตอบแสดง/ซ่อนสลับกัน","ซ่อนคำตอบตลอดไป","เปลี่ยนสีปุ่มเป็นโหมดมืด"],
+  a:1,
+  ex:"<code>classList.toggle</code> สลับ class: กดครั้งแรกเพิ่ม <code>hidden</code> กดอีกครั้งเอาออก เมื่อคู่กับ CSS <code>.hidden { display: none; }</code> คำตอบจึงแสดงและซ่อนสลับกัน"
+ },
+ {
+  q:"นักเรียนวาง <code>&lt;script&gt;</code> ไว้ใน <code>&lt;head&gt;</code> แล้วขึ้นข้อผิดพลาด “Cannot read properties of null” สาเหตุน่าจะเป็นอะไร",
+  code:"const faqBtn = document.querySelector(\"#faqBtn\");\nfaqBtn.addEventListener(\"click\", ...);",
+  opts:["สะกด addEventListener ผิด","JavaScript ทำงานก่อนที่ปุ่มจะถูกสร้าง querySelector จึงหาไม่เจอและได้ค่า null","ปุ่มต้องใช้ class แทน id","เบราว์เซอร์ไม่รองรับ JavaScript"],
+  a:1,
+  ex:"เบราว์เซอร์อ่าน HTML จากบนลงล่าง ถ้า script อยู่ใน head ปุ่มยังไม่มีในหน้า <code>querySelector</code> จึงได้ <code>null</code> แก้โดยย้าย <code>&lt;script&gt;</code> ไปไว้ก่อน <code>&lt;/body&gt;</code>"
+ }
+];
+setupQuiz(QUIZ, "w3-quiz-v1");
+
+/* ===== ตัวอย่างโต้ตอบในแท็บเนื้อหา ===== */
+(function(){
+  document.querySelectorAll('.demo').forEach(d=>{
+    const box=d.querySelector('.demo-box');
+    d.querySelectorAll('select[data-prop]').forEach(s=>s.addEventListener('change',()=>{box.style[s.dataset.prop]=s.value;}));
+  });
+  const fb=document.getElementById('demoFaq'), ans=document.getElementById('demoAns'), site=document.getElementById('demoSite');
+  if(fb) fb.addEventListener('click',()=>{ans.hidden=!ans.hidden; fb.textContent=ans.hidden?'ดูคำตอบ':'ซ่อนคำตอบ'; fb.setAttribute('aria-expanded',!ans.hidden);});
+  const tb=document.getElementById('demoTheme');
+  if(tb) tb.addEventListener('click',()=>site.classList.toggle('dark'));
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]'); if(b){const t=document.getElementById(b.dataset.scroll); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}});
+})();
+</script>
+</body>
+</html>
