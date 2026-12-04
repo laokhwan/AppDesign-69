@@ -231,6 +231,8 @@ body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;b
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px}
 .demo-ctrl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
 .demo-ctrl label{display:flex;gap:6px;align-items:center;font-family:var(--mono)}
+.hov-demo a{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
+.hov-demo a:hover{color:#c2410c;text-decoration:underline;border-bottom-color:transparent}
 .demo-ctrl input{font:inherit;font-size:13px;width:90px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .demo-ctrl select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .demo-box{background:var(--surface-2);border-radius:10px;padding:10px;min-height:64px;gap:8px}
@@ -324,11 +326,40 @@ body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;b
 
   <h2>2. CSS เพิ่มเติม: เลือกจุดที่จะแต่ง ตั้งสีไว้ที่เดียว และขนาดกล่อง</h2>
   <p>ในแลปที่ 1 เราเลือกสิ่งที่จะแต่งด้วยชื่อแท็ก (<code>h1</code>) ชื่อ class (<code>.btn</code>) และ id (<code>#about</code>) แลปนี้เพิ่มอีก 3 แบบที่ใช้บ่อย</p>
-  <div class="wk-grid">
-    <div class="wk-box"><h3><code>nav a</code></h3><p>เฉพาะลิงก์ <b>ที่อยู่ข้างใน</b> nav ลิงก์ที่อยู่ที่อื่นไม่เปลี่ยน</p></div>
-    <div class="wk-box"><h3><code>.card h3</code></h3><p>เฉพาะหัวข้อ h3 ที่อยู่ในการ์ด ไม่ต้องใส่ class ให้ h3 ทีละตัว</p></div>
-    <div class="wk-box"><h3><code>a:hover</code></h3><p>หน้าตาของลิงก์ตอนเอาเมาส์ไปชี้ ช่วยบอกผู้ใช้ว่ากดได้ (Feedback)</p></div>
-  </div>
+  <p>ทั้ง 3 แบบมีหลักเดียวกัน คือ ช่องว่างระหว่างคำแปลว่า <b>“ที่อยู่ข้างใน”</b> และจุด <code>.</code> หน้าคำแปลว่าเป็นชื่อ class</p>
+
+  <h3>1) <code>nav a</code> แต่งเฉพาะลิงก์ที่อยู่ในเมนู</h3>
+  <p><b>อ่านว่า</b> “ลิงก์ (a) ที่อยู่ข้างใน nav” ลิงก์ที่อยู่นอก nav จะไม่ถูกแต่ง</p>
+<pre><code>&lt;nav&gt;
+  &lt;a href="#about"&gt;แนะนำ&lt;/a&gt;        ✓ ถูกเลือก (อยู่ใน nav)
+  &lt;a href="#tips"&gt;เคล็ดลับ&lt;/a&gt;      ✓ ถูกเลือก (อยู่ใน nav)
+&lt;/nav&gt;
+&lt;p&gt;อ่านต่อที่ &lt;a href="#faq"&gt;คำถาม&lt;/a&gt;&lt;/p&gt;   ✗ ไม่ถูกเลือก (อยู่นอก nav)
+
+nav a { color: white; text-decoration: none; }</code></pre>
+  <p><b>ใช้ตอนไหน</b> เมื่ออยากให้ลิงก์ในเมนูหน้าตาต่างจากลิงก์อื่น เช่น ตัวสีขาว ไม่มีเส้นใต้ ถ้าเขียนแค่ <code>a { ... }</code> ลิงก์ทั้งเว็บจะเปลี่ยนหมด รวมถึงลิงก์ในเนื้อหาด้วย</p>
+
+  <h3>2) <code>.card h3</code> แต่งเฉพาะหัวข้อในการ์ด</h3>
+  <p><b>อ่านว่า</b> “h3 ที่อยู่ข้างในกล่องที่มี class card” จุดหน้า card บอกว่าเป็นชื่อ class ส่วนช่องว่างแปลว่า “ที่อยู่ข้างใน” เหมือน <code>nav a</code></p>
+<pre><code>&lt;article class="card"&gt;
+  &lt;h3&gt;อบอุ่นร่างกายก่อน&lt;/h3&gt;    ✓ ถูกเลือก (อยู่ในการ์ด)
+&lt;/article&gt;
+&lt;article class="card"&gt;
+  &lt;h3&gt;เริ่มทีละน้อย&lt;/h3&gt;        ✓ ถูกเลือก (อยู่ในการ์ด)
+&lt;/article&gt;
+&lt;h3&gt;ต้องเข้ายิมไหม?&lt;/h3&gt;        ✗ ไม่ถูกเลือก (อยู่นอกการ์ด)
+
+.card h3 { color: var(--accent); }</code></pre>
+  <p><b>ใช้ตอนไหน</b> เมื่ออยากให้หัวข้อในการ์ดเป็นสีเน้น แต่หัวข้อ h3 ที่อื่น เช่น ในส่วนคำถาม เหมือนเดิม ไม่ต้องใส่ class ให้ h3 ทีละตัว และการ์ดใหม่ที่เพิ่มทีหลังก็ได้สีนี้เอง</p>
+
+  <h3>3) <code>a:hover</code> หน้าตาลิงก์ตอนเอาเมาส์ไปชี้</h3>
+  <p><b>อ่านว่า</b> “ลิงก์ (a) ตอนที่เมาส์กำลังชี้อยู่” <code>:hover</code> ไม่ใช่ชื่อแท็ก แต่เป็น “สถานะ” พอเอาเมาส์ออก ลิงก์ก็กลับเป็นแบบเดิม (เขียนติดกัน ไม่มีช่องว่างระหว่าง a กับ :hover)</p>
+<pre><code>a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}</code></pre>
+  <p class="hov-demo">ลองเอาเมาส์ไปชี้ลิงก์นี้: <a href="#content" onclick="return false">เคล็ดลับ</a></p>
+  <p><b>ใช้ตอนไหน</b> เพื่อบอกผู้ใช้ว่า “ตรงนี้กดได้” (Feedback) ใช้กับปุ่มและการ์ดได้ด้วย เช่น <code>.btn:hover</code> แต่มือถือไม่มีเมาส์ จะเห็นแค่ตอนแตะ ข้อมูลสำคัญจึงไม่ควรซ่อนไว้ใน hover</p>
   <h3>ตัวแปรสี (CSS variables)</h3>
   <p>ตั้งสีไว้ใน <code>:root</code> ที่เดียว แล้วเรียกใช้ด้วย <code>var(--ชื่อ)</code> ถ้าอยากเปลี่ยนสีทั้งเว็บ ก็แก้แค่บรรทัดเดียว และยังช่วยให้ทำโหมดมืดได้ง่ายในข้อ 6</p>
 <pre><code>:root {
