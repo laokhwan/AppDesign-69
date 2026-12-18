@@ -1437,5 +1437,87 @@ setupQuiz(QUIZ, "w3-quiz-v2");
   document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]'); if(b){const t=document.getElementById(b.dataset.scroll); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}});
 })();
 </script>
+<style>
+/* ===== ปรับขนาดพื้นที่ในแลป: ลากเส้นแบ่ง (ดับเบิลคลิกเพื่อคืนค่าเดิม) ===== */
+.gutter{flex:none;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;outline:none}
+.gutter::after{content:"";position:absolute;background:var(--line);border-radius:3px;transition:background .15s}
+.gutter:hover::after,.gutter:focus-visible::after,.gutter.on::after{background:var(--green)}
+.gutter-h{height:10px;margin:-5px 0;cursor:row-resize}
+.gutter-h::after{left:50%;top:3px;width:48px;height:4px;transform:translateX(-50%)}
+.gutter-v{width:10px;cursor:col-resize}
+.gutter-v::after{top:50%;left:3px;width:4px;height:48px;transform:translateY(-50%)}
+.main.split{grid-template-columns:minmax(0,var(--lw,1fr)) 10px minmax(0,var(--rw,1fr));column-gap:2px}
+.lesson.sized{max-height:none!important;height:var(--lh)}
+body.resizing,body.resizing *{user-select:none!important;-webkit-user-select:none!important}
+body.resizing iframe{pointer-events:none}
+body.resizing-h,body.resizing-h *{cursor:row-resize!important}
+body.resizing-v,body.resizing-v *{cursor:col-resize!important}
+@media (max-width:900px){.gutter{display:none}.main.split{grid-template-columns:1fr;column-gap:0}.lesson.sized{height:auto}}
+</style>
+<script>
+/* ===== ปรับขนาดพื้นที่ในแลป ===== */
+(function(){
+  const main=document.querySelector('#p-lab .main'); if(!main) return;
+  const cols=[...main.children].filter(e=>e.classList.contains('col'));
+  const lesson=document.getElementById('lesson');
+  const editor=document.querySelector('#p-lab .editor-card');
+  if(cols.length<2||!lesson||!editor) return;
+  const KEY='lab-split-v1';
+  let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  const refresh=()=>{ if(window.__labCM) window.__labCM.refresh(); };
+
+  function mk(cls,label,orient){
+    const g=document.createElement('div'); g.className='gutter '+cls;
+    g.setAttribute('role','separator'); g.setAttribute('aria-orientation',orient); g.setAttribute('aria-label',label);
+    g.tabIndex=0; g.title=label+' (ลากเพื่อปรับ ดับเบิลคลิกเพื่อคืนค่าเดิม)';
+    return g;
+  }
+  const gh=mk('gutter-h','ปรับความสูงของคำอธิบายและพื้นที่เขียนโค้ด','horizontal');
+  const gv=mk('gutter-v','ปรับความกว้างของฝั่งโค้ดและฝั่งผลลัพธ์','vertical');
+  lesson.after(gh); cols[0].after(gv); main.classList.add('split');
+
+  /* --- ความกว้างซ้าย/ขวา (เก็บเป็นเปอร์เซ็นต์ของฝั่งซ้าย) --- */
+  function setW(p){
+    if(p==null){ main.style.removeProperty('--lw'); main.style.removeProperty('--rw'); delete st.w; }
+    else { p=Math.min(75,Math.max(25,p)); main.style.setProperty('--lw',p+'fr'); main.style.setProperty('--rw',(100-p)+'fr'); st.w=p; }
+  }
+  /* --- ความสูงของคำอธิบาย (px) --- */
+  function maxH(){ return Math.max(80, cols[0].clientHeight-180); }
+  function setH(h){
+    if(h==null){ lesson.classList.remove('sized'); lesson.style.removeProperty('--lh'); delete st.h; }
+    else { h=Math.round(Math.min(maxH(),Math.max(60,h))); lesson.classList.add('sized'); lesson.style.setProperty('--lh',h+'px'); st.h=h; }
+  }
+  if(typeof st.w==='number') setW(st.w);
+  if(typeof st.h==='number') setH(st.h);
+
+  function drag(g,dir,onMove){
+    g.addEventListener('pointerdown',e=>{
+      if(e.button!==0) return;
+      e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('on');
+      document.body.classList.add('resizing','resizing-'+dir);
+      const move=ev=>{ onMove(ev); refresh(); };
+      const up=()=>{ g.classList.remove('on'); document.body.classList.remove('resizing','resizing-'+dir);
+        g.removeEventListener('pointermove',move); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up); save(); refresh(); };
+      g.addEventListener('pointermove',move); g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
+    });
+  }
+  drag(gv,'v',ev=>{ const r=main.getBoundingClientRect(); setW((ev.clientX-r.left)/r.width*100); });
+  drag(gh,'h',ev=>{ const r=lesson.getBoundingClientRect(); setH(ev.clientY-r.top); });
+
+  gv.addEventListener('dblclick',()=>{ setW(null); save(); refresh(); });
+  gh.addEventListener('dblclick',()=>{ setH(null); save(); refresh(); });
+  /* ใช้แป้นลูกศรได้ด้วย */
+  gv.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
+    const r=main.getBoundingClientRect(); const cur=typeof st.w==='number'?st.w:cols[0].getBoundingClientRect().width/r.width*100;
+    setW(cur+(e.key==='ArrowLeft'?-3:3)); save(); refresh(); });
+  gh.addEventListener('keydown',e=>{ if(e.key!=='ArrowUp'&&e.key!=='ArrowDown') return; e.preventDefault();
+    setH(lesson.getBoundingClientRect().height+(e.key==='ArrowUp'?-30:30)); save(); refresh(); });
+
+  /* ปุ่ม “ขยาย/ย่อคำอธิบาย” เดิม: กดแล้วกลับไปใช้ขนาดของปุ่มนั้น */
+  lesson.addEventListener('click',e=>{ if(e.target.closest('#bigBtn')){ setH(null); save(); setTimeout(refresh,0); } },true);
+  window.addEventListener('resize',()=>{ if(typeof st.h==='number') setH(st.h); });
+})();
+</script>
 </body>
 </html>

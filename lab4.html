@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แลปที่ 4 · ฐานข้อมูลออนไลน์ด้วย Supabase: บันทึกและอ่านข้อมูล (CRUD)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+.CodeMirror {font-family: monospace;height: 300px;color: black;direction: ltr;}.CodeMirror-lines {padding: 4px 0;}.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like {padding: 0 4px;}.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {background-color: white;}.CodeMirror-gutters {border-right: 1px solid #ddd;background-color: #f7f7f7;white-space: nowrap;}.CodeMirror-linenumbers {}.CodeMirror-linenumber {padding: 0 3px 0 5px;min-width: 20px;text-align: right;color: #999;white-space: nowrap;}.CodeMirror-guttermarker { color: black; }.CodeMirror-guttermarker-subtle { color: #999; }.CodeMirror-cursor {border-left: 1px solid black;border-right: none;width: 0;}.CodeMirror div.CodeMirror-secondarycursor {border-left: 1px solid silver;}.cm-fat-cursor .CodeMirror-cursor {width: auto;border: 0 !important;background: #7e7;}.cm-fat-cursor div.CodeMirror-cursors {z-index: 1;}.cm-fat-cursor .CodeMirror-line::selection,.cm-fat-cursor .CodeMirror-line > span::selection,.cm-fat-cursor .CodeMirror-line > span > span::selection { background: transparent; }.cm-fat-cursor .CodeMirror-line::-moz-selection,.cm-fat-cursor .CodeMirror-line > span::-moz-selection,.cm-fat-cursor .CodeMirror-line > span > span::-moz-selection { background: transparent; }.cm-fat-cursor { caret-color: transparent; }@-moz-keyframes blink {0% {}50% { background-color: transparent; }100% {}}@-webkit-keyframes blink {0% {}50% { background-color: transparent; }100% {}}@keyframes blink {0% {}50% { background-color: transparent; }100% {}}.CodeMirror-overwrite .CodeMirror-cursor {}.cm-tab { display: inline-block; text-decoration: inherit; }.CodeMirror-rulers {position: absolute;left: 0; right: 0; top: -50px; bottom: 0;overflow: hidden;}.CodeMirror-ruler {border-left: 1px solid #ccc;top: 0; bottom: 0;position: absolute;}.cm-s-default .cm-header {color: blue;}.cm-s-default .cm-quote {color: #090;}.cm-negative {color: #d44;}.cm-positive {color: #292;}.cm-header, .cm-strong {font-weight: bold;}.cm-em {font-style: italic;}.cm-link {text-decoration: underline;}.cm-strikethrough {text-decoration: line-through;}.cm-s-default .cm-keyword {color: #708;}.cm-s-default .cm-atom {color: #219;}.cm-s-default .cm-number {color: #164;}.cm-s-default .cm-def {color: #00f;}.cm-s-default .cm-variable,.cm-s-default .cm-punctuation,.cm-s-default .cm-property,.cm-s-default .cm-operator {}.cm-s-default .cm-variable-2 {color: #05a;}.cm-s-default .cm-variable-3, .cm-s-default .cm-type {color: #085;}.cm-s-default .cm-comment {color: #a50;}.cm-s-default .cm-string {color: #a11;}.cm-s-default .cm-string-2 {color: #f50;}.cm-s-default .cm-meta {color: #555;}.cm-s-default .cm-qualifier {color: #555;}.cm-s-default .cm-builtin {color: #30a;}.cm-s-default .cm-bracket {color: #997;}.cm-s-default .cm-tag {color: #170;}.cm-s-default .cm-attribute {color: #00c;}.cm-s-default .cm-hr {color: #999;}.cm-s-default .cm-link {color: #00c;}.cm-s-default .cm-error {color: #f00;}.cm-invalidchar {color: #f00;}.CodeMirror-composing { border-bottom: 2px solid; }div.CodeMirror span.CodeMirror-matchingbracket {color: #0b0;}div.CodeMirror span.CodeMirror-nonmatchingbracket {color: #a22;}.CodeMirror-matchingtag { background: rgba(255, 150, 0, .3); }.CodeMirror-activeline-background {background: #e8f2ff;}.CodeMirror {position: relative;overflow: hidden;background: white;}.CodeMirror-scroll {overflow: scroll !important;margin-bottom: -50px; margin-right: -50px;padding-bottom: 50px;height: 100%;outline: none;position: relative;z-index: 0;}.CodeMirror-sizer {position: relative;border-right: 50px solid transparent;}.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {position: absolute;z-index: 6;display: none;outline: none;}.CodeMirror-vscrollbar {right: 0; top: 0;overflow-x: hidden;overflow-y: scroll;}.CodeMirror-hscrollbar {bottom: 0; left: 0;overflow-y: hidden;overflow-x: scroll;}.CodeMirror-scrollbar-filler {right: 0; bottom: 0;}.CodeMirror-gutter-filler {left: 0; bottom: 0;}.CodeMirror-gutters {position: absolute; left: 0; top: 0;min-height: 100%;z-index: 3;}.CodeMirror-gutter {white-space: normal;height: 100%;display: inline-block;vertical-align: top;margin-bottom: -50px;}.CodeMirror-gutter-wrapper {position: absolute;z-index: 4;background: none !important;border: none !important;}.CodeMirror-gutter-background {position: absolute;top: 0; bottom: 0;z-index: 4;}.CodeMirror-gutter-elt {position: absolute;cursor: default;z-index: 4;}.CodeMirror-gutter-wrapper ::selection { background-color: transparent }.CodeMirror-gutter-wrapper ::-moz-selection { background-color: transparent }.CodeMirror-lines {cursor: text;min-height: 1px;}.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like {-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;border-width: 0;background: transparent;font-family: inherit;font-size: inherit;margin: 0;white-space: pre;word-wrap: normal;line-height: inherit;color: inherit;z-index: 2;position: relative;overflow: visible;-webkit-tap-highlight-color: transparent;-webkit-font-variant-ligatures: contextual;font-variant-ligatures: contextual;}.CodeMirror-wrap pre.CodeMirror-line,.CodeMirror-wrap pre.CodeMirror-line-like {word-wrap: break-word;white-space: pre-wrap;word-break: normal;}.CodeMirror-linebackground {position: absolute;left: 0; right: 0; top: 0; bottom: 0;z-index: 0;}.CodeMirror-linewidget {position: relative;z-index: 2;padding: 0.1px;}.CodeMirror-widget {}.CodeMirror-rtl pre { direction: rtl; }.CodeMirror-code {outline: none;}.CodeMirror-scroll,.CodeMirror-sizer,.CodeMirror-gutter,.CodeMirror-gutters,.CodeMirror-linenumber {-moz-box-sizing: content-box;box-sizing: content-box;}.CodeMirror-measure {position: absolute;width: 100%;height: 0;overflow: hidden;visibility: hidden;}.CodeMirror-cursor {position: absolute;pointer-events: none;}.CodeMirror-measure pre { position: static; }div.CodeMirror-cursors {visibility: hidden;position: relative;z-index: 3;}div.CodeMirror-dragcursors {visibility: visible;}.CodeMirror-focused div.CodeMirror-cursors {visibility: visible;}.CodeMirror-selected { background: #d9d9d9; }.CodeMirror-focused .CodeMirror-selected { background: #d7d4f0; }.CodeMirror-crosshair { cursor: crosshair; }.CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background: #d7d4f0; }.CodeMirror-line::-moz-selection, .CodeMirror-line > span::-moz-selection, .CodeMirror-line > span > span::-moz-selection { background: #d7d4f0; }.cm-searching {background-color: #ffa;background-color: rgba(255, 255, 0, .4);}.cm-force-border { padding-right: .1px; }@media print {.CodeMirror div.CodeMirror-cursors {visibility: hidden;}}.cm-tab-wrap-hack:after { content: ''; }span.CodeMirror-selectedtext { background: none; }
+/* Layout: brand bar + step rail on top; left = lesson card over code editor, right = live browser preview over automatic checks */
+:root{
+  --bg:#F3F7F5; --surface:#FFFFFF; --surface-2:#EEF3F1; --line:#D9E3DE;
+  --ink:#1D1B33; --muted:#5E6472; --navy:#1800AD; --navy-soft:#ECEAFB;
+  --green:#2FB57A; --green-ink:#197A50; --mint:#DDF4E8; --warn:#C2410C; --warn-soft:#FFF1E8;
+  --code-bg:#FBFCFC; --cm-tag:#1800AD; --cm-attr:#197A50; --cm-str:#B4410F; --cm-com:#8A93A0; --cm-prop:#6B21A8;
+  --font:"Prompt","Leelawadee UI","Tahoma",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116;
+  --code-bg:#141622; --cm-tag:#A79EFF; --cm-attr:#6FDCAA; --cm-str:#FFB07A; --cm-com:#6C7388; --cm-prop:#E1A6FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116;
+  --code-bg:#141622; --cm-tag:#A79EFF; --cm-attr:#6FDCAA; --cm-str:#FFB07A; --cm-com:#6C7388; --cm-prop:#E1A6FF; color-scheme:dark}
+*{box-sizing:border-box}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100%;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px;gap:10px}
+/* top */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green-ink);font-family:var(--mono);font-weight:600;font-size:13px;flex:none}
+.brand h2{font-size:17px;margin:0;color:var(--navy);font-weight:600;line-height:1.2;text-wrap:balance}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:32px;min-width:32px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.pill:hover{border-color:var(--green);color:var(--ink)}
+.pill.done{background:var(--mint);border-color:transparent;color:var(--green-ink)}
+.pill.cur{background:var(--navy);border-color:var(--navy);color:var(--surface)}
+.pill .lbl{display:none}
+.pill.cur .lbl{display:inline}
+/* main grid */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.lesson{padding:14px 16px;overflow:auto;max-height:42%;flex:none}
+.lesson .kicker{color:var(--green-ink);font-size:12px;font-weight:600;letter-spacing:.02em}
+.lesson h2{margin:2px 0 4px;font-size:20px;color:var(--navy);line-height:1.3;text-wrap:balance}
+.lesson .why{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lesson ol{margin:0 0 10px;padding-left:20px}
+.lesson li{margin:3px 0}
+.lesson code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--cm-tag)}
+.lesson pre{font-family:var(--mono);font-size:13px;background:var(--surface-2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:6px 0 10px;line-height:1.5}
+.lesson pre code{background:none;padding:0;color:var(--ink)}
+.w1{display:flex;gap:10px;align-items:flex-start;background:var(--navy-soft);border-radius:8px;padding:8px 12px;font-size:13.5px;margin:6px 0 10px}
+.w1 b{color:var(--navy)}
+details.hint{font-size:14px}
+details.hint summary{cursor:pointer;color:var(--green-ink);font-weight:500}
+.editor-card{flex:1;min-height:220px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.bar .file{font-family:var(--mono);color:var(--ink);font-weight:600}
+.bar .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--green);background:var(--surface-2)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{filter:brightness(.95);background:var(--green)}
+:root[data-theme="dark"] .btn.primary{color:#0B1A13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0B1A13}}
+.btn.ghost{border-color:transparent;background:transparent}
+.cmwrap{flex:1;min-height:0;position:relative}
+.CodeMirror{height:100%;position:absolute;inset:0;font-family:var(--mono);font-size:14px;line-height:1.55;background:var(--code-bg);color:var(--ink)}
+.CodeMirror-gutters{background:var(--code-bg);border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:var(--cm-com)}
+.CodeMirror-cursor{border-left:2px solid var(--green)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:var(--mint)!important}
+.CodeMirror-matchingtag{background:var(--navy-soft)}
+.cm-s-default .cm-tag{color:var(--cm-tag);font-weight:600}
+.cm-s-default .cm-bracket{color:var(--cm-tag)}
+.cm-s-default .cm-attribute{color:var(--cm-attr)}
+.cm-s-default .cm-string{color:var(--cm-str)}
+.cm-s-default .cm-comment{color:var(--cm-com);font-style:italic}
+.cm-s-default .cm-property{color:var(--cm-prop)}
+.cm-s-default .cm-qualifier,.cm-s-default .cm-builtin{color:var(--cm-tag)}
+.cm-s-default .cm-keyword,.cm-s-default .cm-def{color:var(--cm-prop)}
+.cm-s-default .cm-atom,.cm-s-default .cm-number,.cm-s-default .cm-variable-2{color:var(--cm-attr)}
+.cm-s-default .cm-meta{color:var(--cm-com)}
+.cm-s-default .cm-variable,.cm-s-default .cm-variable-3{color:var(--ink)}
+.confirm{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--warn-soft);font-size:13px;flex-wrap:wrap}
+/* preview */
+.preview{flex:1;min-height:240px;display:flex;flex-direction:column;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.addr{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+.live{font-size:12px;color:var(--green-ink);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+iframe{flex:1;border:0;width:100%;background:#fff}
+.err{background:var(--warn-soft);color:var(--warn);font-size:13px;padding:6px 12px;font-family:var(--mono)}
+.checks{padding:12px 16px;flex:none;max-height:38%;overflow:auto}
+.checks h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.score{font-size:12px;font-weight:500;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:1px 10px}
+.score.ok{background:var(--mint);color:var(--green-ink)}
+.checks ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.checks li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.ico{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:2px;border:1.5px solid var(--line);color:transparent}
+li.pass .ico{background:var(--green);border-color:var(--green);color:#fff}
+li.pass{color:var(--ink)}
+li.fail{color:var(--muted)}
+.next{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.celebrate{color:var(--green-ink);font-weight:500;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:20}
+textarea.copyfb{width:100%;height:120px;font-family:var(--mono);font-size:12px;margin-top:8px}
+@media (max-width:900px){
+  .app{height:auto;min-height:100%}
+  .main{grid-template-columns:1fr}
+  .lesson,.checks{max-height:none}
+  .editor-card{height:420px;flex:none}
+  .preview{height:460px;flex:none}
+  .rail{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* lab inside its tab */
+#p-lab{display:flex;flex-direction:column;overflow:hidden}
+#p-lab>.app{flex:1;min-height:0;height:auto}
+@media (max-width:900px){#p-lab{display:block;overflow:auto}#p-lab>.app{min-height:0}}
+
+</style>
+<style>
+/* ===== โครงหน้าของแต่ละแลป (เหมือนกันทุกแลป) ===== */
+:root{
+  --bg:#F3F7F5; --surface:#FFFFFF; --surface-2:#EEF3F1; --line:#D9E3DE;
+  --ink:#1D1B33; --muted:#5E6472; --navy:#1800AD; --navy-soft:#ECEAFB;
+  --green:#2FB57A; --green-ink:#197A50; --mint:#DDF4E8; --warn:#C2410C; --warn-soft:#FFF1E8;
+  --font:"Prompt","Leelawadee UI","Tahoma",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10111A; --surface:#181A26; --surface-2:#202334; --line:#2C3045;
+  --ink:#ECECF6; --muted:#A3A8BA; --navy:#A79EFF; --navy-soft:#24224A;
+  --green:#4ACB91; --green-ink:#6FDCAA; --mint:#183A2B; --warn:#FF9A62; --warn-soft:#3A2116; color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body.wk{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wk-top{flex:none;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.wk-home{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.wk-home:hover{color:var(--ink);border-color:var(--green)}
+.wk-title{min-width:0}
+.wk-title .k{display:block;font-size:12px;color:var(--green-ink);font-weight:600;line-height:1.2}
+.wk-title h1{margin:0;font-size:17px;line-height:1.3;color:var(--navy);font-weight:600}
+.wk-tabs{display:flex;gap:4px;margin-left:auto;background:var(--surface-2);border-radius:999px;padding:3px}
+.wk-tab{border:0;background:transparent;font:inherit;font-size:14px;font-weight:500;color:var(--muted);padding:5px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.wk-tab:hover{color:var(--ink)}
+.wk-tab[aria-selected="true"]{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wk-panel{flex:1;min-height:0;overflow:auto}
+@media (max-width:640px){
+  .wk-tabs{margin-left:0;width:100%}
+  .wk-tab{flex:1;padding:6px 8px}
+}
+
+/* ----- เนื้อหา ----- */
+.wk-doc{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.wk-doc h2{font-size:20px;color:var(--navy);margin:32px 0 8px;line-height:1.35}
+.wk-doc h2:first-child{margin-top:0}
+.wk-doc h3{font-size:16px;margin:0 0 4px}
+.wk-doc p{margin:0 0 10px}
+.wk-doc code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--navy)}
+.wk-doc pre{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:10px;overflow-x:auto;line-height:1.55;margin:8px 0 12px}
+.wk-doc pre code{background:none;padding:0;color:var(--ink)}
+.wk-lead{font-size:16px;color:var(--muted)}
+.wk-hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.wk-hero h2{margin-top:0}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.wk-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.wk-box .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;background:var(--mint);color:var(--green-ink);margin-bottom:6px}
+.wk-box p{color:var(--muted);font-size:14px}
+.wk-box p:last-child{margin-bottom:0}
+.wk-note{background:var(--navy-soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.wk-note b{color:var(--navy)}
+.wk-steps{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;counter-reset:s}
+.wk-steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:center}
+.wk-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:600}
+.wk-list{margin:6px 0 12px;padding-left:22px}
+.wk-list li{margin:3px 0}
+.wk-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.wk-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
+.wk-btn:hover{border-color:var(--green);background:var(--surface-2)}
+.wk-btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.wk-btn.primary:hover{filter:brightness(.95);background:var(--green)}
+:root[data-theme="dark"] .wk-btn.primary{color:#0B1A13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk-btn.primary{color:#0B1A13}}
+.wk-soon{max-width:560px;margin:48px auto;padding:0 16px;text-align:center;color:var(--muted)}
+.wk-soon .ic{width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--green-ink);display:grid;place-items:center;margin:0 auto 12px;font-family:var(--mono);font-weight:600}
+.wk-soon h2{color:var(--ink);font-size:19px;margin:0 0 6px}
+
+/* ----- แบบทดสอบ ----- */
+.qz-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 12px;min-width:0}
+.qz-q legend{padding:0;font-weight:600;font-size:15px;float:left;width:100%;margin-bottom:8px}
+.qz-q legend + *{clear:both}
+.qz-q .num{color:var(--green-ink);margin-right:4px}
+.qz-opts{display:grid;gap:6px}
+.qz-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+.qz-opt:hover{border-color:var(--green)}
+.qz-opt input{margin-top:5px;accent-color:var(--green);flex:none}
+.qz-opt .l{font-weight:600;color:var(--muted);flex:none;width:1.4em}
+.qz-opt.right{border-color:var(--green);background:var(--mint)}
+.qz-opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.qz-ex{margin-top:10px;font-size:14px;border-left:3px solid var(--green);padding:4px 0 4px 12px}
+.qz-ex.bad{border-left-color:var(--warn)}
+.qz-ex b{display:block}
+.qz-bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+.qz-score{font-weight:600;color:var(--navy)}
+.qz-msg{color:var(--muted);font-size:14px}
+
+/* ----- แลปที่ 2: ตัวอย่างโต้ตอบ ตาราง และมุมมองมือถือ ----- */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px}
+.demo-ctrl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.demo-ctrl label{display:flex;gap:6px;align-items:center;font-family:var(--mono)}
+.hov-demo a{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
+.hov-demo a:hover{color:#c2410c;text-decoration:underline;border-bottom-color:transparent}
+.demo-ctrl input{font:inherit;font-size:13px;width:90px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.demo-ctrl select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.demo-box{background:var(--surface-2);border-radius:10px;padding:10px;min-height:64px;gap:8px}
+.demo-box.flex{display:flex}
+.demo-box.grid{display:grid}
+.demo-box span{background:var(--navy-soft);color:var(--navy);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;text-align:center}
+.demo-cap{font-size:13px;color:var(--muted);margin:8px 0 0!important}
+.demo-site{border-radius:10px;padding:12px 14px;background:#fffaf3;color:#2b2118;border:1px solid #e7dccd}
+.demo-site b{color:#c2410c}
+.demo-site.dark{background:#1c1917;color:#f5f5f4;border-color:#44403c}
+.demo-site.dark b{color:#fb923c}
+.demo-site p{margin:6px 0 0!important}
+.wk-table{overflow-x:auto;margin:8px 0 12px}
+.wk-table table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.wk-table th,.wk-table td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.wk-table th{background:var(--surface-2);font-weight:600}
+.wk-table tr:last-child td{border-bottom:0}
+.preview.mobile iframe{width:375px;max-width:100%;align-self:center;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.chrome .btn{flex:none}
+/* ----- คำอธิบายแลปแบบละเอียด ----- */
+.lesson{max-height:50%}
+.lesson.big{max-height:82%}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lhead .btn{font-size:12px;padding:3px 10px}
+.lesson .ls{margin:10px 0 0}
+.lesson .ls h3{font-size:13px;font-weight:600;color:var(--green-ink);margin:0 0 4px;letter-spacing:.02em}
+.lesson .ls p{margin:0 0 6px}
+.lesson .ls ul{margin:0;padding-left:20px}
+.lesson .ls li{margin:3px 0;font-size:14px}
+.lesson .goal{background:var(--navy-soft);border-radius:8px;padding:8px 12px}
+.lesson .goal h3{color:var(--navy)}
+.lesson .see{border-left:3px solid var(--green);padding-left:10px}
+.dsteps{margin:0;padding-left:20px}
+.dsteps>li{margin:6px 0}
+.lesson pre.ctxcode{padding:8px 0}
+.ctxcode span{display:block;padding:0 12px;white-space:pre}
+.ctxcode .add{background:var(--mint);color:var(--ink)}
+.ctxcode .chg{background:var(--warn-soft);color:var(--ink)}
+.ctxcode .ctx{color:var(--muted)}
+.ctxcode .gap{color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 4px!important}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.legend .sw.add{background:var(--mint)}.legend .sw.chg{background:var(--warn-soft)}.legend .sw.ctx{background:var(--surface-2)}
+.lesson details.hint{margin-top:10px}
+@media (max-width:900px){.lesson,.lesson.big{max-height:none}.lhead .btn{display:none}}
+</style>
+<style>
+/* ----- แลปที่ 3: คอนโซล ช่องลองโค้ด และกลุ่มข้อตรวจ ----- */
+.console{flex:none;height:112px;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--code-bg)}
+.con-head{display:flex;align-items:center;gap:8px;padding:2px 6px 2px 12px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+.con-head .sp{flex:1}
+.con-head .btn{font-size:12px;padding:2px 10px}
+.con-body{flex:1;overflow:auto;font-family:var(--mono);font-size:12.5px;padding:2px 12px;line-height:1.5}
+.con-line{padding:2px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.con-line::before{content:"› ";color:var(--muted)}
+.con-line.error{color:var(--warn)}
+.con-line.error::before{content:"✕ "}
+.con-line.warn{color:var(--warn);background:var(--warn-soft)}
+.con-empty{color:var(--muted);font-family:var(--font);font-size:12.5px;display:block;padding:4px 0}
+.checks h4.cg{font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 4px;letter-spacing:.02em}
+.checks h4.cg.mine{color:var(--navy)}
+.lesson .mine{background:var(--surface-2);border-radius:8px;padding:8px 12px}
+.lesson .mine h3{color:var(--navy)}
+.store{flex:none;border-top:1px solid var(--line);background:var(--surface-2)}
+.st-body{font-family:var(--mono);font-size:12.5px;padding:2px 12px 4px;max-height:76px;overflow:auto}
+.st-row{display:flex;gap:10px;padding:2px 0;border-bottom:1px solid var(--line)}
+.st-row b{color:var(--navy);font-weight:600;min-width:110px}
+.st-row span{word-break:break-all}
+.st-row b::after{content:" ="; color:var(--muted)}
+@media (max-width:900px){.preview{height:620px}}
+.types{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px}
+.types th,.types td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.types th{background:var(--surface-2)}
+.types td:first-child{white-space:nowrap}
+.formdemo{display:grid;gap:8px}
+.formdemo label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.formdemo .demo-in{min-width:0}
+.play{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0 14px;overflow:hidden}
+.play-bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.play-bar .sp{flex:1}
+.play-bar .wk-btn{padding:4px 12px;font-size:13px}
+.play textarea{display:block;width:100%;border:0;resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.55;padding:10px 14px;background:var(--code-bg);color:var(--ink);tab-size:2}
+.play textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
+.play-out{border-top:1px solid var(--line);background:var(--surface-2);font-family:var(--mono);font-size:13px;padding:6px 14px;min-height:36px}
+/* ปิดตัวเชื่อมอักษร (ligature) ให้เห็น >= === != ตามที่พิมพ์จริง */
+code,pre,textarea,.CodeMirror,.CodeMirror pre.CodeMirror-line,.con-body,.play-out{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0}
+.demo-in{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+</style>
+<style>
+/* ----- แลปที่ 4: กล่องฐานข้อมูล ชุดคำสั่ง SQL ตารางจำลอง ----- */
+.dbbox{flex:none;border-top:1px solid var(--line);background:var(--surface-2)}
+.db-body{font-family:var(--mono);font-size:12.5px;padding:2px 12px 4px;max-height:96px;overflow:auto;line-height:1.5}
+.db-row{padding:2px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.db-row.ok{color:var(--green-ink)}
+.db-row.bad{color:var(--warn)}
+.db-hint{font-family:var(--font);color:var(--ink);font-size:12.5px;padding-left:14px}
+.sqlbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:10px 0 12px;overflow:hidden}
+.sqlbox pre{margin:0;border:0;border-radius:0;max-height:420px;overflow:auto;background:var(--code-bg,var(--surface))}
+.wk-doc ol.setup{padding-left:22px;margin:6px 0 12px}
+.wk-doc ol.setup>li{margin:8px 0}
+.wk-doc ol.setup ul{margin:4px 0;padding-left:20px}
+.wk-note.warn{background:var(--warn-soft)}
+.wk-note.warn b{color:var(--warn)}
+details.wk-more{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0 12px;font-size:14px}
+details.wk-more summary{cursor:pointer;color:var(--green-ink);font-weight:500}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0 4px}
+.fl-col{display:grid;gap:8px;flex:1;min-width:180px}
+.fl-box{background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:14px}
+.fl-arrow{font-size:28px;color:var(--navy);text-align:center;line-height:1.1;flex:none}
+.fl-arrow small{display:block;font-size:11px;color:var(--muted)}
+.fl-db{flex:1;min-width:180px;background:var(--navy-soft);border-radius:14px;padding:14px;display:grid;gap:4px;text-align:center}
+.fl-db b{color:var(--navy);font-size:17px}
+.fl-db span{font-size:13px;color:var(--muted)}
+.fl-db .fl-tb{background:var(--surface);border-radius:8px;padding:4px 8px;font-family:var(--mono);color:var(--ink)}
+table.anat caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 6px}
+table.anat tr.row-hl td{background:var(--mint)}
+table.anat th{color:var(--navy)}
+.cd-table tr.hl-read td{background:var(--navy-soft)}
+.cd-table tr.hl-add td{background:var(--mint)}
+.cd-table tr.hl-chg td{background:var(--warn-soft)}
+.cd-code{margin:8px 0;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body class="wk">
+<header class="wk-top">
+  <a class="wk-home" href="index.html">← หน้าหลักรายวิชา</a>
+  <div class="wk-title"><span class="k">แลปที่ 4</span><h1>ฐานข้อมูลออนไลน์ด้วย Supabase: บันทึกและอ่านข้อมูล (CRUD)</h1></div>
+  <nav class="wk-tabs" role="tablist" aria-label="ส่วนของแลปนี้">
+    <button class="wk-tab" role="tab" type="button" data-tab="content" aria-controls="p-content">เนื้อหา</button>
+    <button class="wk-tab" role="tab" type="button" data-tab="lab" aria-controls="p-lab">แลป</button>
+    <button class="wk-tab" role="tab" type="button" data-tab="quiz" aria-controls="p-quiz">แบบทดสอบ</button>
+  </nav>
+</header>
+<main class="wk-panel" id="p-content" role="tabpanel" aria-label="เนื้อหา">
+<div class="wk-doc">
+  <div class="wk-hero">
+    <h2>เก็บข้อมูลไว้บนฐานข้อมูลออนไลน์ด้วย Supabase</h2>
+    <p class="wk-lead">ในแลปที่ 3 แอปจำข้อมูลได้ด้วย localStorage แต่ข้อมูลอยู่ในเบราว์เซอร์ของเราคนเดียว แลปนี้เราจะย้ายข้อมูลไปไว้บน <b>ฐานข้อมูลออนไลน์</b> ทุกคนที่เปิดเว็บจะเห็นข้อมูลชุดเดียวกัน แล้วสร้าง <b>“กระดานข้อความห้องเรา”</b> ที่โพสต์ อ่าน กดถูกใจ และลบข้อความได้</p>
+    <div class="wk-actions">
+      <button class="wk-btn primary" type="button" data-go="lab">เริ่มทำแลป</button>
+      <a class="wk-btn" href="#setup">ไปที่ “เตรียม Supabase”</a>
+    </div>
+  </div>
+
+  <h2>เป้าหมายของแลปนี้</h2>
+  <div class="wk-grid">
+    <div class="wk-box"><span class="tag">1</span><h3>เข้าใจฐานข้อมูล</h3><p>รู้จักตาราง แถว และคอลัมน์ และรู้ว่าทำไมแอปที่มีหลายคนใช้ต้องมีฐานข้อมูล</p></div>
+    <div class="wk-box"><span class="tag">2</span><h3>สร้างตารางบน Supabase</h3><p>สมัครใช้ สร้างโปรเจกต์ และสร้างตาราง messages โดยไม่ต้องเขียน SQL เอง</p></div>
+    <div class="wk-box"><span class="tag">3</span><h3>เชื่อมหน้าเว็บกับฐานข้อมูล</h3><p>ใช้ supabase-js คุยกับฐานข้อมูลจากหน้าเว็บ และอ่านผลด้วย <code>data</code> กับ <code>error</code></p></div>
+    <div class="wk-box"><span class="tag">4</span><h3>CRUD ครบ 4 คำสั่ง</h3><p>เพิ่ม (insert) อ่าน (select) แก้ไข (update) และลบ (delete) ข้อมูล</p></div>
+  </div>
+
+  <h2>1. ทำไม localStorage ไม่พอ</h2>
+  <p>localStorage เก็บข้อมูลไว้ใน <b>เบราว์เซอร์ของเครื่องที่เปิด</b> ถ้ามะลิโพสต์ข้อความบนกระดานที่ใช้ localStorage ข้อความจะอยู่ในเครื่องมะลิเท่านั้น เพื่อนคนอื่นเปิดเว็บเดียวกันก็จะไม่เห็น</p>
+  <p>แอปที่มีหลายคนใช้ เช่น แชต โซเชียล หรือระบบจองคิว จึงเก็บข้อมูลไว้ที่ <b>ฐานข้อมูล (database)</b> บนอินเทอร์เน็ต ทุกเครื่องส่งข้อมูลไปเก็บที่เดียวกัน และอ่านจากที่เดียวกัน</p>
+  <table class="types">
+    <tr><th></th><th>localStorage (แลปที่ 3)</th><th>ฐานข้อมูลออนไลน์ (แลปนี้)</th></tr>
+    <tr><td>ข้อมูลอยู่ที่</td><td>เบราว์เซอร์ของเครื่องที่เปิด</td><td>เครื่องเซิร์ฟเวอร์บนอินเทอร์เน็ต</td></tr>
+    <tr><td>ใครเห็นข้อมูล</td><td>คนที่ใช้เครื่องนั้นเท่านั้น</td><td>ทุกคนที่เปิดเว็บ (ตามสิทธิ์ที่ตั้งไว้)</td></tr>
+    <tr><td>เก็บแบบไหน</td><td>ชื่อ + ค่า เป็นข้อความทีละค่า</td><td>เป็นตาราง มีแถวและคอลัมน์</td></tr>
+    <tr><td>เหมาะกับ</td><td>การตั้งค่า โหมดสี คะแนนของตัวเอง</td><td>ข้อมูลที่ต้องแชร์ เช่น โพสต์ ความคิดเห็น การจอง</td></tr>
+  </table>
+  <div class="flow" aria-label="ภาพการทำงาน: หลายเครื่องเชื่อมต่อกับฐานข้อมูลเดียวกัน">
+    <div class="fl-col">
+      <div class="fl-box">📱 มือถือของมะลิ</div>
+      <div class="fl-box">💻 โน้ตบุ๊กของต้นกล้า</div>
+      <div class="fl-box">🖥️ คอมห้องคอมของฟ้า</div>
+    </div>
+    <div class="fl-arrow" aria-hidden="true">⇄<small>supabase-js<br>ผ่านอินเทอร์เน็ต</small></div>
+    <div class="fl-db"><b>Supabase</b><span>ฐานข้อมูลของเรา</span><span class="fl-tb">ตาราง messages</span></div>
+  </div>
+  <p class="demo-cap">ทุกเครื่องเปิดหน้าเว็บเดียวกัน หน้าเว็บส่งคำสั่งไปที่ฐานข้อมูลเดียวกัน ทุกคนจึงเห็นข้อความชุดเดียวกัน</p>
+
+  <h2>2. ฐานข้อมูลเก็บข้อมูลเป็นตาราง</h2>
+  <p>ฐานข้อมูลที่เราใช้เก็บข้อมูลเป็น <b>ตาราง (table)</b> คล้ายตารางใน Google Sheets หรือ Excel หนึ่งฐานข้อมูลมีได้หลายตาราง เช่น ตารางข้อความ ตารางสมาชิก</p>
+  <div class="wk-table"><table class="anat">
+    <caption>ตาราง <code>messages</code> ของกระดานข้อความ</caption>
+    <tr><th>id</th><th>created_at</th><th>name</th><th>content</th><th>likes</th></tr>
+    <tr class="row-hl"><td>1</td><td>2026-12-18 09:00</td><td>ครู</td><td>ยินดีต้อนรับสู่กระดานข้อความห้องเรา!</td><td>3</td></tr>
+    <tr><td>2</td><td>2026-12-18 09:05</td><td>มะลิ</td><td>พรุ่งนี้มีสอบคณิตนะ</td><td>5</td></tr>
+    <tr><td>3</td><td>2026-12-18 09:12</td><td>ต้นกล้า</td><td>ใครเห็นกระเป๋าดินสอสีฟ้าไหม</td><td>0</td></tr>
+  </table></div>
+  <div class="wk-grid">
+    <div class="wk-box"><span class="tag">คอลัมน์ (column)</span><p>หัวข้อด้านบน บอกว่าทุกแถวเก็บข้อมูลอะไร แต่ละคอลัมน์มี <b>ชนิดข้อมูล</b> ของตัวเอง</p></div>
+    <div class="wk-box"><span class="tag">แถว (row)</span><p>ข้อมูล 1 รายการ ในที่นี้คือข้อความ 1 ข้อความ (แถวที่ไฮไลต์)</p></div>
+    <div class="wk-box"><span class="tag">id</span><p>เลขประจำแถวที่ไม่ซ้ำกัน ระบบใส่ให้เอง ใช้บอกว่าจะแก้หรือลบแถวไหน</p></div>
+  </div>
+  <table class="types">
+    <tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>เก็บอะไร</th><th>ค่าเริ่มต้น</th></tr>
+    <tr><td><code>id</code></td><td><code>bigint</code> (int8) เลขจำนวนเต็ม</td><td>เลขประจำแถว 1, 2, 3, ...</td><td>ระบบนับให้เอง</td></tr>
+    <tr><td><code>created_at</code></td><td><code>timestamptz</code> วันและเวลา</td><td>เวลาที่โพสต์</td><td>เวลาปัจจุบัน <code>now()</code></td></tr>
+    <tr><td><code>name</code></td><td><code>text</code> ข้อความ</td><td>ชื่อคนโพสต์</td><td>ห้ามว่าง</td></tr>
+    <tr><td><code>content</code></td><td><code>text</code> ข้อความ</td><td>ข้อความที่โพสต์</td><td>ห้ามว่าง</td></tr>
+    <tr><td><code>likes</code></td><td><code>integer</code> (int4) เลขจำนวนเต็ม</td><td>จำนวนคนกดถูกใจ</td><td>0</td></tr>
+  </table>
+  <div class="wk-note"><b>ค่าเริ่มต้น (default)</b> คือค่าที่ระบบใส่ให้เมื่อเราไม่ได้ส่งค่ามา เวลาโพสต์ข้อความใหม่ เราจึงส่งแค่ name กับ content ส่วน id, created_at และ likes ระบบเติมให้เอง</div>
+
+  <h2>3. Supabase คืออะไร</h2>
+  <p><b>Supabase</b> เป็นบริการฐานข้อมูลออนไลน์ ข้างในใช้ฐานข้อมูลชื่อ <b>PostgreSQL</b> ที่บริษัทใหญ่ ๆ ใช้กันจริง มีแพ็กเกจฟรีที่พอสำหรับฝึก (สร้างโปรเจกต์ฟรีได้ 2 โปรเจกต์) และมีหน้าเว็บให้ดูและแก้ตารางได้เหมือนสเปรดชีต</p>
+  <ul class="wk-list">
+    <li><b>Table Editor</b> หน้าดูและแก้ข้อมูลในตาราง เพิ่มแถว เพิ่มคอลัมน์ได้ด้วยการคลิก</li>
+    <li><b>SQL Editor</b> หน้าสำหรับวางชุดคำสั่ง SQL (ภาษาสั่งงานฐานข้อมูล) แลปนี้ใช้แค่วางชุดคำสั่งเปิดสิทธิ์ 6 บรรทัดที่เตรียมไว้ให้ แล้วกด Run</li>
+    <li><b>Connect</b> ปุ่มด้านบนของหน้าโปรเจกต์ บอก <b>Project URL</b> (ที่อยู่ของฐานข้อมูล) และ <b>Publishable key</b> (กุญแจสำหรับหน้าเว็บ) ที่ต้องใส่ในโค้ด</li>
+  </ul>
+
+  <h2 id="setup">4. เตรียม Supabase (ประมาณ 15 นาที)</h2>
+  <p>ทำครั้งเดียว ใช้ได้ทั้งแลปนี้และแลปที่ 5 ทำตามทีละข้อ</p>
+  <ol class="setup">
+    <li><b>สมัครใช้งาน</b> เปิด <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> กด <b>Start your project</b> แล้วเลือก <b>Continue with GitHub</b> ใช้บัญชี GitHub ที่สร้างไว้ตั้งแต่แลปที่ 1 (หรือสมัครด้วยอีเมลก็ได้)</li>
+    <li><b>สร้างโปรเจกต์</b> ถ้าระบบให้สร้าง Organization ก่อน ตั้งชื่ออะไรก็ได้ เลือกแบบ Free จากนั้นกด <b>New project</b>
+      <ul>
+        <li>Project name: <code>classboard</code></li>
+        <li>Database Password: กด <b>Generate a password</b> แล้วคัดลอกเก็บไว้ (แลปนี้ยังไม่ได้ใช้)</li>
+        <li>Region: เลือก <b>Southeast Asia (Singapore)</b> เพราะอยู่ใกล้ไทย ข้อมูลเดินทางเร็วกว่า</li>
+      </ul>
+      กด <b>Create new project</b> แล้วรอประมาณ 1–2 นาที</li>
+    <li><b>สร้างตาราง messages ด้วยการคลิก</b> เมนูซ้ายเลือก <b>Table Editor</b> กด <b>New table</b>
+      <ul>
+        <li>Name: <code>messages</code> (ตัวพิมพ์เล็ก มี s)</li>
+        <li>ปล่อยช่อง <b>Enable Row Level Security (RLS)</b> ให้ติ๊กไว้เหมือนเดิม</li>
+        <li>คอลัมน์ <code>id</code> และ <code>created_at</code> มีให้แล้ว กด <b>Add column</b> เพิ่มอีก 3 คอลัมน์ตามตารางด้านล่าง</li>
+      </ul>
+      แล้วกด <b>Save</b> จะเห็นตาราง messages ที่มี 5 คอลัมน์ ตรงกับตารางในหัวข้อที่ 2</li>
+  </ol>
+  <table class="types">
+    <tr><th>Name (ชื่อคอลัมน์)</th><th>Type (ชนิด)</th><th>Default Value (ค่าเริ่มต้น)</th></tr>
+    <tr><td><code>name</code></td><td><code>text</code></td><td>ปล่อยว่าง</td></tr>
+    <tr><td><code>content</code></td><td><code>text</code></td><td>ปล่อยว่าง</td></tr>
+    <tr><td><code>likes</code></td><td><code>int4</code></td><td><code>0</code></td></tr>
+  </table>
+  <ol class="setup" start="4">
+    <li><b>เปิดสิทธิ์ให้หน้าเว็บ</b> เมนูซ้ายเลือก <b>SQL Editor</b> กดปุ่ม <b>+</b> แล้วเลือก <b>Create a new snippet</b> จะได้หน้าว่างสำหรับพิมพ์คำสั่ง กดปุ่มคัดลอกด้านล่าง ไปวาง แล้วกด <b>Run</b> ถ้าขึ้นว่า <b>Success. No rows returned</b> แปลว่าสำเร็จ</li>
+  </ol>
+  <div class="sqlbox">
+    <div class="play-bar"><span>ชุดคำสั่งเปิดสิทธิ์ (6 บรรทัด) ของตาราง messages</span><span class="sp"></span><button class="wk-btn primary" type="button" data-copy="sqlSetup">คัดลอก</button></div>
+<pre id="sqlSetup"><code>grant select, insert, update, delete on public.messages to anon;
+alter table public.messages enable row level security;
+create policy "read" on public.messages for select to anon using (true);
+create policy "add" on public.messages for insert to anon with check (true);
+create policy "edit" on public.messages for update to anon using (true) with check (true);
+create policy "delete" on public.messages for delete to anon using (true);</code></pre>
+  </div>
+  <details class="wk-more">
+    <summary>ชุดคำสั่งนี้ทำอะไรบ้าง (ไม่ต้องจำ)</summary>
+    <ul class="wk-list">
+      <li><code>grant</code> ให้สิทธิ์ผู้ใช้ที่ยังไม่ล็อกอิน (เรียกว่า <code>anon</code>) อ่าน เพิ่ม แก้ไข และลบในตารางนี้ได้ ตั้งแต่ปี 2026 ตารางที่สร้างใหม่บน Supabase จะยังไม่เปิดให้หน้าเว็บใช้จนกว่าจะให้สิทธิ์แบบนี้</li>
+      <li><code>enable row level security</code> เปิด <b>RLS</b> (ระบบกฎรายแถว) แล้ว <code>create policy</code> 4 บรรทัด ตั้งกฎว่าใครอ่าน เพิ่ม แก้ไข ลบได้ แลปนี้ตั้งให้ทุกคนทำได้ทุกอย่าง (<code>true</code>) เพื่อให้ฝึกง่าย Supabase จึงอาจขึ้นคำเตือนว่ากฎหลวมเกินไป ไม่เป็นไร แลปที่ 5 จะเปลี่ยนให้แก้และลบได้เฉพาะเจ้าของข้อความ</li>
+      <li>ชุดคำสั่งนี้ใช้กับตารางอื่นได้ด้วย แค่เปลี่ยนคำว่า <code>messages</code> ทั้ง 6 ที่ (ดูหัวข้อ “สร้างตารางในโปรเจกต์ของตัวเอง” ท้ายแท็บนี้)</li>
+    </ul>
+  </details>
+  <ol class="setup" start="5">
+    <li><b>ลองเพิ่มแถวด้วยมือ</b> กลับไปที่ <b>Table Editor</b> คลิกตาราง <b>messages</b> กด <b>Insert → Insert row</b> พิมพ์ <code>name</code> เป็นชื่อเล่นของคุณ และ <code>content</code> เป็นข้อความอะไรก็ได้ ช่องอื่นปล่อยว่าง แล้วกด <b>Save</b> สังเกตว่า id, created_at และ likes ถูกเติมให้เอง (แถวนี้จะเป็นข้อความแรกที่อ่านในแลปขั้นที่ 1)</li>
+    <li><b>คัดลอก URL และ key</b> กดปุ่ม <b>Connect</b> ด้านบนของหน้าโปรเจกต์ คัดลอก <b>Project URL</b> และ <b>Publishable key</b> ไว้ใช้ในแลปขั้นที่ 1 (ถ้าไม่เห็นปุ่ม Connect ดูได้ที่ Project Settings → API Keys และ Data API)</li>
+  </ol>
+  <div class="wk-note warn"><b>กุญแจ 2 แบบ:</b> <b>Publishable key</b> (<code>sb_publishable_...</code>) ใส่ในหน้าเว็บได้ เพราะทำได้แค่ที่กฎ RLS อนุญาต ส่วน <b>Secret key</b> (<code>sb_secret_...</code>) ทำได้ทุกอย่างโดยไม่สนกฎ <b>ห้ามใส่ในหน้าเว็บหรืออัปโหลดขึ้น GitHub เด็ดขาด</b> ถ้าโปรเจกต์เก่ามีแต่ key ชื่อ <code>anon</code> ใช้แทน Publishable key ได้ แต่ห้ามใช้ <code>service_role</code></div>
+  <div class="wk-note">โปรเจกต์ฟรีจะถูก <b>พักไว้ (paused)</b> ถ้าไม่มีการใช้งานนานประมาณ 1 สัปดาห์ ก่อนแลปที่ 5 ให้เข้าหน้า Supabase แล้วกด <b>Restore project</b> รอสักครู่ ข้อมูลยังอยู่ครบ</div>
+
+  <h2>5. CRUD: 4 คำสั่งที่แอปเกือบทุกแอปใช้</h2>
+  <p>ไม่ว่าจะเป็น Instagram, LINE หรือแอปจดงาน สิ่งที่ทำกับข้อมูลมีแค่ 4 อย่าง เรียกรวมกันว่า <b>CRUD</b></p>
+  <table class="types">
+    <tr><th>CRUD</th><th>แปลว่า</th><th>คำสั่งใน supabase-js</th><th>ในกระดานข้อความ</th><th>ตัวอย่างในแอปจริง</th></tr>
+    <tr><td><b>C</b>reate</td><td>เพิ่ม</td><td><code>.insert({ ... })</code></td><td>โพสต์ข้อความ</td><td>โพสต์รูปใน IG</td></tr>
+    <tr><td><b>R</b>ead</td><td>อ่าน</td><td><code>.select("*")</code></td><td>แสดงข้อความทั้งหมด</td><td>เลื่อนดูฟีด</td></tr>
+    <tr><td><b>U</b>pdate</td><td>แก้ไข</td><td><code>.update({ ... }).eq("id", ...)</code></td><td>กดถูกใจ แก้ข้อความ</td><td>แก้แคปชัน</td></tr>
+    <tr><td><b>D</b>elete</td><td>ลบ</td><td><code>.delete().eq("id", ...)</code></td><td>ลบข้อความ</td><td>ลบโพสต์</td></tr>
+  </table>
+  <p><b>ลองสั่งกับตารางจำลอง</b> กดปุ่มแต่ละคำสั่ง แล้วดูว่าตารางเปลี่ยนอย่างไร (ตารางนี้อยู่ในหน้าเว็บนี้เท่านั้น ไม่ได้ต่อฐานข้อมูลจริง)</p>
+  <div class="demo" id="crudDemo">
+    <div class="wk-actions" style="margin-top:0">
+      <button class="wk-btn" type="button" data-cmd="select">อ่าน select</button>
+      <button class="wk-btn" type="button" data-cmd="insert">เพิ่ม insert</button>
+      <button class="wk-btn" type="button" data-cmd="update">แก้ไข update</button>
+      <button class="wk-btn" type="button" data-cmd="delete">ลบ delete</button>
+      <button class="wk-btn" type="button" data-cmd="reset">เริ่มใหม่</button>
+    </div>
+    <div class="play-out cd-code" aria-live="polite"></div>
+    <div class="wk-table"><table class="cd-table">
+      <thead><tr><th>id</th><th>name</th><th>content</th><th>likes</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="demo-cap cd-say" aria-live="polite"></p>
+  </div>
+
+  <h2>6. เขียนคำสั่งคุยกับฐานข้อมูล</h2>
+  <p>ทุกคำสั่งมีหน้าตาคล้ายกัน อ่านจากซ้ายไปขวาเหมือนประโยค</p>
+<pre><code>const { data, error } = await db.from("messages").select("*");</code></pre>
+  <p>อ่านว่า “รอ (await) ให้ฐานข้อมูล (db) จากตาราง messages (from) ส่งข้อมูลทุกคอลัมน์มาให้ (select) แล้วเก็บผลไว้ใน data และ error”</p>
+  <ul class="wk-list">
+    <li><code>db</code> ตัวเชื่อมต่อที่สร้างจาก <code>supabase.createClient(URL, KEY)</code></li>
+    <li><code>.from("messages")</code> เลือกตาราง ชื่อต้องตรงกับในฐานข้อมูล</li>
+    <li><code>.select</code> <code>.insert</code> <code>.update</code> <code>.delete</code> บอกว่าจะทำอะไร แล้วต่อด้วยเงื่อนไขได้ เช่น <code>.eq("id", 2)</code> (เฉพาะแถวที่ id เท่ากับ 2) <code>.order(...)</code> (เรียงลำดับ) <code>.limit(5)</code> (เอาแค่ 5 แถว)</li>
+    <li><code>await</code> รอให้ฐานข้อมูลตอบกลับก่อน เพราะข้อมูลต้องเดินทางผ่านอินเทอร์เน็ต ใช้ได้เฉพาะในฟังก์ชันที่มี <code>async</code> นำหน้า เช่น <code>async function loadMessages() { ... }</code></li>
+    <li><code>{ data, error }</code> คำตอบมี 2 ส่วน <code>data</code> คือข้อมูลที่ได้ (อาร์เรย์ของแถว) <code>error</code> คือข้อผิดพลาด ถ้าสำเร็จ <code>error</code> จะเป็น <code>null</code> จึงควรตรวจด้วย <code>if (error)</code> ทุกครั้ง</li>
+  </ul>
+<pre><code>async function loadMessages() {
+  const { data, error } = await db.from("messages").select("*");
+
+  if (error) {
+    info.textContent = "โหลดไม่สำเร็จ: " + error.message;
+    return;                          // หยุด ไม่ทำบรรทัดต่อไป
+  }
+
+  for (const msg of data) {          // ทำซ้ำทีละแถว
+    console.log(msg.name + ": " + msg.content);
+  }
+}</code></pre>
+  <div class="wk-note"><b>ข้อความที่คนอื่นพิมพ์ ให้แสดงด้วย textContent เสมอ</b> ถ้าใช้ innerHTML แล้วมีคนพิมพ์โค้ด HTML หรือ JavaScript มาในข้อความ โค้ดนั้นจะทำงานบนเครื่องของทุกคนที่เปิดกระดาน</div>
+
+  <h2>7. ข้อผิดพลาดที่พบบ่อย</h2>
+  <p>ในแลปมีกล่อง <b>ฐานข้อมูล</b> ใต้คอนโซล บอกว่าคำสั่งแต่ละครั้งสำเร็จหรือไม่ พร้อมคำแนะนำภาษาไทย</p>
+  <table class="types">
+    <tr><th>ข้อความที่เห็น</th><th>แปลว่า</th><th>แก้อย่างไร</th></tr>
+    <tr><td><code>Invalid supabaseUrl</code></td><td>Project URL ผิดรูปแบบ</td><td>วาง URL ใหม่ ต้องเป็น <code>https://xxxx.supabase.co</code></td></tr>
+    <tr><td><code>Invalid API key</code></td><td>key ผิดหรือไม่ครบ</td><td>คัดลอก Publishable key จากหน้า Connect ใหม่</td></tr>
+    <tr><td><code>permission denied for table messages</code></td><td>ตารางยังไม่ให้สิทธิ์หน้าเว็บ</td><td>วางชุดคำสั่งเปิดสิทธิ์ 6 บรรทัด (หัวข้อที่ 4 ข้อ 4) แล้วกด Run</td></tr>
+    <tr><td><code>Could not find the table</code></td><td>ชื่อตารางไม่ตรง</td><td>ใน <code>.from("...")</code> ต้องเป็น <code>messages</code></td></tr>
+    <tr><td><code>Could not find the '...' column</code></td><td>ชื่อคอลัมน์ไม่ตรง</td><td>ตรวจชื่อ หรือเพิ่มคอลัมน์ใน Table Editor ก่อน</td></tr>
+    <tr><td><code>null value in column "name"</code></td><td>ไม่ได้ส่งค่าในคอลัมน์ที่ห้ามว่าง</td><td>ส่ง <code>name</code> และ <code>content</code> ทุกครั้ง</td></tr>
+    <tr><td><code>Failed to fetch</code></td><td>ติดต่อ Supabase ไม่ได้</td><td>ตรวจอินเทอร์เน็ตและ URL หรือโปรเจกต์ถูกพักไว้ ให้กด Restore</td></tr>
+  </table>
+
+  <h2>แลปวันนี้: 5 ขั้น จนได้กระดานข้อความที่ใช้ได้จริง</h2>
+  <p>ทุกขั้นมีโค้ดตัวอย่างที่ใช้งานได้อยู่แล้ว ใส่ URL และ key ครั้งเดียวในขั้นที่ 1 ระบบจะใส่ให้ในขั้นต่อไปเอง ระบบตรวจมี 2 กลุ่ม เมื่อผ่านกลุ่ม <b>ตัวอย่างทำงาน</b> ก็ไปขั้นต่อไปได้ ส่วนกลุ่ม <b>เปลี่ยนเป็นของตัวเอง</b> ทำเพิ่มเมื่อมีเวลา</p>
+  <ol class="wk-steps">
+    <li>เชื่อมต่อ: วาง URL และ key</li><li>อ่าน: แสดงข้อความทั้งหมด</li><li>เพิ่ม: โพสต์ข้อความใหม่</li><li>แก้ไข: กดถูกใจ</li><li>ลบ: ลบข้อความ</li>
+  </ol>
+  <div class="wk-actions"><button class="wk-btn primary" type="button" data-go="lab">ไปที่แลป</button></div>
+
+  <h2 id="assign">งานที่มอบหมาย: กระดานข้อความของฉันบนเว็บจริง</h2>
+  <p>นำกระดานข้อความจากแลปขึ้น GitHub Pages ให้เพื่อนเข้ามาโพสต์ได้จริง</p>
+  <div class="wk-box">
+    <h3>สิ่งที่กระดานต้องมี</h3>
+    <ol class="wk-list">
+      <li>อ่านข้อความทั้งหมดจากฐานข้อมูล ใหม่สุดอยู่บน (Read)</li>
+      <li>โพสต์ข้อความใหม่ ตรวจว่ากรอกครบก่อนโพสต์ (Create)</li>
+      <li>ปุ่มถูกใจหรือแก้ไขข้อความ (Update)</li>
+      <li>ปุ่มลบ ที่ต้องกด 2 ครั้งเพื่อยืนยัน (Delete)</li>
+      <li>ชื่อกระดานใน <code>&lt;title&gt;</code> และ <code>&lt;h1&gt;</code> เป็นของคุณ และมีชื่อผู้จัดทำ ชั้น เลขที่ ท้ายหน้า</li>
+      <li>เพิ่มอย่างน้อย 1 อย่างจากโจทย์ในแลป เช่น อีโมจิ วันเวลาที่โพสต์ หรือแสดงแค่ 10 ข้อความล่าสุด</li>
+    </ol>
+  </div>
+  <h3>ส่งงาน</h3>
+  <ol class="wk-list">
+    <li>ทำในแลปขั้นที่ 5 แล้วกด “คัดลอกโค้ด” (หรือใช้โปรแกรมแก้โค้ดที่ถนัด)</li>
+    <li>ใน repository <code>my-site</code> กด <b>Add file → Create new file</b> ตั้งชื่อไฟล์ <code>board.html</code> วางโค้ด แล้วกด <b>Commit changes</b></li>
+    <li>รอ 1–2 นาที แล้วเปิดลิงก์ ลองโพสต์ แล้วส่งลิงก์ให้เพื่อน 2 คนมาโพสต์บนกระดานของคุณ</li>
+    <li>ส่งลิงก์เต็มให้ครู เช่น</li>
+  </ol>
+<pre><code>https://somchai-m4.github.io/my-site/board.html</code></pre>
+  <div class="wk-note warn"><b>ข้อควรระวัง:</b> โค้ดบน GitHub ใครก็เปิดดูได้ จึงต้องใช้ Publishable key เท่านั้น และตอนนี้ใครมีลิงก์ก็แก้หรือลบข้อความของคนอื่นได้ อย่าโพสต์ข้อมูลส่วนตัว เช่น เบอร์โทร ที่อยู่ หรือรหัสผ่าน</div>
+
+  <h2 id="owntable">สร้างตารางในโปรเจกต์ของตัวเอง (ใช้ตอนทำงานของตัวเอง)</h2>
+  <p>ทำแบบเดียวกับตอนสร้างตาราง messages ในหัวข้อที่ 4 ถ้าจะทำแอปเรื่องอื่น เช่น บันทึกการอ่านหนังสือ หรือโหวตเมนูอาหาร ให้สร้างตารางใหม่ตาม 3 ขั้นนี้ <b>ไม่ต้องสร้างโปรเจกต์ใหม่</b> เพิ่มตารางในโปรเจกต์ classboard เดิมได้เลย (1 โปรเจกต์มีได้หลายตาราง)</p>
+  <ol class="setup">
+    <li><b>คิดตารางก่อน</b> จดว่าข้อมูล 1 รายการ (1 แถว) ต้องมีอะไรบ้าง แต่ละอย่างคือ 1 คอลัมน์ เช่น ตาราง <code>books</code> มี <code>title</code> (ชื่อหนังสือ) <code>minutes</code> (นาทีที่อ่าน) <code>finished</code> (อ่านจบหรือยัง)</li>
+    <li><b>สร้างตารางด้วยการคลิก</b> ไปที่ <b>Table Editor</b> กด <b>New table</b>
+      <ul>
+        <li>Name: ชื่อตารางเป็นภาษาอังกฤษตัวพิมพ์เล็ก ไม่มีช่องว่าง เช่น <code>books</code></li>
+        <li>ปล่อยช่อง <b>Enable Row Level Security (RLS)</b> ให้ติ๊กไว้เหมือนเดิม</li>
+        <li>คอลัมน์ <code>id</code> และ <code>created_at</code> มีให้แล้ว กด <b>Add column</b> เพิ่มคอลัมน์ของเราทีละคอลัมน์ ตั้งชื่อและเลือกชนิดข้อมูลตามตารางด้านล่าง</li>
+      </ul>
+      แล้วกด <b>Save</b></li>
+    <li><b>วางชุดคำสั่งเปิดสิทธิ์ (6 บรรทัด)</b> ไปที่ <b>SQL Editor</b> กด <b>+</b> แล้วเลือก <b>Create a new snippet</b> วางชุดคำสั่งด้านล่าง <b>เปลี่ยนคำว่า ชื่อตาราง ทั้ง 6 ที่</b> ให้เป็นชื่อตารางของคุณ แล้วกด <b>Run</b></li>
+  </ol>
+  <div class="sqlbox">
+    <div class="play-bar"><span>ชุดคำสั่งเปิดสิทธิ์ (6 บรรทัด) ใช้ได้กับทุกตาราง</span><span class="sp"></span><button class="wk-btn primary" type="button" data-copy="sqlOpen">คัดลอก</button></div>
+<pre id="sqlOpen"><code>grant select, insert, update, delete on public.ชื่อตาราง to anon;
+alter table public.ชื่อตาราง enable row level security;
+create policy "read" on public.ชื่อตาราง for select to anon using (true);
+create policy "add" on public.ชื่อตาราง for insert to anon with check (true);
+create policy "edit" on public.ชื่อตาราง for update to anon using (true) with check (true);
+create policy "delete" on public.ชื่อตาราง for delete to anon using (true);</code></pre>
+  </div>
+  <div class="wk-note"><b>ทำไมต้องวางชุดคำสั่งนี้:</b> ตารางใหม่มีล็อก 2 ชั้น ชั้นแรก หน้าเว็บยังมองไม่เห็นตาราง บรรทัด <code>grant</code> เปิดให้หน้าเว็บใช้ได้ (ถ้าลืม จะขึ้นว่า permission denied) ชั้นที่สอง RLS ยังไม่อนุญาตใครเลย บรรทัด <code>create policy</code> ตั้งกฎให้ทุกคนอ่าน เพิ่ม แก้ไข ลบได้ (ถ้าลืม จะอ่านได้ 0 แถวทั้งที่มีข้อมูล และเพิ่มข้อมูลไม่ได้) สิทธิ์ที่เปิดแล้วอยู่ถาวร ไม่ต้องวางซ้ำ</div>
+  <table class="types">
+    <tr><th>อยากเก็บ</th><th>เลือกชนิด (Type)</th><th>ตัวอย่าง</th></tr>
+    <tr><td>ข้อความ ชื่อ คำอธิบาย</td><td><code>text</code></td><td>"แฮร์รี่ พอตเตอร์", "ชานมไข่มุก"</td></tr>
+    <tr><td>จำนวนเต็ม</td><td><code>int4</code> หรือ <code>int8</code></td><td>30 นาที, 5 คะแนน</td></tr>
+    <tr><td>ตัวเลขมีทศนิยม</td><td><code>float8</code> หรือ <code>numeric</code></td><td>3.75, 45.5</td></tr>
+    <tr><td>ใช่ / ไม่ใช่</td><td><code>bool</code></td><td>true (อ่านจบ), false (ยังไม่จบ)</td></tr>
+    <tr><td>วันที่</td><td><code>date</code></td><td>2026-12-18</td></tr>
+  </table>
+  <p>สุดท้ายในโค้ด เปลี่ยน <code>.from("messages")</code> เป็นชื่อตารางใหม่ และชื่อคอลัมน์ใน <code>insert</code> <code>update</code> และ <code>msg.ชื่อคอลัมน์</code> ให้ตรงกับที่ตั้งไว้ ถ้าไม่อยากให้ช่องไหนว่างได้ ตอนเพิ่มคอลัมน์ให้เอาติ๊ก <b>Is Nullable</b> ออก และใส่ <b>Default Value</b> ได้ เช่น 0</p>
+
+  <h2>แลปถัดไป: ระบบล็อกอิน</h2>
+  <p>ตอนนี้ใครก็พิมพ์ชื่อเป็นใครก็ได้ และลบข้อความของคนอื่นได้ แลปที่ 5 เราจะเพิ่ม <b>สมัครสมาชิกและล็อกอินด้วยอีเมล</b> ชื่อคนโพสต์จะมาจากบัญชีจริง และใช้กฎ RLS ให้ <b>แก้หรือลบได้เฉพาะข้อความของตัวเอง</b> อย่าลบโปรเจกต์ classboard นะ เราจะใช้ต่อ</p>
+  <div class="wk-actions"><button class="wk-btn" type="button" data-go="quiz">ทำแบบทดสอบหลังแลป</button><a class="wk-btn" href="lab3.html#content">ทบทวนแลปที่ 3</a></div>
+</div>
+</main>
+
+<main class="wk-panel" id="p-lab" role="tabpanel" aria-label="แลป" hidden>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DB</div>
+      <h2>แลปกระดานข้อความห้องเรา <small>แลปที่ 4 · เชื่อมต่อ → อ่าน → เพิ่ม → แก้ไข → ลบ</small></h2>
+    </div>
+    <nav class="rail" id="rail" aria-label="ขั้นตอน"></nav>
+  </header>
+
+  <main class="main">
+    <section class="col">
+      <article class="card lesson" id="lesson" aria-live="polite"></article>
+      <div class="card editor-card">
+        <div class="bar">
+          <span class="file">board.html</span><span>โค้ดของคุณ บันทึกอัตโนมัติ</span>
+          <span class="sp"></span>
+          <button class="btn ghost" id="resetBtn" type="button">เริ่มขั้นนี้ใหม่</button>
+          <button class="btn ghost" id="solBtn" type="button">ดูเฉลย</button>
+          <button class="btn" id="copyBtn" type="button">คัดลอกโค้ด</button>
+        </div>
+        <div class="confirm" id="confirm" hidden>
+          <span id="confirmMsg"></span>
+          <button class="btn primary" id="confirmYes" type="button">ยืนยัน</button>
+          <button class="btn" id="confirmNo" type="button">ยกเลิก</button>
+        </div>
+        <div class="cmwrap"><textarea id="code" aria-label="ตัวแก้ไขโค้ด HTML และ JavaScript"></textarea></div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="card preview" id="preview">
+        <div class="chrome">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="addr" id="addr">https://username.github.io/my-site/board.html</div>
+          <button class="btn" id="rerunBtn" type="button">รันใหม่ ↻</button>
+        </div>
+        <div class="err" id="err" hidden></div>
+        <iframe id="frame" title="ผลลัพธ์หน้าเว็บ" sandbox="allow-scripts"></iframe>
+        <div class="console" aria-label="คอนโซล">
+          <div class="con-head"><span>คอนโซล</span><span class="sp"></span><button class="btn ghost" id="conClr" type="button">ล้าง</button></div>
+          <div class="con-body" id="conBody" aria-live="polite"></div>
+        </div>
+        <div class="dbbox" aria-label="คำขอที่ส่งไปฐานข้อมูล">
+          <div class="con-head"><span>ฐานข้อมูล (คำขอที่ส่งไป Supabase)</span><span class="sp"></span><button class="btn ghost" id="dbClr" type="button">ล้าง</button></div>
+          <div class="db-body" id="dbBody" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="card checks" id="checks"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+</main>
+<main class="wk-panel" id="p-quiz" role="tabpanel" aria-label="แบบทดสอบ" hidden>
+<div class="wk-doc">
+<h2>แบบทดสอบหลังแลปที่ 4</h2>
+<p class="wk-lead">10 ข้อ เลือกคำตอบให้ครบแล้วกด “ตรวจคำตอบ” จะเห็นเฉลยพร้อมคำอธิบายทุกข้อ</p>
+<div id="quiz"></div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchtags.min.js"></script>
+<script>
+(function(){
+/* ---------- ข้อมูลแต่ละขั้น (โค้ดตัวอย่าง เฉลย และคำอธิบาย) ---------- */
+const STARTS = ["<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <p id=\"info\">กำลังเชื่อมต่อ...<\/p>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    // 3) ลองอ่านข้อมูลจากตาราง messages\n    async function testConnection() {\n      const { data, error } = await db.from(\"messages\").select(\"*\");\n\n      if (error) {\n        info.textContent = \"เชื่อมต่อไม่สำเร็จ: \" + error.message;\n      } else {\n        info.textContent = \"เชื่อมต่อสำเร็จ! ในตารางมี \" + data.length + \" ข้อความ\";\n        console.log(data);\n      }\n    }\n\n    testConnection();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n        list.appendChild(li);\n      }\n    }\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n        list.appendChild(li);\n      }\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n\n        // ปุ่มถูกใจ\n        const likeBtn = document.createElement(\"button\");\n        likeBtn.textContent = \"❤️ \" + msg.likes;\n        likeBtn.addEventListener(\"click\", function () {\n          likeMessage(msg);\n        });\n        li.appendChild(likeBtn);\n        list.appendChild(li);\n      }\n    }\n\n    // แก้ไขข้อมูล: เพิ่มจำนวนถูกใจของข้อความนั้น 1\n    async function likeMessage(msg) {\n      const { error } = await db\n        .from(\"messages\")\n        .update({ likes: msg.likes + 1 })\n        .eq(\"id\", msg.id);\n\n      if (error) {\n        info.textContent = \"กดถูกใจไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n\n        // ปุ่มถูกใจ\n        const likeBtn = document.createElement(\"button\");\n        likeBtn.textContent = \"❤️ \" + msg.likes;\n        likeBtn.addEventListener(\"click\", function () {\n          likeMessage(msg);\n        });\n        li.appendChild(likeBtn);\n\n        // ปุ่มลบ\n        const delBtn = document.createElement(\"button\");\n        delBtn.textContent = \"🗑️ ลบ\";\n        delBtn.addEventListener(\"click\", function () {\n          deleteMessage(msg.id);\n        });\n        li.appendChild(delBtn);\n        list.appendChild(li);\n      }\n    }\n\n    // แก้ไขข้อมูล: เพิ่มจำนวนถูกใจของข้อความนั้น 1\n    async function likeMessage(msg) {\n      const { error } = await db\n        .from(\"messages\")\n        .update({ likes: msg.likes + 1 })\n        .eq(\"id\", msg.id);\n\n      if (error) {\n        info.textContent = \"กดถูกใจไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    // ลบข้อมูล: ลบเฉพาะแถวที่ id ตรงกัน\n    async function deleteMessage(id) {\n      const { error } = await db\n        .from(\"messages\")\n        .delete()\n        .eq(\"id\", id);\n\n      if (error) {\n        info.textContent = \"ลบไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n"];
+const SOLS = ["<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความ ม.4/1<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความ ม.4/1<\/h1>\n  <p id=\"info\">กำลังเชื่อมต่อ...<\/p>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    // 3) ลองอ่านข้อมูลจากตาราง messages\n    async function testConnection() {\n      const { data, error } = await db.from(\"messages\").select(\"*\");\n\n      if (error) {\n        info.textContent = \"เชื่อมต่อไม่สำเร็จ: \" + error.message;\n      } else {\n        info.textContent = \"เชื่อมต่อสำเร็จ! ในตารางมี \" + data.length + \" ข้อความ\";\n        console.log(data);\n        const first = data[0];\n        info.textContent = info.textContent + \" ข้อความแรกคือ \" + first.content + \" จาก \" + first.name;\n      }\n    }\n\n    testConnection();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false })\n        .limit(5);\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        const time = new Date(msg.created_at).toLocaleString(\"th-TH\");\n        li.textContent = msg.name + \": \" + msg.content + \" (\" + time + \")\";\n        list.appendChild(li);\n      }\n    }\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <select id=\"emojiInput\">\n      <option>😀<\/option>\n      <option>🎉<\/option>\n      <option>📚<\/option>\n      <option>⚽<\/option>\n    <\/select>\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.emoji + \" \" + msg.name + \": \" + msg.content;\n        list.appendChild(li);\n      }\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n    const emojiInput = document.querySelector(\"#emojiInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content, emoji: emojiInput.value });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n\n        // ปุ่มถูกใจ\n        const likeBtn = document.createElement(\"button\");\n        likeBtn.textContent = \"❤️ \" + msg.likes;\n        likeBtn.addEventListener(\"click\", function () {\n          likeMessage(msg);\n        });\n        li.appendChild(likeBtn);\n\n        // ปุ่มแก้ไขข้อความ\n        const editBtn = document.createElement(\"button\");\n        editBtn.textContent = \"✏️ แก้ไข\";\n        editBtn.addEventListener(\"click\", function () {\n          editMessage(msg.id);\n        });\n        li.appendChild(editBtn);\n        list.appendChild(li);\n      }\n    }\n\n    // แก้ไขข้อมูล: เพิ่มจำนวนถูกใจของข้อความนั้น 1\n    async function likeMessage(msg) {\n      const { error } = await db\n        .from(\"messages\")\n        .update({ likes: msg.likes + 1 })\n        .eq(\"id\", msg.id);\n\n      if (error) {\n        info.textContent = \"กดถูกใจไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    // แก้ไขข้อมูล: เปลี่ยนข้อความเป็นข้อความในช่องกรอก\n    async function editMessage(id) {\n      const newText = contentInput.value.trim();\n      if (newText === \"\") {\n        info.textContent = \"พิมพ์ข้อความใหม่ในช่องข้อความก่อน แล้วกดแก้ไข\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .update({ content: newText })\n        .eq(\"id\", id);\n\n      if (error) {\n        info.textContent = \"แก้ไขไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      contentInput.value = \"\";\n      loadMessages();\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n", "<!DOCTYPE html>\n<html lang=\"th\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>กระดานข้อความห้องเรา<\/title>\n  <script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\"><\/script>\n  <style>\n    body { font-family: sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; background: #EEF2FB; color: #1D1B33; }\n    h1 { color: #1800AD; margin-bottom: 4px; }\n    #info { color: #5E6472; }\n    ul { list-style: none; padding: 0; }\n    li { background: #FFF6C7; border-radius: 12px; padding: 10px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }\n    .form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }\n    input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #C9CFE0; border-radius: 8px; }\n    #contentInput { flex: 1; min-width: 180px; }\n    #postBtn { background: #1800AD; color: white; border: 0; }\n    li button { margin: 6px 0 0 8px; background: white; cursor: pointer; }\n  <\/style>\n<\/head>\n<body>\n  <h1>กระดานข้อความห้องเรา<\/h1>\n  <div class=\"form\">\n    <input id=\"nameInput\" type=\"text\" placeholder=\"ชื่อเล่น\" maxlength=\"30\">\n    <input id=\"contentInput\" type=\"text\" placeholder=\"อยากบอกอะไรเพื่อน ๆ\" maxlength=\"200\">\n    <button id=\"postBtn\">โพสต์<\/button>\n  <\/div>\n  <p id=\"info\">กำลังโหลด...<\/p>\n  <ul id=\"list\"><\/ul>\n\n  <script>\n    // 1) ข้อมูลสำหรับเชื่อมต่อ (คัดลอกจากหน้า Connect ของ Supabase)\n    const SUPABASE_URL = \"วาง Project URL ที่นี่\";\n    const SUPABASE_KEY = \"วาง Publishable key ที่นี่\";\n\n    // 2) สร้างตัวเชื่อมต่อฐานข้อมูล ตั้งชื่อว่า db\n    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);\n    const info = document.querySelector(\"#info\");\n\n    const list = document.querySelector(\"#list\");\n\n    // อ่านข้อความทั้งหมด แล้วแสดงเป็นรายการ\n    async function loadMessages() {\n      const { data, error } = await db\n        .from(\"messages\")\n        .select(\"*\")\n        .order(\"created_at\", { ascending: false });\n\n      if (error) {\n        info.textContent = \"โหลดไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      info.textContent = \"มีทั้งหมด \" + data.length + \" ข้อความ\";\n      if (data.length === 0) {\n        info.textContent = \"ยังไม่มีข้อความ มาเป็นคนแรกที่โพสต์กัน!\";\n      }\n      list.innerHTML = \"\";                // ล้างรายการเดิมก่อน\n\n      for (const msg of data) {           // ทำซ้ำทีละแถว\n        const li = document.createElement(\"li\");\n        li.textContent = msg.name + \": \" + msg.content;\n\n        // ปุ่มถูกใจ\n        const likeBtn = document.createElement(\"button\");\n        likeBtn.textContent = \"❤️ \" + msg.likes;\n        likeBtn.addEventListener(\"click\", function () {\n          likeMessage(msg);\n        });\n        li.appendChild(likeBtn);\n\n        // ปุ่มลบ (กด 2 ครั้งเพื่อยืนยัน)\n        const delBtn = document.createElement(\"button\");\n        delBtn.textContent = \"🗑️ ลบ\";\n        delBtn.addEventListener(\"click\", function () {\n          if (delBtn.textContent === \"🗑️ ลบ\") {\n            delBtn.textContent = \"แน่ใจไหม? กดอีกครั้ง\";\n          } else {\n            deleteMessage(msg.id);\n          }\n        });\n        li.appendChild(delBtn);\n        list.appendChild(li);\n      }\n    }\n\n    // แก้ไขข้อมูล: เพิ่มจำนวนถูกใจของข้อความนั้น 1\n    async function likeMessage(msg) {\n      const { error } = await db\n        .from(\"messages\")\n        .update({ likes: msg.likes + 1 })\n        .eq(\"id\", msg.id);\n\n      if (error) {\n        info.textContent = \"กดถูกใจไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    // ลบข้อมูล: ลบเฉพาะแถวที่ id ตรงกัน\n    async function deleteMessage(id) {\n      const { error } = await db\n        .from(\"messages\")\n        .delete()\n        .eq(\"id\", id);\n\n      if (error) {\n        info.textContent = \"ลบไม่สำเร็จ: \" + error.message;\n        return;\n      }\n      loadMessages();\n    }\n\n    const nameInput = document.querySelector(\"#nameInput\");\n    const contentInput = document.querySelector(\"#contentInput\");\n\n    // เพิ่มข้อความใหม่ลงฐานข้อมูล เมื่อกดปุ่มโพสต์\n    document.querySelector(\"#postBtn\").addEventListener(\"click\", async function () {\n      const name = nameInput.value.trim();\n      const content = contentInput.value.trim();\n\n      if (name === \"\" || content === \"\") {\n        info.textContent = \"กรอกชื่อและข้อความให้ครบก่อนนะ\";\n        return;\n      }\n\n      const { error } = await db\n        .from(\"messages\")\n        .insert({ name: name, content: content });\n\n      if (error) {\n        info.textContent = \"โพสต์ไม่สำเร็จ: \" + error.message;\n        return;\n      }\n\n      contentInput.value = \"\";            // ล้างช่องข้อความ\n      loadMessages();                     // โหลดรายการใหม่ ให้เห็นข้อความที่เพิ่งโพสต์\n    });\n\n    loadMessages();\n  <\/script>\n<\/body>\n<\/html>\n"];
+const TEXT = [{"short": "เชื่อมต่อ", "title": "เชื่อมหน้าเว็บกับฐานข้อมูล Supabase", "goal": "วาง Project URL และ Publishable key ของโปรเจกต์คุณ สร้างตัวเชื่อมต่อชื่อ <code>db<\/code> แล้วลองอ่านข้อมูลจากตาราง <code>messages<\/code> ดูว่าเชื่อมต่อสำเร็จไหม", "w1": "<b>ก่อนเริ่ม<\/b> ต้องทำหัวข้อ “เตรียม Supabase” ในแท็บเนื้อหาให้เสร็จก่อน คือ สมัคร สร้างโปรเจกต์ สร้างตาราง messages วางชุดคำสั่งเปิดสิทธิ์ และเพิ่มข้อความด้วยมืออย่างน้อย 1 แถว", "run": ["ที่หน้าโปรเจกต์ใน Supabase กดปุ่ม <b>Connect<\/b> ด้านบน แล้วคัดลอก <b>Project URL<\/b> (ขึ้นต้นด้วย https:// และลงท้ายด้วย .supabase.co)", "วางแทนข้อความ <code>วาง Project URL ที่นี่<\/code> ในบรรทัด <code>const SUPABASE_URL<\/code> ให้อยู่ในเครื่องหมายคำพูดเหมือนเดิม", "คัดลอก <b>Publishable key<\/b> (ขึ้นต้นด้วย <code>sb_publishable_<\/code>) มาวางแทน <code>วาง Publishable key ที่นี่<\/code>", "หน้าผลลัพธ์ควรขึ้นว่า <b>เชื่อมต่อสำเร็จ! ในตารางมี ... ข้อความ<\/b> และกล่อง <b>ฐานข้อมูล<\/b> ใต้คอนโซลบอกว่าอ่านข้อมูลสำเร็จ", "หน้าแลปจะจำ URL และ key ไว้ให้ ขั้นต่อไปไม่ต้องวางใหม่"], "explain": ["<code>&lt;script src=\".../supabase-js@2\"&gt;<\/code> ใน <code>&lt;head&gt;<\/code> โหลดชุดคำสั่งสำเร็จรูปของ Supabase มาให้ใช้ (เรียกว่า ไลบรารี)", "<code>supabase.createClient(URL, KEY)<\/code> สร้างตัวเชื่อมต่อ แล้วเก็บไว้ในตัวแปร <code>db<\/code> ทุกคำสั่งที่คุยกับฐานข้อมูลจะขึ้นต้นด้วย <code>db.<\/code>", "<code>db.from(\"messages\").select(\"*\")<\/code> อ่านว่า “จากตาราง messages ขอข้อมูลทุกคอลัมน์” เครื่องหมาย <code>*<\/code> แปลว่าทุกคอลัมน์", "<code>await<\/code> แปลว่า “รอให้ฐานข้อมูลตอบกลับก่อน” เพราะข้อมูลต้องเดินทางผ่านอินเทอร์เน็ต ใช้ได้เฉพาะในฟังก์ชันที่มีคำว่า <code>async<\/code> นำหน้า", "คำตอบที่ได้มี 2 อย่าง <code>data<\/code> คือข้อมูล (เป็นอาร์เรย์ 1 ช่องต่อ 1 แถว) และ <code>error<\/code> คือข้อผิดพลาด ถ้าสำเร็จ error จะเป็น <code>null<\/code>"], "mine": ["เปลี่ยนชื่อกระดานใน <code>&lt;h1&gt;<\/code> และ <code>&lt;title&gt;<\/code> เป็นชื่อห้องหรือชมรมของคุณ<pre class=\"ctxcode\"><code><span class=\"chg\">  &lt;h1&gt;กระดานข้อความ ม.4/1&lt;/h1&gt;<\/span><\/code><\/pre>", "แสดงข้อความแรกในตาราง ด้วย <code>data[0]<\/code> (แถวแรก) ต่อจากบรรทัด <code>console.log(data);<\/code><pre class=\"ctxcode\"><code><span class=\"ctx\">        console.log(data);<\/span><span class=\"add\">        const first = data[0];<\/span><span class=\"add\">        info.textContent = info.textContent + &quot; ข้อความแรกคือ &quot; + first.content + &quot; จาก &quot; + first.name;<\/span><\/code><\/pre>"], "see": "หน้าผลลัพธ์บอกว่าเชื่อมต่อสำเร็จ มีกี่ข้อความ และข้อความแรกคืออะไร จากใคร ส่วนคอนโซลแสดงข้อมูลทั้งตาราง", "trouble": ["หน้าผลลัพธ์บอกว่า “ยังไม่ได้ใส่ข้อมูลเชื่อมต่อ” → ยังมีข้อความ “วาง ... ที่นี่” เหลืออยู่ ให้วางค่าจริงแทน", "ขึ้นว่า <code>Invalid supabaseUrl<\/code> → URL ไม่ครบหรือมีช่องว่าง ต้องเป็นแบบ <code>\"https://abcd1234.supabase.co\"<\/code>", "ขึ้นว่า <code>Invalid API key<\/code> → คัดลอก key ไม่ครบ ลองกดปุ่มคัดลอกในหน้า Connect แล้ววางใหม่", "ขึ้นว่า <code>permission denied for table messages<\/code> → ยังไม่ได้วางชุดคำสั่งเปิดสิทธิ์ 6 บรรทัด หรือวางไม่ครบ กลับไปทำหัวข้อ “เตรียม Supabase” ในแท็บเนื้อหา", "เชื่อมต่อสำเร็จแต่มี 0 ข้อความ แล้ว <code>data[0]<\/code> ผิดพลาด → ตารางยังว่าง ไปที่ Table Editor กด Insert row เพิ่มข้อความ 1 แถว ถ้าในตารางมีข้อความแล้วแต่ยังได้ 0 แสดงว่ายังไม่ได้วางชุดคำสั่งเปิดสิทธิ์ (บรรทัด create policy)", "key ขึ้นต้นด้วย <code>sb_secret_<\/code> → <b>ห้ามใช้<\/b> key นี้ในหน้าเว็บ เปลี่ยนเป็น Publishable key"], "more": "เปิด Table Editor ใน Supabase แล้วเพิ่มแถวใหม่ด้วยมือ (Insert → Insert row) จากนั้นกด <b>รันใหม่ ↻<\/b> จำนวนข้อความในหน้าเว็บเปลี่ยนตามไหม"}, {"short": "อ่าน", "title": "อ่านข้อความทั้งหมดมาแสดงบนกระดาน (Read)", "goal": "อ่านทุกแถวจากตาราง เรียงให้ข้อความใหม่อยู่บนสุด แล้วสร้างรายการ <code>&lt;li&gt;<\/code> ทีละข้อความด้วยการทำซ้ำ", "run": ["ดูหน้าผลลัพธ์ ข้อความในตารางแสดงเป็นกระดาษโน้ตสีเหลือง ข้อความใหม่สุดอยู่บนสุด", "ไปที่ Supabase → <b>Table Editor<\/b> → ตาราง messages กด <b>Insert → Insert row<\/b> พิมพ์ name และ content แล้วกด <b>Save<\/b>", "กลับมากด <b>รันใหม่ ↻<\/b> ข้อความที่เพิ่มด้วยมือขึ้นบนกระดานด้วย"], "explain": ["<code>.order(\"created_at\", { ascending: false })<\/code> เรียงตามเวลาที่โพสต์ <code>ascending: false<\/code> คือเรียงจากมากไปน้อย ข้อความใหม่สุดจึงอยู่บน", "<code>list.innerHTML = \"\"<\/code> ล้างรายการเดิมก่อน ไม่อย่างนั้นเมื่อโหลดซ้ำ ข้อความจะซ้ำกัน", "<code>for (const msg of data)<\/code> ทำซ้ำทีละแถว รอบแรก <code>msg<\/code> คือแถวแรก รอบต่อไปคือแถวถัดไป จนครบทุกแถว", "<code>msg.name<\/code> และ <code>msg.content<\/code> อ่านค่าในคอลัมน์ของแถวนั้น ชื่อหลังจุดต้องตรงกับชื่อคอลัมน์ในตาราง", "<code>document.createElement(\"li\")<\/code> สร้างแท็กใหม่ ใส่ข้อความด้วย <code>textContent<\/code> แล้วนำไปต่อท้ายรายการด้วย <code>appendChild<\/code>", "ใช้ <code>textContent<\/code> กับข้อความที่คนอื่นพิมพ์เสมอ ถ้ามีคนพิมพ์โค้ด HTML มา ก็จะแสดงเป็นตัวหนังสือธรรมดา ไม่ทำงาน"], "mine": ["แสดงวันเวลาที่โพสต์ คอลัมน์ <code>created_at<\/code> เก็บวันเวลาไว้ เปลี่ยนเป็นแบบไทยด้วย <code>toLocaleString(\"th-TH\")<\/code><pre class=\"ctxcode\"><code><span class=\"ctx\">        const li = document.createElement(&quot;li&quot;);<\/span><span class=\"add\">        const time = new Date(msg.created_at).toLocaleString(&quot;th-TH&quot;);<\/span><span class=\"chg\">        li.textContent = msg.name + &quot;: &quot; + msg.content + &quot; (&quot; + time + &quot;)&quot;;<\/span><\/code><\/pre>", "แสดงแค่ 5 ข้อความล่าสุด ด้วย <code>.limit(5)<\/code> (ย้ายเครื่องหมาย ; ไปไว้หลังคำสั่งสุดท้าย)<pre class=\"ctxcode\"><code><span class=\"ctx\">        .select(&quot;*&quot;)<\/span><span class=\"chg\">        .order(&quot;created_at&quot;, { ascending: false })<\/span><span class=\"add\">        .limit(5);<\/span><\/code><\/pre>"], "see": "กระดานแสดงไม่เกิน 5 ข้อความ ข้อความใหม่สุดอยู่บน และทุกข้อความมีวันเวลาที่โพสต์ต่อท้าย", "trouble": ["หน้าเว็บบอกว่า “มีทั้งหมด 0 ข้อความ” → ตารางยังไม่มีข้อมูล เพิ่มแถวใน Table Editor ก่อน", "ขึ้นคำว่า undefined แทนชื่อ → ชื่อหลังจุดไม่ตรงกับคอลัมน์ เช่น <code>msg.Name<\/code> ต้องเป็น <code>msg.name<\/code>", "วันเวลาขึ้นว่า Invalid Date → พิมพ์ <code>msg.created_at<\/code> ผิด", "ใส่ <code>.limit(5)<\/code> แล้วผิดพลาด → บรรทัด <code>.order(...)<\/code> ต้องไม่มี ; ปิดท้าย ใส่ ; ไว้หลังคำสั่งสุดท้ายเท่านั้น"], "more": "ลองเปลี่ยน <code>ascending: false<\/code> เป็น <code>true<\/code> แล้วดูว่าลำดับเปลี่ยนอย่างไร หรือเพิ่ม <code>.eq(\"name\", \"ครู\")<\/code> ต่อจาก <code>.select(\"*\")<\/code> ให้แสดงเฉพาะข้อความของครู"}, {"short": "เพิ่ม", "title": "โพสต์ข้อความใหม่ลงฐานข้อมูล (Create)", "goal": "รับชื่อและข้อความจากช่องกรอก ตรวจว่ากรอกครบ แล้วเพิ่มแถวใหม่ด้วย <code>.insert()<\/code> จากนั้นโหลดรายการใหม่", "run": ["ในหน้าผลลัพธ์ กรอกชื่อเล่นและข้อความ แล้วกด <b>โพสต์<\/b> ข้อความใหม่ขึ้นบนสุดของกระดาน", "ลองกดโพสต์โดยไม่กรอกชื่อ ต้องขึ้นว่า “กรอกชื่อและข้อความให้ครบก่อนนะ” และไม่มีอะไรถูกบันทึก", "เปิด Table Editor ใน Supabase จะเห็นแถวใหม่ที่เพิ่งโพสต์ มี id และ created_at ที่ระบบใส่ให้เอง", "กด <b>รันใหม่ ↻<\/b> ข้อความยังอยู่ เพราะเก็บไว้ในฐานข้อมูล ไม่ได้เก็บในเบราว์เซอร์"], "explain": ["<code>.insert({ name: name, content: content })<\/code> เพิ่ม 1 แถว ในวงเล็บปีกกาเขียนแบบ “ชื่อคอลัมน์: ค่า” ชื่อด้านซ้ายต้องตรงกับคอลัมน์ในตาราง", "ไม่ต้องส่ง <code>id<\/code> <code>created_at<\/code> และ <code>likes<\/code> เพราะตอนสร้างตารางตั้งค่าเริ่มต้นไว้แล้ว ระบบใส่ให้เอง", "<code>.trim()<\/code> ตัดช่องว่างหัวท้าย และ <code>if (name === \"\" || content === \"\")<\/code> ตรวจก่อนส่ง เหมือนแลปที่ 3 ข้อมูลที่ไม่ครบจะไม่ถูกบันทึก", "ฟังก์ชันที่ทำงานเมื่อกดปุ่มมีคำว่า <code>async<\/code> นำหน้า เพราะข้างในใช้ <code>await<\/code>", "บันทึกสำเร็จแล้วเรียก <code>loadMessages()<\/code> อีกครั้ง เพื่อดึงรายการล่าสุดมาแสดง"], "mine": ["เพิ่มคอลัมน์ใหม่: ใน Supabase → Table Editor → ตาราง messages กด <b>Insert → Insert column<\/b> ตั้งชื่อ <code>emoji<\/code> ชนิด <code>text<\/code> ช่อง Default Value ใส่ 💬 แล้วกด <b>Save<\/b> (แถวเดิมจะได้ 💬)", "เพิ่มรายการเลือกอีโมจิไว้ก่อนปุ่มโพสต์<pre class=\"ctxcode\"><code><span class=\"ctx\">    &lt;input id=&quot;contentInput&quot; type=&quot;text&quot; placeholder=&quot;อยากบอกอะไรเพื่อน ๆ&quot; maxlength=&quot;200&quot;&gt;<\/span><span class=\"add\">    &lt;select id=&quot;emojiInput&quot;&gt;<\/span><span class=\"add\">      &lt;option&gt;😀&lt;/option&gt;<\/span><span class=\"add\">      &lt;option&gt;🎉&lt;/option&gt;<\/span><span class=\"add\">      &lt;option&gt;📚&lt;/option&gt;<\/span><span class=\"add\">      &lt;option&gt;⚽&lt;/option&gt;<\/span><span class=\"add\">    &lt;/select&gt;<\/span><span class=\"ctx\">    &lt;button id=&quot;postBtn&quot;&gt;โพสต์&lt;/button&gt;<\/span><\/code><\/pre>", "หารายการเลือก แล้วส่งค่าไปกับ insert ด้วย<pre class=\"ctxcode\"><code><span class=\"ctx\">    const contentInput = document.querySelector(&quot;#contentInput&quot;);<\/span><span class=\"add\">    const emojiInput = document.querySelector(&quot;#emojiInput&quot;);<\/span><span class=\"gap\">    ...<\/span><span class=\"chg\">        .insert({ name: name, content: content, emoji: emojiInput.value });<\/span><\/code><\/pre>", "แสดงอีโมจินำหน้าชื่อ<pre class=\"ctxcode\"><code><span class=\"chg\">        li.textContent = msg.emoji + &quot; &quot; + msg.name + &quot;: &quot; + msg.content;<\/span><\/code><\/pre>"], "see": "เลือกอีโมจิแล้วโพสต์ ข้อความใหม่มีอีโมจิที่เลือกนำหน้า ข้อความเก่ามี 💬 และใน Table Editor มีคอลัมน์ emoji เพิ่มขึ้น", "trouble": ["โพสต์แล้วขึ้นว่า <code>Could not find the 'emoji' column<\/code> → ยังไม่ได้เพิ่มคอลัมน์ใน Table Editor หรือพิมพ์ชื่อไม่ตรง", "ข้อความเก่าขึ้นคำว่า null → ตอนเพิ่มคอลัมน์ไม่ได้ใส่ Default Value ใช้ <code>(msg.emoji || \"💬\")<\/code> แทน <code>msg.emoji<\/code> ได้", "กดโพสต์แล้วไม่มีอะไรเกิดขึ้น → ดูแถบสีส้มและคอนโซล ถ้าเป็น <code>Cannot read properties of null<\/code> แปลว่า id ใน querySelector ไม่ตรงกับ HTML", "ขึ้นว่า <code>null value in column \"name\"<\/code> → ชื่อคอลัมน์ใน insert ผิด เช่น <code>Name:<\/code> ต้องเป็น <code>name:<\/code>"], "more": "เพิ่มตัวนับตัวอักษร แสดงว่าพิมพ์ไปแล้วกี่ตัวจาก 200 ตัว โดยใช้เหตุการณ์ <code>\"input\"<\/code> กับ <code>contentInput.value.length<\/code> (เรียนแล้วในแลปที่ 3)"}, {"short": "แก้ไข", "title": "กดถูกใจ: แก้ไขข้อมูลในแถวเดิม (Update)", "goal": "เพิ่มปุ่ม ❤️ ให้ทุกข้อความ กดแล้วเพิ่มจำนวนถูกใจในคอลัมน์ <code>likes<\/code> ด้วย <code>.update()<\/code> เฉพาะแถวที่กด", "run": ["กดปุ่ม ❤️ ที่ข้อความใดก็ได้ ตัวเลขเพิ่มขึ้นทีละ 1", "เปิด Table Editor ดูคอลัมน์ likes ของแถวนั้น ตัวเลขเปลี่ยนตาม (กด Refresh ในหน้า Supabase)", "กด <b>รันใหม่ ↻<\/b> จำนวนถูกใจยังอยู่"], "explain": ["ในลูปสร้างปุ่มด้วย <code>document.createElement(\"button\")<\/code> แล้วสั่งให้รอคลิก ปุ่มของแต่ละข้อความจึงรู้ว่าตัวเองเป็นของ <code>msg<\/code> แถวไหน", "<code>.update({ likes: msg.likes + 1 })<\/code> บอกว่าจะเปลี่ยนคอลัมน์ไหน เป็นค่าอะไร", "<code>.eq(\"id\", msg.id)<\/code> อ่านว่า “เฉพาะแถวที่ id เท่ากับ msg.id” (eq ย่อมาจาก equal แปลว่าเท่ากับ) <b>ต้องมีเสมอ<\/b> ไม่อย่างนั้นจะเป็นการสั่งแก้ทุกแถว", "<code>id<\/code> เป็นเลขประจำแถวที่ไม่ซ้ำกัน จึงใช้ระบุแถวได้แน่นอน แม้มีข้อความเหมือนกัน 2 แถว"], "mine": ["สร้างปุ่ม ✏️ แก้ไข ต่อจากปุ่มถูกใจ (อยู่ในลูป)<pre class=\"ctxcode\"><code><span class=\"ctx\">        li.appendChild(likeBtn);<\/span><span class=\"add\"><\/span><span class=\"add\">        const editBtn = document.createElement(&quot;button&quot;);<\/span><span class=\"add\">        editBtn.textContent = &quot;✏️ แก้ไข&quot;;<\/span><span class=\"add\">        editBtn.addEventListener(&quot;click&quot;, function () {<\/span><span class=\"add\">          editMessage(msg.id);<\/span><span class=\"add\">        });<\/span><span class=\"add\">        li.appendChild(editBtn);<\/span><\/code><\/pre>", "เขียนฟังก์ชัน <code>editMessage<\/code> ไว้ใต้ฟังก์ชัน <code>likeMessage<\/code> ให้เปลี่ยน content เป็นข้อความในช่องกรอก<pre class=\"ctxcode\"><code><span class=\"add\">    async function editMessage(id) {<\/span><span class=\"add\">      const newText = contentInput.value.trim();<\/span><span class=\"add\">      if (newText === &quot;&quot;) {<\/span><span class=\"add\">        info.textContent = &quot;พิมพ์ข้อความใหม่ในช่องข้อความก่อน แล้วกดแก้ไข&quot;;<\/span><span class=\"add\">        return;<\/span><span class=\"add\">      }<\/span><span class=\"add\">      const { error } = await db<\/span><span class=\"add\">        .from(&quot;messages&quot;)<\/span><span class=\"add\">        .update({ content: newText })<\/span><span class=\"add\">        .eq(&quot;id&quot;, id);<\/span><span class=\"add\">      if (error) {<\/span><span class=\"add\">        info.textContent = &quot;แก้ไขไม่สำเร็จ: &quot; + error.message;<\/span><span class=\"add\">        return;<\/span><span class=\"add\">      }<\/span><span class=\"add\">      contentInput.value = &quot;&quot;;<\/span><span class=\"add\">      loadMessages();<\/span><span class=\"add\">    }<\/span><\/code><\/pre>"], "see": "พิมพ์ข้อความใหม่ในช่องข้อความ แล้วกด ✏️ แก้ไข ที่ข้อความใดก็ได้ ข้อความนั้นเปลี่ยนเป็นข้อความใหม่ ข้อความอื่นไม่เปลี่ยน", "trouble": ["กดแล้วทุกข้อความเปลี่ยนหมด หรือขึ้นว่า <code>requires a WHERE clause<\/code> → ลืม <code>.eq(\"id\", ...)<\/code>", "กดแก้ไขแล้วขึ้นว่า “พิมพ์ข้อความใหม่...” → ต้องพิมพ์ในช่องข้อความก่อน แล้วค่อยกดแก้ไข", "ปุ่มไม่ขึ้น → ลืม <code>li.appendChild(editBtn)<\/code>", "ขึ้นว่า <code>editMessage is not defined<\/code> → ชื่อฟังก์ชันที่เรียกกับที่สร้างไม่ตรงกัน ตัวพิมพ์เล็กและใหญ่ต้องตรงกัน"], "more": "ทำปุ่ม 👎 ลดจำนวนถูกใจ แต่ห้ามติดลบ (ใช้ if ตรวจว่า <code>msg.likes &gt; 0<\/code> ก่อน update)"}, {"short": "ลบ", "title": "ลบข้อความ: ครบ CRUD ทั้ง 4 คำสั่ง (Delete)", "goal": "เพิ่มปุ่ม 🗑️ ลบ ให้ทุกข้อความ กดแล้วลบแถวนั้นออกจากตารางด้วย <code>.delete()<\/code> ตอนนี้กระดานทำได้ครบทั้ง เพิ่ม อ่าน แก้ไข ลบ", "run": ["โพสต์ข้อความทดลอง 1 ข้อความ แล้วกด 🗑️ ลบ ที่ข้อความนั้น ข้อความหายไปจากกระดาน", "เปิด Table Editor แถวนั้นหายไปด้วย", "สังเกตว่ากดครั้งเดียวก็ลบทันที ถ้ากดพลาดจะเอาคืนไม่ได้ โจทย์ด้านล่างจะแก้เรื่องนี้"], "explain": ["<code>.delete().eq(\"id\", id)<\/code> อ่านว่า “ลบแถวที่ id เท่ากับ id นี้” เหมือน update คือต้องมี <code>.eq<\/code> เสมอ", "ลบแล้วเรียก <code>loadMessages()<\/code> โหลดรายการใหม่ ข้อความที่ลบจึงหายไปจากหน้าเว็บ", "ตอนนี้ใครเปิดกระดานก็ลบข้อความของคนอื่นได้ เพราะยังไม่มีระบบล็อกอิน แลปที่ 5 จะทำให้แก้และลบได้เฉพาะข้อความของตัวเอง", "CRUD คือ Create (insert) · Read (select) · Update (update) · Delete (delete) แอปเกือบทุกแอปใช้ 4 คำสั่งนี้"], "mine": ["กดลบ 2 ครั้งเพื่อยืนยัน: ครั้งแรกเปลี่ยนข้อความบนปุ่ม ครั้งที่ 2 จึงลบจริง<pre class=\"ctxcode\"><code><span class=\"ctx\">        delBtn.addEventListener(&quot;click&quot;, function () {<\/span><span class=\"add\">          if (delBtn.textContent === &quot;🗑️ ลบ&quot;) {<\/span><span class=\"add\">            delBtn.textContent = &quot;แน่ใจไหม? กดอีกครั้ง&quot;;<\/span><span class=\"add\">          } else {<\/span><span class=\"chg\">            deleteMessage(msg.id);<\/span><span class=\"add\">          }<\/span><span class=\"ctx\">        });<\/span><\/code><\/pre>", "บอกผู้ใช้เมื่อยังไม่มีข้อความ ต่อจากบรรทัด <code>info.textContent = \"มีทั้งหมด \" ...<\/code><pre class=\"ctxcode\"><code><span class=\"ctx\">      info.textContent = &quot;มีทั้งหมด &quot; + data.length + &quot; ข้อความ&quot;;<\/span><span class=\"add\">      if (data.length === 0) {<\/span><span class=\"add\">        info.textContent = &quot;ยังไม่มีข้อความ มาเป็นคนแรกที่โพสต์กัน!&quot;;<\/span><span class=\"add\">      }<\/span><\/code><\/pre>"], "see": "กดลบครั้งแรก ปุ่มเปลี่ยนเป็น “แน่ใจไหม? กดอีกครั้ง” กดอีกครั้งข้อความจึงหาย และถ้าลบจนหมด หน้าเว็บบอกว่ายังไม่มีข้อความ", "trouble": ["กดลบแล้วปุ่มเปลี่ยนข้อความอย่างเดียว ไม่ลบสักที → ข้อความใน if ต้องตรงกับข้อความบนปุ่มทุกตัวอักษร รวมทั้งอีโมจิและเว้นวรรค", "ลบแล้วข้อความยังอยู่จนกดรันใหม่ → ลืมเรียก <code>loadMessages()<\/code> หลังลบ", "ใช้ <code>confirm()<\/code> → ในหน้าแลปใช้ไม่ได้ ระบบจะถือว่ากด OK ให้ ใช้วิธีกด 2 ครั้งแทน"], "more": "รวมทุกอย่างไว้ในกระดานเดียว: อีโมจิ วันเวลา ปุ่มถูกใจ แก้ไข และลบ แล้วกด “คัดลอกโค้ด” ไปส่งขึ้น GitHub Pages ตามงานที่มอบหมาย"}];
+const URL_PH = "วาง Project URL ที่นี่", KEY_PH = "วาง Publishable key ที่นี่";
+
+/* ---------- ตัวช่วยตรวจโค้ด ---------- */
+function stripComments(js){ return js.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:\\])\/\/.*$/gm,'$1'); }
+function make(code){
+  const doc=new DOMParser().parseFromString(code,'text/html');
+  const js=stripComments([...doc.querySelectorAll('script:not([src])')].map(s=>s.textContent).join('\n'));
+  return {code, doc, js, count:re=>(js.match(re)||[]).length, q:s=>doc.querySelector(s), qa:s=>[...doc.querySelectorAll(s)]};
+}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const txt=el=>el?el.textContent.trim():'';
+const H={
+  calls:(c,n)=>c.count(new RegExp('(^|[^\\w$.])'+reEsc(n)+'\\s*\\(','g'))-1,
+  url:c=>{const m=c.js.match(/SUPABASE_URL\s*=\s*["']([^"']*)["']/); return m?m[1].trim():'';},
+  key:c=>{const m=c.js.match(/SUPABASE_KEY\s*=\s*["']([^"']*)["']/); return m?m[1].trim():'';},
+  urlOk:c=>/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(H.url(c)),
+  keyKind:k=>{
+    if(/^sb_secret_/.test(k)) return 'secret';
+    if(/^sb_publishable_[\w-]{8,}$/.test(k)) return 'publishable';
+    if(/^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(k)){ try{ const p=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); return p.role==='service_role'?'secret':'publishable'; }catch(e){ return 'bad'; } }
+    return 'bad';
+  },
+  insertKeys:c=>{const m=c.js.match(/\.insert\s*\(\s*\{([^}]*)\}/); return m?[...m[1].matchAll(/([A-Za-z_]\w*)\s*:/g)].map(x=>x[1]):[];},
+};
+
+/* ---------- ข้อตรวจของแต่ละขั้น: [กลุ่ม, ข้อความ, ฟังก์ชันตรวจ(c, r)] ex = ตัวอย่างทำงาน, mine = เปลี่ยนเป็นของตัวเอง ---------- */
+const CHECKS=[
+ [
+  ['ex','โหลด supabase-js ด้วย <code>&lt;script src="...supabase-js@2"&gt;</code>',c=>c.qa('script[src*="supabase-js"]').length>=1],
+  ['ex','สร้างตัวเชื่อมต่อด้วย <code>supabase.createClient(...)</code>',c=>/\bcreateClient\s*\(/.test(c.js)],
+  ['ex','วาง Project URL ของคุณ (<code>https://....supabase.co</code>)',c=>H.urlOk(c)],
+  ['ex','วาง Publishable key ของคุณ (ห้ามใช้ Secret key)',c=>H.keyKind(H.key(c))==='publishable'&&!/sb_secret_/.test(c.code)],
+  ['ex','อ่านข้อมูลจากตาราง messages สำเร็จ (ดูกล่อง “ฐานข้อมูล”)',(c,r)=>r.read],
+  ['mine','เปลี่ยนชื่อกระดานใน <code>&lt;h1&gt;</code> เป็นชื่อห้องหรือชมรมของคุณ',c=>txt(c.q('h1'))!==''&&txt(c.q('h1'))!=='กระดานข้อความห้องเรา'],
+  ['mine','แสดงข้อความแรกด้วย <code>data[0]</code>',c=>/\bdata\s*\[\s*0\s*\]/.test(c.js)],
+ ],
+ [
+  ['ex','อ่านด้วย <code>.select("*")</code> และเรียงด้วย <code>.order("created_at", ...)</code>',c=>/\.select\s*\(/.test(c.js)&&/\.order\s*\(\s*["']created_at["']/.test(c.js)],
+  ['ex','ทำซ้ำทีละแถวด้วย <code>for (const msg of data)</code>',c=>/for\s*\(\s*(const|let|var)\s+\w+\s+of\s+/.test(c.js)||/\.forEach\s*\(/.test(c.js)],
+  ['ex','สร้างรายการด้วย <code>createElement</code> และ <code>appendChild</code>',c=>/createElement\s*\(/.test(c.js)&&/\.(appendChild|append)\s*\(/.test(c.js)],
+  ['ex','อ่านข้อมูลสำเร็จ และได้อย่างน้อย 1 แถว',(c,r)=>r.read&&r.rows>=1],
+  ['mine','แสดงวันเวลาที่โพสต์จาก <code>msg.created_at</code>',c=>/\.created_at\b/.test(c.js)],
+  ['mine','แสดงแค่ไม่กี่ข้อความล่าสุดด้วย <code>.limit(...)</code>',c=>/\.limit\s*\(\s*\d+\s*\)/.test(c.js)],
+ ],
+ [
+  ['ex','ตัดช่องว่างด้วย <code>.trim()</code> และตรวจว่ากรอกครบก่อนโพสต์',c=>/\.trim\s*\(\s*\)/.test(c.js)&&/\bif\s*\(/.test(c.js)],
+  ['ex','เพิ่มข้อมูลด้วย <code>.insert({ ... })</code>',c=>/\.insert\s*\(\s*\{/.test(c.js)],
+  ['ex','โพสต์แล้วโหลดรายการใหม่ (เรียก <code>loadMessages()</code> อีกครั้ง)',c=>H.calls(c,'loadMessages')>=2],
+  ['ex','ลองโพสต์ในหน้าผลลัพธ์ แล้วเพิ่มข้อมูลสำเร็จ',(c,r)=>r.insert],
+  ['mine','มีรายการเลือก <code>&lt;select&gt;</code> ให้เลือกอีโมจิ',c=>c.qa('select option').length>=2],
+  ['mine','ส่งค่าคอลัมน์ใหม่ไปกับ insert (อย่างน้อย 3 คอลัมน์)',c=>H.insertKeys(c).length>=3],
+  ['mine','แสดงค่าคอลัมน์ใหม่ในรายการ (เช่น <code>msg.emoji</code>)',c=>H.insertKeys(c).filter(k=>k!=='name'&&k!=='content').some(k=>new RegExp('\\b(?!'+k+'Input)\\w+\\.'+k+'\\b').test(c.js))],
+ ],
+ [
+  ['ex','แก้ไขข้อมูลด้วย <code>.update({ likes: ... })</code>',c=>/\.update\s*\(\s*\{\s*likes\s*:/.test(c.js)],
+  ['ex','เลือกแถวที่จะแก้ด้วย <code>.eq("id", ...)</code>',c=>/\.update\s*\([^;]*?\)\s*\.eq\s*\(\s*["']id["']/.test(c.js)],
+  ['ex','สร้างปุ่มในแต่ละรายการด้วย <code>createElement("button")</code>',c=>/createElement\s*\(\s*["']button["']/.test(c.js)],
+  ['ex','กด ❤️ ในหน้าผลลัพธ์ แล้วแก้ไขข้อมูลสำเร็จ',(c,r)=>r.update],
+  ['mine','มีปุ่มแก้ไขข้อความ (<code>.update</code> อย่างน้อย 2 ที่)',c=>c.count(/\.update\s*\(/g)>=2],
+  ['mine','แก้คอลัมน์ content ด้วย <code>.update({ content: ... })</code>',c=>/\.update\s*\(\s*\{\s*content\s*:/.test(c.js)],
+ ],
+ [
+  ['ex','ลบข้อมูลด้วย <code>.delete()</code>',c=>/\.delete\s*\(\s*\)/.test(c.js)],
+  ['ex','ลบเฉพาะแถวที่เลือกด้วย <code>.eq("id", ...)</code>',c=>/\.delete\s*\(\s*\)\s*\.eq\s*\(\s*["']id["']/.test(c.js)],
+  ['ex','กด 🗑️ ลบ ในหน้าผลลัพธ์ แล้วลบข้อมูลสำเร็จ',(c,r)=>r.delete],
+  ['mine','ต้องกดลบ 2 ครั้งเพื่อยืนยัน (ตรวจข้อความบนปุ่มด้วย if)',c=>/if\s*\([^)]*\.textContent\s*[!=]==/.test(c.js)],
+  ['mine','บอกผู้ใช้เมื่อยังไม่มีข้อความ (<code>data.length === 0</code>)',c=>/data\.length\s*===\s*0/.test(c.js)],
+ ],
+];
+const steps=TEXT.map((t,i)=>Object.assign({start:STARTS[i],sol:SOLS[i],checks:CHECKS[i]},t));
+
+/* ---------- state ---------- */
+const KEY='lab4-db-v1';
+let state={step:0, codes:{}, done:[], conn:{url:'',key:''}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s.codes==='object'){state=Object.assign(state,s); if(!state.conn||typeof state.conn!=='object') state.conn={url:'',key:''};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+/* ใส่ URL และ key ที่นักเรียนเคยวางไว้ ลงในโค้ดตั้งต้นของขั้นอื่นให้อัตโนมัติ */
+function fill(code){
+  if(state.conn.url) code=code.split(URL_PH).join(state.conn.url);
+  if(state.conn.key) code=code.split(KEY_PH).join(state.conn.key);
+  return code;
+}
+function remember(code){
+  const c=make(code), u=H.url(c), k=H.key(c);
+  let ch=false;
+  if(H.urlOk(c) && u!==state.conn.url){ state.conn.url=u; ch=true; }
+  if(H.keyKind(k)==='publishable' && k!==state.conn.key){ state.conn.key=k; ch=true; }
+  return ch;
+}
+const codeOf=i=>typeof state.codes[i]==='string'?state.codes[i]:fill(steps[i].start);
+let rt={read:false, insert:false, update:false, delete:false, rows:0};
+
+const $=id=>document.getElementById(id);
+
+/* harness ใส่ในหน้าผลลัพธ์: ส่ง console.log ข้อผิดพลาด และคำขอที่ส่งไปฐานข้อมูล กลับมาที่หน้าแลป (อยู่บรรทัดเดียวเพื่อให้เลขบรรทัดตรงกับตัวแก้ไข) */
+const HARNESS="<script>(function(){function S(o){o.lab=4;try{parent.postMessage(o,\"*\")}catch(e){}}var D={};function K(){return Object.keys(D)}var st={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(D,k)?D[k]:null},setItem:function(k,v){D[String(k)]=String(v)},removeItem:function(k){delete D[String(k)]},clear:function(){D={}},key:function(i){var a=K();return a[i]===undefined?null:a[i]}};Object.defineProperty(st,\"length\",{get:function(){return K().length}});try{Object.defineProperty(window,\"localStorage\",{value:st,configurable:true})}catch(e){}try{Object.defineProperty(navigator,\"locks\",{value:undefined,configurable:true})}catch(e){}function F(a){if(typeof a===\"string\")return a;if(a===undefined)return\"undefined\";try{return JSON.stringify(a)}catch(e){return String(a)}}[\"log\",\"info\",\"warn\",\"error\"].forEach(function(k){var o=console[k];console[k]=function(){S({log:[].slice.call(arguments).map(F).join(\" \"),kind:k});try{o.apply(console,arguments)}catch(e){}}});window.onerror=function(m,s,l){S({err:String(m),line:l})};window.addEventListener(\"unhandledrejection\",function(e){var r=e.reason,m=r&&r.message?r.message:String(r),l=0,x=r&&r.stack&&String(r.stack).match(/srcdoc:(\\d+):/);if(x)l=+x[1];S({err:m,line:l})});window.alert=function(m){S({log:\"alert(): \"+F(m)+\"  ← ในแลปนี้ให้แสดงข้อความด้วย textContent แทน\",kind:\"warn\"})};window.prompt=function(){S({log:\"prompt() ใช้ไม่ได้ในแลปนี้ ให้ใช้ <input> แทน\",kind:\"warn\"});return null};window.confirm=function(m){S({log:\"confirm(): \"+F(m)+\"  ← หน้าแลปเปิดกล่องยืนยันไม่ได้ จึงถือว่ากด OK ให้\",kind:\"warn\"});return true};var of=window.fetch;if(of){window.fetch=function(u,o){var url=typeof u===\"string\"?u:(u&&u.url)||String(u);var m=String((o&&o.method)||(u&&u.method)||\"GET\").toUpperCase();var p=of.apply(this,arguments);if(url.indexOf(\"/rest/v1/\")<0)return p;var t=decodeURIComponent((url.split(\"/rest/v1/\")[1]||\"\").split(\"?\")[0]);return p.then(function(r){r.clone().text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}var ob=j&&!Array.isArray(j)?j:{};S({db:1,method:m,table:t,status:r.status,ok:r.ok,rows:Array.isArray(j)?j.length:-1,msg:ob.message?String(ob.message):\"\",code:ob.code?String(ob.code):\"\"})},function(){});return r},function(e){S({db:1,method:m,table:t,net:String(e&&e.message||e)});throw e})}}})();<\/script>";
+function withHarness(code){
+  const m=code.match(/<head[^>]*>/i);
+  if(m){const i=m.index+m[0].length; return code.slice(0,i)+HARNESS+code.slice(i);}
+  return HARNESS+code;
+}
+function lineOf(code,s){ const i=code.indexOf(s); return i<0?0:code.slice(0,i).split('\n').length; }
+function noticePage(code){
+  const a=code.includes(URL_PH), b=code.includes(KEY_PH);
+  const li=(t,s)=>'<li>'+t+' (บรรทัดที่ '+lineOf(code,s)+')</li>';
+  return '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><style>body{font-family:"Prompt","Leelawadee UI",Tahoma,sans-serif;max-width:520px;margin:28px auto;padding:0 18px;color:#1D1B33;line-height:1.6}h2{color:#1800AD;font-size:19px;margin:0 0 6px}.box{background:#FFF6C7;border-radius:12px;padding:14px 18px}code{background:#EEF2FB;padding:1px 5px;border-radius:5px}</style></head><body><div class="box"><h2>ยังไม่ได้ใส่ข้อมูลเชื่อมต่อ</h2><p>หน้าเว็บนี้ต้องรู้ว่าจะเชื่อมต่อกับฐานข้อมูลของใคร ให้วางค่าจริงแทนข้อความเหล่านี้ในโค้ด</p><ul>'+
+    (a?li('<code>วาง Project URL ที่นี่</code>',URL_PH):'')+(b?li('<code>วาง Publishable key ที่นี่</code>',KEY_PH):'')+
+    '</ul><p>หาได้ที่ Supabase → หน้าโปรเจกต์ → ปุ่ม <b>Connect</b> ด้านบน</p></div></body></html>';
+}
+
+/* ---------- editor ---------- */
+const cm=CodeMirror.fromTextArea($('code'),{
+  mode:'htmlmixed', lineNumbers:true, lineWrapping:true, tabSize:2, indentUnit:2,
+  autoCloseTags:true, autoCloseBrackets:true, matchTags:{bothTags:true},
+  extraKeys:{Tab:cm=>cm.execCommand(cm.somethingSelected()?'indentMore':'insertSoftTab')}
+});
+window.__labCM=cm;
+let loading=false, timer, checkTimer;
+cm.on('change',()=>{ if(loading) return; clearTimeout(timer); timer=setTimeout(()=>{state.codes[state.step]=cm.getValue(); remember(state.codes[state.step]); save(); render();},700);});
+function setCode(code){ loading=true; cm.setValue(code); loading=false; state.codes[state.step]=code; save(); render(); }
+
+/* ---------- คำแนะนำภาษาไทยสำหรับข้อผิดพลาดที่พบบ่อย ---------- */
+function jsHint(m){
+  if(/Invalid supabaseUrl|Invalid URL/i.test(m)) return 'Project URL ไม่ถูกต้อง ต้องเป็นแบบ "https://abcd1234.supabase.co" ไม่มีช่องว่าง';
+  if(/supabaseKey is required|supabase ?key/i.test(m)) return 'ยังไม่ได้ใส่ Publishable key';
+  if(/supabase is not defined/.test(m)) return 'โหลด supabase-js ไม่สำเร็จ ตรวจบรรทัด <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"> ใน <head> และอินเทอร์เน็ต';
+  if(/await is only valid/.test(m)) return 'ใช้ await ได้เฉพาะในฟังก์ชันที่มีคำว่า async นำหน้า';
+  if(/Cannot read properties of null/.test(m)) return 'หาแท็กไม่เจอ id ใน querySelector ไม่ตรงกับ id ใน HTML';
+  if(/Cannot read properties of undefined/.test(m)) return 'ค่านี้ยังไม่มี เช่น data[0] ตอนตารางว่าง หรือพิมพ์ชื่อตัวแปรผิด';
+  if(/is not a function/.test(m)) return 'พิมพ์ชื่อคำสั่งผิด เช่น .eqq ต้องเป็น .eq หรือ .Select ต้องเป็น .select (ตัวพิมพ์เล็ก)';
+  if(/is not defined/.test(m)) return 'ไม่รู้จักชื่อนี้ พิมพ์ชื่อตัวแปรหรือฟังก์ชันผิด (ตัวพิมพ์เล็กและใหญ่ต้องตรงกัน)';
+  if(/Unexpected token|missing \)|Unexpected end/.test(m)) return 'เครื่องหมายไม่ครบ ตรวจวงเล็บ ( ) { } และเครื่องหมายคำพูดให้เปิดและปิดครบคู่';
+  return '';
+}
+function dbHint(d){
+  const m=d.msg||'', code=d.code||'';
+  if(d.net) return 'ติดต่อ Supabase ไม่ได้ ตรวจ Project URL และอินเทอร์เน็ต ถ้าไม่ได้เข้า Supabase นานเกิน 1 สัปดาห์ โปรเจกต์อาจถูกพักไว้ ให้เข้าหน้าโปรเจกต์แล้วกด Restore';
+  if(d.status===401||/api key|JWT/i.test(m)) return 'Key ไม่ถูกต้อง คัดลอก Publishable key จากหน้า Connect ใหม่ (ขึ้นต้นด้วย sb_publishable_)';
+  if(code==='42501') return 'ตารางยังไม่เปิดสิทธิ์ให้หน้าเว็บ กลับไปวางชุดคำสั่งเปิดสิทธิ์ 6 บรรทัด ในหัวข้อ “เตรียม Supabase” ข้อ 4 แล้วกด Run';
+  if(code==='PGRST205'||code==='42P01'||/find the table|does not exist/i.test(m)&&/relation|table/i.test(m)) return 'ไม่พบตาราง ชื่อใน .from("...") ต้องตรงกับชื่อตารางใน Supabase คือ messages (ตัวพิมพ์เล็ก)';
+  if(code==='PGRST204'||code==='42703'||/column/i.test(m)&&/find|exist/i.test(m)) return 'ไม่พบคอลัมน์ ชื่อคอลัมน์ในโค้ดต้องตรงกับในตาราง ถ้าเป็นคอลัมน์ใหม่ต้องเพิ่มใน Table Editor ก่อน';
+  if(code==='23502') return 'มีคอลัมน์ที่ห้ามว่างแต่ไม่ได้ส่งค่าไป เช่น name หรือ content';
+  if(code==='21000'||/WHERE clause/i.test(m)) return 'ต้องบอกว่าจะแก้หรือลบแถวไหน ด้วย .eq("id", ...)';
+  if(code==='22P02') return 'ชนิดข้อมูลไม่ตรง เช่น ส่งข้อความไปเก็บในคอลัมน์ตัวเลข';
+  return '';
+}
+
+/* ---------- preview + console + กล่องฐานข้อมูล ---------- */
+const OPS={GET:['read','อ่าน (select)'],HEAD:['read','อ่าน (select)'],POST:['insert','เพิ่ม (insert)'],PATCH:['update','แก้ไข (update)'],DELETE:['delete','ลบ (delete)']};
+function conAdd(text,kind){
+  const body=$('conBody'); const e=body.querySelector('.con-empty'); if(e) e.remove();
+  const d=document.createElement('div'); d.className='con-line '+(kind||'log'); d.textContent=text; body.appendChild(d); body.scrollTop=body.scrollHeight;
+}
+function conClear(){ $('conBody').innerHTML='<div class="con-empty">ยังไม่มีข้อความ ใช้ console.log(...) เพื่อพิมพ์ค่าออกมาดูที่นี่</div>'; }
+function dbClear(){ $('dbBody').innerHTML='<div class="con-empty">ยังไม่มีคำขอ เมื่อโค้ดคุยกับฐานข้อมูล จะแสดงที่นี่ว่าสำเร็จหรือไม่</div>'; }
+function dbAdd(d){
+  const body=$('dbBody'); const e=body.querySelector('.con-empty'); if(e) e.remove();
+  const op=OPS[d.method]||[d.method,d.method];
+  const ok=!d.net&&d.ok;
+  const row=document.createElement('div'); row.className='db-row '+(ok?'ok':'bad');
+  const head=document.createElement('div');
+  head.textContent=(ok?'✓ ':'✕ ')+op[1]+' ตาราง '+(d.table||'?')+(ok?' สำเร็จ'+(op[0]==='read'&&d.rows>=0?' · ได้ '+d.rows+' แถว':''):' ไม่สำเร็จ: '+(d.net||d.msg||('รหัส '+d.status)));
+  row.appendChild(head);
+  if(!ok){ const h=dbHint(d); if(h){ const t=document.createElement('div'); t.className='db-hint'; t.textContent='→ '+h; row.appendChild(t);} }
+  body.appendChild(row); body.scrollTop=body.scrollHeight;
+}
+function render(){
+  $('err').hidden=true; conClear(); dbClear();
+  const code=codeOf(state.step);
+  if(/sb_secret_/.test(code)){ $('err').hidden=false; $('err').textContent='ห้ามใช้ Secret key (sb_secret_...) ในหน้าเว็บ ใครเปิดดูโค้ดก็นำไปใช้ได้ทุกอย่าง ให้เปลี่ยนเป็น Publishable key'; }
+  $('frame').srcdoc=(code.includes(URL_PH)||code.includes(KEY_PH))?noticePage(code):withHarness(code);
+  clearTimeout(checkTimer); checkTimer=setTimeout(runChecks,450);
+}
+window.addEventListener('message',e=>{
+  if(e.source!==$('frame').contentWindow) return;
+  const d=e.data; if(!d||d.lab!==4) return;
+  if(d.log!==undefined) conAdd(d.log,d.kind);
+  if(d.err){
+    const h=jsHint(d.err);
+    $('err').hidden=false; $('err').textContent='JavaScript ผิดพลาด'+(d.line?'ที่บรรทัด '+d.line:'')+': '+d.err+(h?'  → '+h:'');
+    conAdd((d.line?'บรรทัด '+d.line+': ':'')+d.err,'error');
+  }
+  if(d.db){
+    dbAdd(d);
+    const op=(OPS[d.method]||[''])[0];
+    if(!d.net&&d.ok&&op){ rt[op]=true; if(op==='read'&&d.rows>rt.rows) rt.rows=d.rows; }
+  }
+  clearTimeout(checkTimer); checkTimer=setTimeout(runChecks,120);
+});
+$('conClr').onclick=conClear;
+$('dbClr').onclick=dbClear;
+$('rerunBtn').onclick=()=>{ render(); toast('รันโค้ดใหม่แล้ว'); };
+
+/* ---------- UI ---------- */
+function toast(msg){const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(t._h); t._h=setTimeout(()=>t.hidden=true,2600);}
+const LEGEND='<p class="legend"><span class="sw add"></span>บรรทัดที่ต้องพิมพ์เพิ่ม <span class="sw chg"></span>บรรทัดที่ต้องแก้ <span class="sw ctx"></span>บรรทัดเดิม ใช้ดูตำแหน่ง</p>';
+
+function drawRail(){
+  $('rail').innerHTML=steps.map((s,i)=>{
+    const cls=['pill']; if(i===state.step) cls.push('cur'); else if(state.done.includes(i)) cls.push('done');
+    const mark=state.done.includes(i)&&i!==state.step?'✓':(i+1);
+    return `<button class="${cls.join(' ')}" data-i="${i}" type="button" aria-current="${i===state.step?'step':'false'}" title="ขั้นที่ ${i+1}: ${s.title}">${mark}<span class="lbl">${s.short}</span></button>`;
+  }).join('');
+}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('.pill'); if(b) go(+b.dataset.i);});
+
+function drawLesson(){
+  const s=steps[state.step];
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const sec=(h,items,ordered,cls)=>`<div class="ls ${cls||''}"><h3>${h}</h3>${items.some(x=>x.includes('ctxcode'))?LEGEND:''}${ordered?`<ol class="dsteps">${li(items)}</ol>`:`<ul>${li(items)}</ul>`}</div>`;
+  const body=sec('ลองรันตัวอย่าง',s.run,true)+sec('โค้ดนี้ทำอะไร',s.explain,false)+sec('ลองเปลี่ยนเป็นของตัวเอง',s.mine,true,'mine');
+  const big=$('lesson').classList.contains('big');
+  $('lesson').innerHTML=`<div class="lhead"><div class="kicker">ขั้นที่ ${state.step+1} จาก ${steps.length}</div><button class="btn ghost" id="bigBtn" type="button" aria-pressed="${big}">${big?'ย่อคำอธิบาย':'ขยายคำอธิบาย'}</button></div>
+    <h2>${s.title}</h2>
+    <div class="ls goal"><h3>เป้าหมาย</h3><p>${s.goal}</p></div>
+    ${s.w1?`<div class="w1">${s.w1}</div>`:''}
+    ${body}
+    <div class="ls see"><h3>ตรวจผลด้วยตา</h3><p>${s.see}</p></div>
+    <details class="ls hint"><summary>ถ้าไม่ได้ผล ลองตรวจตามนี้</summary><ul>${li(s.trouble)}</ul></details>
+    ${s.more?`<details class="ls hint"><summary>ท้าทายเพิ่ม</summary><p>${s.more}</p></details>`:''}`;
+  $('lesson').scrollTop=0;
+  $('bigBtn').onclick=()=>{ $('lesson').classList.toggle('big'); drawLesson(); cm.refresh(); };
+}
+
+function runChecks(){
+  const i=state.step, s=steps[i];
+  const c=make(codeOf(i));
+  const past=state.done.includes(i);
+  const r={read:rt.read||past, insert:rt.insert||past, update:rt.update||past, delete:rt.delete||past, rows:past?Math.max(rt.rows,1):rt.rows};
+  const res=s.checks.map(([g,label,fn])=>{let ok=false; try{ok=!!fn(c,r);}catch(e){} return {g,label,ok};});
+  const n=res.filter(x=>x.ok).length, all=n===res.length;
+  const exAll=res.filter(x=>x.g==='ex').every(x=>x.ok);
+  if(all && !state.done.includes(i)){ state.done.push(i); save(); drawRail(); }
+  const row=x=>`<li class="${x.ok?'pass':'fail'}"><span class="ico" aria-hidden="true">✓</span><span><span class="sr">${x.ok?'ผ่าน: ':'ยังไม่ผ่าน: '}</span>${x.label}</span></li>`;
+  const grp=(g,h)=>{const xs=res.filter(x=>x.g===g); return xs.length?`<h4 class="cg ${g}">${h}</h4><ul>${xs.map(row).join('')}</ul>`:'';};
+  const last=i===steps.length-1;
+  const nextBtn=last?`<button class="btn primary" id="assignBtn" type="button">ดูงานที่มอบหมาย</button>`:`<button class="btn primary" id="nextBtn" type="button">ไปขั้นที่ ${i+2}: ${steps[i+1].short}</button>`;
+  const next=all
+    ? `<span class="celebrate">${last?'ครบ CRUD แล้ว จบแลปที่ 4':'ผ่านครบทุกข้อ'}</span>${nextBtn}`
+    : exAll
+      ? `<span class="celebrate">ตัวอย่างทำงานแล้ว ไปต่อได้เลย</span>${nextBtn}<span style="color:var(--muted);font-size:13px;flex-basis:100%">ถ้ามีเวลา ลองทำโจทย์ “เปลี่ยนเป็นของตัวเอง” ให้ครบด้วย</span>`
+      : `<span style="color:var(--muted);font-size:13px">แก้โค้ดแล้วผลตรวจจะอัปเดตเอง ข้อที่ต้องกดปุ่ม ให้กดในหน้าผลลัพธ์</span>`;
+  $('checks').innerHTML=`<h3>ตรวจอัตโนมัติ <span class="score ${all?'ok':''}">${n}/${res.length}</span></h3>
+    ${grp('ex','ตัวอย่างทำงาน')+grp('mine','เปลี่ยนเป็นของตัวเอง')}
+    <div class="next">${next}</div>`;
+  const nb=$('nextBtn'); if(nb) nb.onclick=()=>go(i+1);
+  const ab=$('assignBtn'); if(ab) ab.onclick=()=>{ const t=document.querySelector('.wk-tab[data-tab="content"]'); if(t) t.click(); setTimeout(()=>{ const a=document.getElementById('assign'); if(a) a.scrollIntoView({block:'start'}); },120); };
+}
+
+let pending=null;
+function ask(msg,fn){ $('confirmMsg').textContent=msg; $('confirm').hidden=false; pending=fn; cm.refresh(); }
+$('confirmYes').onclick=()=>{ $('confirm').hidden=true; if(pending) pending(); pending=null; cm.refresh(); };
+$('confirmNo').onclick=()=>{ $('confirm').hidden=true; pending=null; cm.refresh(); };
+$('resetBtn').onclick=()=>ask('แทนที่โค้ดทั้งหมดด้วยโค้ดตัวอย่างตั้งต้นของขั้นนี้? (URL และ key ที่วางไว้จะใส่ให้เหมือนเดิม)',()=>setCode(fill(steps[state.step].start)));
+$('solBtn').onclick=()=>ask('แทนที่โค้ดทั้งหมดด้วยเฉลยของขั้นนี้? โค้ดที่คุณแก้ไว้จะถูกแทนที่',()=>setCode(fill(steps[state.step].sol)));
+
+function copyCode(){
+  const code=cm.getValue();
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.className='copyfb'; ta.value=code; ta.readOnly=true; $('checks').appendChild(ta); ta.focus(); ta.select(); toast('กด Ctrl+C (หรือ ⌘+C) เพื่อคัดลอก'); };
+  try{ navigator.clipboard.writeText(code).then(()=>toast('คัดลอกโค้ดแล้ว'),fallback); }catch(e){ fallback(); }
+}
+$('copyBtn').onclick=copyCode;
+
+function go(i){
+  if(i<0||i>=steps.length) return;
+  clearTimeout(timer);
+  if(!loading && cm.getValue()!==codeOf(state.step)){ state.codes[state.step]=cm.getValue(); remember(state.codes[state.step]); }
+  state.step=i; rt={read:false, insert:false, update:false, delete:false, rows:0}; save();
+  loading=true; cm.setValue(codeOf(i)); cm.clearHistory(); loading=false;
+  drawRail(); drawLesson(); render();
+  if(window.innerWidth<=900) $('lesson').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.__lab4={steps,make,H,CHECKS,state,fill,go};
+loading=true; cm.setValue(codeOf(state.step)); loading=false;
+drawRail(); drawLesson(); render();
+})();
+
+</script>
+<script>
+/* ===== แท็บเนื้อหา: ปุ่มคัดลอกชุดคำสั่ง SQL ===== */
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const src=document.getElementById(b.dataset.copy); if(!src) return;
+      const text=src.textContent;
+      const done=()=>{ const o=b.textContent; b.textContent='คัดลอกแล้ว ✓'; setTimeout(()=>b.textContent=o,1800); };
+      const fb=()=>{ const r=document.createRange(); r.selectNodeContents(src); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='กด Ctrl+C เพื่อคัดลอก'; };
+      try{ navigator.clipboard.writeText(text).then(done,fb); }catch(e){ fb(); }
+    });
+  });
+})();
+
+/* ===== แท็บเนื้อหา: ตารางจำลอง ลองสั่ง CRUD ===== */
+(function(){
+  const root=document.getElementById('crudDemo'); if(!root) return;
+  const START=[
+    {id:1,name:'ครู',content:'ยินดีต้อนรับสู่กระดานข้อความ!',likes:3},
+    {id:2,name:'มะลิ',content:'พรุ่งนี้มีสอบคณิตนะ',likes:5},
+    {id:3,name:'ต้นกล้า',content:'ใครเห็นกระเป๋าดินสอสีฟ้าไหม',likes:0},
+  ];
+  let rows, nextId, mark={};
+  const CMD={
+    select:{code:'db.from("messages").select("*")', say:'อ่านทุกแถว ได้ข้อมูลกลับมาเป็นอาร์เรย์'},
+    insert:{code:'db.from("messages").insert({ name: "ฟ้า", content: "ชมรมดนตรีเปิดรับสมาชิกแล้ว" })', say:'เพิ่มแถวใหม่ id และ likes ระบบใส่ให้เอง'},
+    update:{code:'db.from("messages").update({ likes: 6 }).eq("id", 2)', say:'แก้เฉพาะแถวที่ id = 2 แถวอื่นไม่เปลี่ยน'},
+    delete:{code:'db.from("messages").delete().eq("id", 3)', say:'ลบเฉพาะแถวที่ id = 3'},
+  };
+  const $=s=>root.querySelector(s);
+  function reset(){ rows=START.map(r=>Object.assign({},r)); nextId=4; mark={}; $('.cd-code').textContent='กดปุ่มคำสั่งด้านบน แล้วดูว่าตารางเปลี่ยนอย่างไร'; $('.cd-say').textContent=''; draw(); }
+  function draw(){
+    const tb=$('tbody'); tb.innerHTML='';
+    rows.forEach(r=>{
+      const tr=document.createElement('tr'); if(mark[r.id]) tr.className=mark[r.id];
+      [r.id,r.name,r.content,r.likes].forEach(v=>{const td=document.createElement('td'); td.textContent=v; tr.appendChild(td);});
+      tb.appendChild(tr);
+    });
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cmd]'); if(!b) return;
+    const k=b.dataset.cmd; if(k==='reset'){ reset(); return; }
+    mark={};
+    let say=CMD[k].say;
+    if(k==='select'){ rows.forEach(r=>mark[r.id]='hl-read'); say+=' ('+rows.length+' แถว)'; }
+    if(k==='insert'){ const r={id:nextId++,name:'ฟ้า',content:'ชมรมดนตรีเปิดรับสมาชิกแล้ว',likes:0}; rows.push(r); mark[r.id]='hl-add'; }
+    if(k==='update'){ const r=rows.find(x=>x.id===2); if(r){ r.likes=6; mark[2]='hl-chg'; } else say='ไม่มีแถว id = 2 แล้ว จึงไม่มีอะไรเปลี่ยน'; }
+    if(k==='delete'){ const j=rows.findIndex(x=>x.id===3); if(j>=0){ rows.splice(j,1); } else say='ไม่มีแถว id = 3 แล้ว จึงไม่มีอะไรถูกลบ'; }
+    $('.cd-code').textContent=CMD[k].code; $('.cd-say').textContent=say; draw();
+  });
+  reset();
+})();
+
+</script>
+<script>
+/* ===== แท็บ: เนื้อหา / แลป / แบบทดสอบ (ลิงก์ตรงได้ด้วย #content #lab #quiz) ===== */
+(function(){
+  const tabs=[...document.querySelectorAll('.wk-tab')];
+  const ids=tabs.map(t=>t.dataset.tab);
+  function show(id,push){
+    if(!ids.includes(id)) id=ids[0];
+    tabs.forEach(t=>{const on=t.dataset.tab===id; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById('p-'+t.dataset.tab).hidden=!on;});
+    if(push){try{history.replaceState(null,'','#'+id);}catch(e){}}  /* บางที่เปิดหน้าแบบ preview (about:srcdoc) จะเปลี่ยน URL ไม่ได้ ก็ข้ามไป */
+    document.getElementById('p-'+id).scrollTop=0;
+    if(id==='lab' && window.__labCM) setTimeout(()=>window.__labCM.refresh(),0);
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t.dataset.tab,true));
+    t.addEventListener('keydown',e=>{
+      let j=null; if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){e.preventDefault(); tabs[j].focus(); show(tabs[j].dataset.tab,true);}
+    });
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) show(b.dataset.go,true);});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1),false);
+})();
+
+/* ===== แบบทดสอบ: อ่านข้อมูลจาก QUIZ ด้านบน ===== */
+function setupQuiz(QUIZ, KEY){
+  const root=document.getElementById('quiz'); if(!root||!QUIZ) return;
+  const L=['ก','ข','ค','ง'];
+  let ans={}; try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  let checked=false;
+  root.innerHTML=QUIZ.map((q,i)=>`<fieldset class="qz-q" id="q${i}"><legend><span class="num">${i+1}.</span> ${q.q}</legend>
+    ${q.code?`<pre><code>${q.code}</code></pre>`:''}
+    <div class="qz-opts">${q.opts.map((o,j)=>`<label class="qz-opt"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''}><span class="l">${L[j]}.</span><span>${o}</span></label>`).join('')}</div>
+    <div class="qz-ex" hidden></div></fieldset>`).join('')+
+    `<div class="qz-bar"><button class="wk-btn primary" type="button" id="qzCheck">ตรวจคำตอบ</button><button class="wk-btn" type="button" id="qzReset">ล้างคำตอบ</button><span class="qz-score" id="qzScore"></span><span class="qz-msg" id="qzMsg" aria-live="polite"></span></div>`;
+  function saveA(){try{localStorage.setItem(KEY,JSON.stringify(ans));}catch(e){}}
+  root.addEventListener('change',e=>{
+    const m=e.target.name&&e.target.name.match(/^q(\d+)$/); if(!m) return;
+    ans[+m[1]]=+e.target.value; saveA(); if(checked) grade();
+  });
+  function grade(){
+    checked=true; let score=0;
+    QUIZ.forEach((q,i)=>{
+      const fs=document.getElementById('q'+i), ex=fs.querySelector('.qz-ex'), a=ans[i];
+      fs.querySelectorAll('.qz-opt').forEach((lab,j)=>{lab.classList.toggle('right',j===q.a); lab.classList.toggle('wrong',a===j&&j!==q.a);});
+      const ok=a===q.a; if(ok) score++;
+      ex.hidden=false; ex.classList.toggle('bad',!ok);
+      ex.innerHTML=`<b>${a===undefined?'ยังไม่ได้ตอบ':ok?'ถูกต้อง':'ยังไม่ถูก'} · เฉลย ${L[q.a]}.</b>${q.ex}`;
+    });
+    document.getElementById('qzScore').textContent=`ได้ ${score}/${QUIZ.length} คะแนน`;
+    const miss=QUIZ.length-Object.keys(ans).length;
+    document.getElementById('qzMsg').textContent=miss>0?`ยังไม่ได้ตอบ ${miss} ข้อ`:(score===QUIZ.length?'เยี่ยมมาก ถูกครบทุกข้อ':'อ่านคำอธิบายใต้ข้อที่ยังไม่ถูก แล้วลองเปลี่ยนคำตอบได้');
+  }
+  document.getElementById('qzCheck').onclick=grade;
+  document.getElementById('qzReset').onclick=()=>{
+    ans={}; saveA(); checked=false;
+    root.querySelectorAll('input').forEach(x=>x.checked=false);
+    root.querySelectorAll('.qz-opt').forEach(x=>x.classList.remove('right','wrong'));
+    root.querySelectorAll('.qz-ex').forEach(x=>x.hidden=true);
+    document.getElementById('qzScore').textContent=''; document.getElementById('qzMsg').textContent='';
+    document.getElementById('p-quiz').scrollTop=0;
+  };
+}
+
+const QUIZ = [{"q": "ห้องเรียนอยากทำกระดานข้อความที่ <b>ทุกคนเห็นข้อความชุดเดียวกัน<\/b> ไม่ว่าจะเปิดจากเครื่องไหน ควรเก็บข้อความไว้ที่ใด", "code": null, "opts": ["ตัวแปรใน JavaScript", "localStorage ของเบราว์เซอร์", "ฐานข้อมูลออนไลน์ เช่น Supabase", "ในแท็ก <code>&lt;title&gt;<\/code>"], "a": 2, "ex": "ตัวแปรหายเมื่อปิดหน้า localStorage จำได้แต่อยู่ในเบราว์เซอร์เครื่องเดียว คนอื่นมองไม่เห็น ฐานข้อมูลออนไลน์เก็บข้อมูลไว้ที่เดียวบนอินเทอร์เน็ต ทุกเครื่องจึงอ่านและเขียนข้อมูลชุดเดียวกันได้"}, {"q": "ในตาราง <code>messages<\/code> ข้อความ 1 ข้อความที่มีคนโพสต์ คือข้อใด", "code": null, "opts": ["1 ตาราง", "1 แถว", "1 คอลัมน์", "1 ฐานข้อมูล"], "a": 1, "ex": "1 แถวคือข้อมูล 1 รายการ (1 ข้อความ) ส่วนคอลัมน์คือหัวข้อที่ทุกแถวต้องมี เช่น name, content, likes"}, {"q": "คอลัมน์ <code>id<\/code> ในตาราง messages มีไว้ทำอะไร", "code": null, "opts": ["เก็บชื่อคนโพสต์", "เป็นเลขประจำแถวที่ไม่ซ้ำกัน ใช้ระบุว่าเป็นแถวไหน", "เก็บรหัสผ่าน", "นับจำนวนถูกใจ"], "a": 1, "ex": "id เป็นเลขไม่ซ้ำที่ระบบใส่ให้ทุกแถว (primary key) จึงใช้บอกได้แน่นอนว่าจะแก้หรือลบแถวไหน แม้มีข้อความเหมือนกัน 2 แถว"}, {"q": "ข้อใด <b>ใส่ในโค้ดหน้าเว็บได้<\/b>", "code": null, "opts": ["Secret key (ขึ้นต้นด้วย <code>sb_secret_<\/code>)", "Publishable key (ขึ้นต้นด้วย <code>sb_publishable_<\/code>)", "รหัสผ่านฐานข้อมูล (Database password)", "รหัสผ่านบัญชี GitHub"], "a": 1, "ex": "ใครก็เปิดดูโค้ดหน้าเว็บได้ จึงใส่ได้เฉพาะ Publishable key ซึ่งทำได้แค่ที่กฎของตาราง (RLS) อนุญาต ส่วน Secret key ทำได้ทุกอย่างโดยไม่สนกฎ ห้ามใส่ในหน้าเว็บเด็ดขาด"}, {"q": "กดปุ่ม ❤️ แล้วจำนวนถูกใจของข้อความเพิ่มขึ้น เป็นคำสั่งใดใน CRUD", "code": null, "opts": ["Create (insert)", "Read (select)", "Update (update)", "Delete (delete)"], "a": 2, "ex": "เป็นการแก้ค่าในแถวที่มีอยู่แล้ว (คอลัมน์ likes) จึงเป็น Update ถ้าเป็นการเพิ่มข้อความใหม่จะเป็น Create"}, {"q": "โค้ดนี้ได้ผลอย่างไร", "code": "const { data } = await db\n  .from(\"messages\")\n  .select(\"*\")\n  .order(\"created_at\", { ascending: false });", "opts": ["ได้ข้อความทุกแถว เรียงจากเก่าไปใหม่", "ได้ข้อความทุกแถว เรียงจากใหม่ไปเก่า", "ได้เฉพาะข้อความล่าสุด 1 ข้อความ", "ลบข้อความทั้งหมด"], "a": 1, "ex": "<code>select(\"*\")<\/code> ขอทุกแถวทุกคอลัมน์ และ <code>ascending: false<\/code> เรียงเวลาที่โพสต์จากมากไปน้อย ข้อความใหม่สุดจึงอยู่แถวแรก ถ้าอยากได้แค่บางข้อความต้องเพิ่ม <code>.limit(...)<\/code>"}, {"q": "ทำไมต้องมี <code>await<\/code> หน้าคำสั่งที่คุยกับฐานข้อมูล", "code": "async function loadMessages() {\n  const { data, error } = await db.from(\"messages\").select(\"*\");\n  ...\n}", "opts": ["เพื่อให้โค้ดทำงานเร็วขึ้น", "เพื่อรอให้ฐานข้อมูลตอบกลับก่อน แล้วค่อยใช้ data ในบรรทัดต่อไป", "เพื่อซ่อนโค้ดไม่ให้คนอื่นเห็น", "เพื่อบันทึกข้อมูลลง localStorage"], "a": 1, "ex": "ข้อมูลต้องเดินทางผ่านอินเทอร์เน็ตไปกลับซึ่งใช้เวลา <code>await<\/code> สั่งให้รอจนได้คำตอบ ถ้าไม่รอ data จะยังไม่มีค่า และใช้ <code>await<\/code> ได้เฉพาะในฟังก์ชันที่มี <code>async<\/code> นำหน้า"}, {"q": "ทำไมคำสั่งลบต้องมี <code>.eq(\"id\", id)<\/code> ต่อท้าย", "code": "await db.from(\"messages\").delete().eq(\"id\", id);", "opts": ["เพื่อให้ลบเร็วขึ้น", "เพื่อเลือกลบเฉพาะแถวที่ id ตรงกัน ไม่ใช่ทุกแถว", "เพื่อสำรองข้อมูลก่อนลบ", "เพื่อถามผู้ใช้ก่อนลบ"], "a": 1, "ex": "<code>eq<\/code> ย่อมาจาก equal (เท่ากับ) ใช้บอกว่าจะลบหรือแก้แถวไหน ถ้าไม่ใส่จะเป็นการสั่งกับทุกแถว ทั้ง <code>.update()<\/code> และ <code>.delete()<\/code> จึงต้องมีเงื่อนไขเสมอ"}, {"q": "โค้ดนี้เพิ่มข้อความใหม่ได้สำเร็จ ทั้งที่ไม่ได้ส่ง <code>id<\/code> <code>created_at<\/code> และ <code>likes<\/code> เพราะอะไร", "code": "await db.from(\"messages\").insert({ name: \"ฟ้า\", content: \"สวัสดีทุกคน\" });", "opts": ["เพราะ Supabase เดาค่าจากข้อความ", "เพราะตอนสร้างตารางตั้งค่าเริ่มต้นไว้แล้ว ระบบจึงใส่ให้เอง", "เพราะคอลัมน์เหล่านั้นถูกลบไปแล้ว", "เพราะ insert ไม่สนใจคอลัมน์ที่ไม่ได้ส่ง และปล่อยว่างตลอดไป"], "a": 1, "ex": "ตอนสร้างตาราง id ตั้งให้ระบบสร้างเลขเอง created_at มีค่าเริ่มต้นเป็นเวลาปัจจุบัน (now()) และ likes มีค่าเริ่มต้นเป็น 0 จึงส่งแค่ name กับ content ก็พอ"}, {"q": "การแสดงข้อความที่คนอื่นพิมพ์ ข้อใดปลอดภัยที่สุด", "code": null, "opts": ["<code>li.innerHTML = msg.content;<\/code>", "<code>li.textContent = msg.content;<\/code>", "<code>document.write(msg.content);<\/code>", "<code>alert(msg.content);<\/code>"], "a": 1, "ex": "<code>textContent<\/code> แสดงทุกอย่างเป็นตัวหนังสือธรรมดา ถ้ามีคนพิมพ์โค้ด HTML หรือ JavaScript มาในข้อความ ก็จะไม่ทำงาน ส่วน <code>innerHTML<\/code> จะตีความเป็น HTML ทำให้คนอื่นแอบใส่โค้ดลงในกระดานได้"}];
+setupQuiz(QUIZ, "lab4-quiz-v1");
+</script>
+<style>
+/* ===== ปรับขนาดพื้นที่ในแลป: ลากเส้นแบ่ง (ดับเบิลคลิกเพื่อคืนค่าเดิม) ===== */
+.gutter{flex:none;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;outline:none}
+.gutter::after{content:"";position:absolute;background:var(--line);border-radius:3px;transition:background .15s}
+.gutter:hover::after,.gutter:focus-visible::after,.gutter.on::after{background:var(--green)}
+.gutter-h{height:10px;margin:-5px 0;cursor:row-resize}
+.gutter-h::after{left:50%;top:3px;width:48px;height:4px;transform:translateX(-50%)}
+.gutter-v{width:10px;cursor:col-resize}
+.gutter-v::after{top:50%;left:3px;width:4px;height:48px;transform:translateY(-50%)}
+.main.split{grid-template-columns:minmax(0,var(--lw,1fr)) 10px minmax(0,var(--rw,1fr));column-gap:2px}
+.lesson.sized{max-height:none!important;height:var(--lh)}
+body.resizing,body.resizing *{user-select:none!important;-webkit-user-select:none!important}
+body.resizing iframe{pointer-events:none}
+body.resizing-h,body.resizing-h *{cursor:row-resize!important}
+body.resizing-v,body.resizing-v *{cursor:col-resize!important}
+@media (max-width:900px){.gutter{display:none}.main.split{grid-template-columns:1fr;column-gap:0}.lesson.sized{height:auto}}
+</style>
+<script>
+/* ===== ปรับขนาดพื้นที่ในแลป ===== */
+(function(){
+  const main=document.querySelector('#p-lab .main'); if(!main) return;
+  const cols=[...main.children].filter(e=>e.classList.contains('col'));
+  const lesson=document.getElementById('lesson');
+  const editor=document.querySelector('#p-lab .editor-card');
+  if(cols.length<2||!lesson||!editor) return;
+  const KEY='lab-split-v1';
+  let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  const refresh=()=>{ if(window.__labCM) window.__labCM.refresh(); };
+
+  function mk(cls,label,orient){
+    const g=document.createElement('div'); g.className='gutter '+cls;
+    g.setAttribute('role','separator'); g.setAttribute('aria-orientation',orient); g.setAttribute('aria-label',label);
+    g.tabIndex=0; g.title=label+' (ลากเพื่อปรับ ดับเบิลคลิกเพื่อคืนค่าเดิม)';
+    return g;
+  }
+  const gh=mk('gutter-h','ปรับความสูงของคำอธิบายและพื้นที่เขียนโค้ด','horizontal');
+  const gv=mk('gutter-v','ปรับความกว้างของฝั่งโค้ดและฝั่งผลลัพธ์','vertical');
+  lesson.after(gh); cols[0].after(gv); main.classList.add('split');
+
+  /* --- ความกว้างซ้าย/ขวา (เก็บเป็นเปอร์เซ็นต์ของฝั่งซ้าย) --- */
+  function setW(p){
+    if(p==null){ main.style.removeProperty('--lw'); main.style.removeProperty('--rw'); delete st.w; }
+    else { p=Math.min(75,Math.max(25,p)); main.style.setProperty('--lw',p+'fr'); main.style.setProperty('--rw',(100-p)+'fr'); st.w=p; }
+  }
+  /* --- ความสูงของคำอธิบาย (px) --- */
+  function maxH(){ return Math.max(80, cols[0].clientHeight-180); }
+  function setH(h){
+    if(h==null){ lesson.classList.remove('sized'); lesson.style.removeProperty('--lh'); delete st.h; }
+    else { h=Math.round(Math.min(maxH(),Math.max(60,h))); lesson.classList.add('sized'); lesson.style.setProperty('--lh',h+'px'); st.h=h; }
+  }
+  if(typeof st.w==='number') setW(st.w);
+  if(typeof st.h==='number') setH(st.h);
+
+  function drag(g,dir,onMove){
+    g.addEventListener('pointerdown',e=>{
+      if(e.button!==0) return;
+      e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('on');
+      document.body.classList.add('resizing','resizing-'+dir);
+      const move=ev=>{ onMove(ev); refresh(); };
+      const up=()=>{ g.classList.remove('on'); document.body.classList.remove('resizing','resizing-'+dir);
+        g.removeEventListener('pointermove',move); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up); save(); refresh(); };
+      g.addEventListener('pointermove',move); g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
+    });
+  }
+  drag(gv,'v',ev=>{ const r=main.getBoundingClientRect(); setW((ev.clientX-r.left)/r.width*100); });
+  drag(gh,'h',ev=>{ const r=lesson.getBoundingClientRect(); setH(ev.clientY-r.top); });
+
+  gv.addEventListener('dblclick',()=>{ setW(null); save(); refresh(); });
+  gh.addEventListener('dblclick',()=>{ setH(null); save(); refresh(); });
+  /* ใช้แป้นลูกศรได้ด้วย */
+  gv.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
+    const r=main.getBoundingClientRect(); const cur=typeof st.w==='number'?st.w:cols[0].getBoundingClientRect().width/r.width*100;
+    setW(cur+(e.key==='ArrowLeft'?-3:3)); save(); refresh(); });
+  gh.addEventListener('keydown',e=>{ if(e.key!=='ArrowUp'&&e.key!=='ArrowDown') return; e.preventDefault();
+    setH(lesson.getBoundingClientRect().height+(e.key==='ArrowUp'?-30:30)); save(); refresh(); });
+
+  /* ปุ่ม “ขยาย/ย่อคำอธิบาย” เดิม: กดแล้วกลับไปใช้ขนาดของปุ่มนั้น */
+  lesson.addEventListener('click',e=>{ if(e.target.closest('#bigBtn')){ setH(null); save(); setTimeout(refresh,0); } },true);
+  window.addEventListener('resize',()=>{ if(typeof st.h==='number') setH(st.h); });
+})();
+</script>
+</body>
+</html>
